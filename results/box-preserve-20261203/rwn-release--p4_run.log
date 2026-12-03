@@ -1,0 +1,29 @@
+=== 2026-10-22 08:33:51 MDT --ds hv_test_unjudged (try 1)
+spent $216.5951; 308 items, 1835 uncached calls; estimated $12.40 (J1 $0.16, J10 $1.54, J2 $0.56, J4 $1.54, J7 $5.55, J9 $3.04); projected $229.00 vs cap $315.0
+finished: done 372/372; spend $222.0967; rc=0
+finished: done 529/529; spend $223.4366; rc=0
+finished: done 355/355; spend $222.2691; rc=0
+finished: done 579/579; spend $223.6788; rc=0
+rc=0 stalled=0
+=== 2026-10-22 08:44:52 MDT --ds covidfact --limit 300 (try 1)
+spent $223.6788; 300 items, 1800 uncached calls; estimated $12.50 (J1 $0.19, J10 $1.56, J2 $0.59, J4 $1.58, J7 $5.55, J9 $3.03); projected $236.18 vs cap $315.0
+finished: done 456/456; spend $231.5382; rc=0
+finished: done 462/462; spend $231.5027; rc=0
+finished: done 414/414; spend $231.0529; rc=0
+finished: done 468/468; spend $231.5629; rc=0
+rc=0 stalled=0
+=== 2026-10-22 08:53:53 MDT --ds covidfact --limit 600 (try 1)
+spent $231.5629; 600 items, 1800 uncached calls; estimated $12.46 (J1 $0.18, J10 $1.55, J2 $0.59, J4 $1.57, J7 $5.54, J9 $3.03); projected $244.02 vs cap $315.0
+finished: done 438/438; spend $238.9523; rc=0
+finished: done 492/492; spend $239.3910; rc=0
+finished: done 420/420; spend $238.5578; rc=0
+finished: done 450/450; spend $239.2925; rc=0
+rc=0 stalled=0
+=== 2026-10-22 09:12:08 MDT --ds covidfact --limit 900 (try 1)
+spent $239.3910; 900 items, 1800 uncached calls; estimated $12.53 (J1 $0.19, J10 $1.56, J2 $0.60, J4 $1.58, J7 $5.56, J9 $3.04); projected $251.92 vs cap $315.0
+finished: done 516/516; spend $247.3407; rc=0
+finished: done 480/480; spend $247.2308; rc=0
+finished: done 414/414; spend $246.7934; rc=0
+finished: done 390/390; spend $246.1269; rc=0
+rc=0 stalled=0
+=== 2026-10-22 09:33:41 MDT --ds covidfact --limit 1200 (try 1)

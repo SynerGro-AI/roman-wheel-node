@@ -1,0 +1,12 @@
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 6814.72it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 7653.70it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 28341.80it/s]
+ce_medcpt(rrf_all3) 2164s
+dev: 188 claims with evidence; recall@k of any gold doc, and mean #uncited docs shown at k
+  bm25                             {1: 0.723, 2: 0.824, 3: 0.856, 5: 0.883, 10: 0.931, 20: 0.963}  MRR@20 0.800
+  bge                              {1: 0.782, 2: 0.872, 3: 0.894, 5: 0.92, 10: 0.968, 20: 0.979}  MRR@20 0.848
+  medcpt                           {1: 0.729, 2: 0.872, 3: 0.899, 5: 0.947, 10: 0.984, 20: 1.0}  MRR@20 0.825
+  rrf_bm25_medcpt                  {1: 0.777, 2: 0.856, 3: 0.899, 5: 0.931, 10: 0.957, 20: 0.979}  MRR@20 0.843
+  rrf_all3                         {1: 0.782, 2: 0.862, 3: 0.92, 5: 0.941, 10: 0.979, 20: 0.979}  MRR@20 0.852
+  ce_medcpt(rrf_all3)              {1: 0.824, 2: 0.894, 3: 0.936, 5: 0.963, 10: 0.968, 20: 0.979}  MRR@20 0.881

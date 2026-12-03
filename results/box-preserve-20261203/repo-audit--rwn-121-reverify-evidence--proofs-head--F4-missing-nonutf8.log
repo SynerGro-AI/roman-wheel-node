@@ -1,0 +1,47 @@
+--- reverted test output (last 8 lines) ---
+E         FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-box/pytest-144/test_cli_missing_or_non_utf8_e0/absent.jsonl'
+E         
+E       assert (1 == 2)
+
+tests/test_fit_cli_errors.py:100: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_fit_cli_errors.py::test_cli_missing_or_non_utf8_examples_file_is_a_clean_error
+1 failed in 1.41s
+--- end ---
+{
+  "gate": "revert-proof",
+  "commit": "c9b17631ea66cadf8423d6da70f4b4becf3a7e68",
+  "fix_commit": "91d4717",
+  "test": "tests/test_fit_cli_errors.py::test_cli_missing_or_non_utf8_examples_file_is_a_clean_error",
+  "reverted_files": [
+    "src/roman_wheel_node/fit.py"
+  ],
+  "free_gb": 27.4,
+  "ok": true,
+  "steps": [
+    {
+      "name": "reverse-apply 1 file(s)",
+      "ok": true,
+      "rc": 0,
+      "secs": 0.0,
+      "detail": "src/roman_wheel_node/fit.py"
+    },
+    {
+      "name": "test fails with fix reverted",
+      "ok": true,
+      "rc": 1,
+      "secs": 1.8,
+      "detail": "FAILED as expected"
+    }
+  ],
+  "findings": []
+}
+
+| step | result | detail | secs |
+|---|---|---|---|
+| reverse-apply 1 file(s) | PASS | src/roman_wheel_node/fit.py | 0.0 |
+| test fails with fix reverted | PASS | FAILED as expected | 1.8 |
+
+**Findings:** 0
+
+**Overall: PASS**

@@ -1,0 +1,115 @@
+--- tests/test_shadow_cli_input.py::test_bad_claims_file_is_a_clear_error with fix removed (last 40 lines) ---
+F                                                                        [100%]
+=================================== FAILURES ===================================
+____________________ test_bad_claims_file_is_a_clear_error _____________________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-369/test_bad_claims_file_is_a_clea0')
+
+    def test_bad_claims_file_is_a_clear_error(tmp_path):
+        for n, (data, what) in enumerate(BAD_INPUTS):
+            f = tmp_path / f"claims{n}.jsonl"
+            f.write_bytes(data)
+            rc, _, err = _shadow(tmp_path, b"", str(f))
+>           _assert_usage_error(rc, err, f"{f}: {what}")
+
+tests/test_shadow_cli_input.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rc = 1
+err = "roman-wheel-node: profile 'local' needs source(s) ['nli2'] that are not available: nli2: not configured (pass nli2=.....^^^^^^^^^\nUnicodeEncodeError: 'utf-8' codec can't encode character '\\ud800' in position 13: surrogates not allowed\n"
+what = '/tmp/pytest-of-box/pytest-369/test_bad_claims_file_is_a_clea0/claims4.jsonl: line 2: not valid Unicode text (lone surrogate \\ud800'
+
+    def _assert_usage_error(rc, err, what):
+>       assert rc == 2, err[-400:]
+E       AssertionError: on.dumps(it, ensure_ascii=False))
+E             ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "/workspace/rv-0f37aac/proofwork/revert-proof-etjcz9pf/src/roman_wheel_node/shadow.py", line 184, in _write_line
+E             buf.write((line + "\n").encode("utf-8"))
+E                       ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+E         UnicodeEncodeError: 'utf-8' codec can't encode character '\ud800' in position 13: surrogates not allowed
+E         
+E       assert 1 == 2
+
+tests/test_shadow_cli_input.py:50: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_shadow_cli_input.py::test_bad_claims_file_is_a_clear_error
+1 failed in 1.45s
+--- end ---
+{
+  "gate": "revert-proof",
+  "commit": "0f37aac87249accc6cf14ebc4f9bc5f7c6d47c80",
+  "fix_commit": "31cbfb0",
+  "tests": [
+    "tests/test_shadow_cli_input.py::test_bad_claims_file_is_a_clear_error"
+  ],
+  "mode": "filtered-reverse",
+  "free_gb": 24.3,
+  "runner": "pytest",
+  "reverted_files": [
+    "CHANGELOG.md",
+    "src/roman_wheel_node/shadow.py"
+  ],
+  "kept_test_files": [
+    "tests/test_shadow_cli_input.py"
+  ],
+  "kept_test_hunks": 0,
+  "reverted_hunks": 4,
+  "mixed_hunks": [],
+  "whole_file": [],
+  "verdicts": {
+    "tests/test_shadow_cli_input.py::test_bad_claims_file_is_a_clear_error": "PROVEN"
+  },
+  "verdict": "PROVEN",
+  "ok": true,
+  "steps": [
+    {
+      "name": "build at 0f37aac87",
+      "ok": true,
+      "rc": 0,
+      "secs": 1.3,
+      "detail": "ok"
+    },
+    {
+      "name": "tests/test_shadow_cli_input.py::test_bad_claims_file_is_a_clear_error passes at 0f37aac87",
+      "ok": true,
+      "rc": 0,
+      "secs": 2.6,
+      "detail": "PASSED: 1 passed, 0 failed, 0 errors, 0 skipped"
+    },
+    {
+      "name": "apply removal",
+      "ok": true,
+      "rc": 0,
+      "secs": 0.0,
+      "detail": "2 file(s): CHANGELOG.md, src/roman_wheel_node/shadow.py; kept 0 test hunk(s), 1 test file(s)"
+    },
+    {
+      "name": "build with fix removed",
+      "ok": true,
+      "rc": 0,
+      "secs": 1.6,
+      "detail": "ok"
+    },
+    {
+      "name": "tests/test_shadow_cli_input.py::test_bad_claims_file_is_a_clear_error fails with fix removed",
+      "ok": true,
+      "rc": 1,
+      "secs": 2.0,
+      "detail": "PROVEN: 0 passed, 1 failed, 0 errors, 0 skipped"
+    }
+  ],
+  "findings": []
+}
+
+| step | result | detail | secs |
+|---|---|---|---|
+| build at 0f37aac87 | PASS | ok | 1.3 |
+| tests/test_shadow_cli_input.py::test_bad_claims_file_is_a_clear_error passes at 0f37aac87 | PASS | PASSED: 1 passed, 0 failed, 0 errors, 0 skipped | 2.6 |
+| apply removal | PASS | 2 file(s): CHANGELOG.md, src/roman_wheel_node/shadow.py; kept 0 test hunk(s), 1 test file(s) | 0.0 |
+| build with fix removed | PASS | ok | 1.6 |
+| tests/test_shadow_cli_input.py::test_bad_claims_file_is_a_clear_error fails with fix removed | PASS | PROVEN: 0 passed, 1 failed, 0 errors, 0 skipped | 2.0 |
+
+**Findings:** 0
+
+**Overall: PASS**
+VERDICT tests/test_shadow_cli_input.py::test_bad_claims_file_is_a_clear_error PROVEN

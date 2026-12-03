@@ -1,0 +1,104 @@
+--- tests/test_shadow_cli_input.py::test_bad_corpus_file_is_a_clear_error with fix removed (last 40 lines) ---
+F                                                                        [100%]
+=================================== FAILURES ===================================
+____________________ test_bad_corpus_file_is_a_clear_error _____________________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-484/test_bad_corpus_file_is_a_clea0')
+
+    def test_bad_corpus_file_is_a_clear_error(tmp_path):
+        claims = tmp_path / "claims.jsonl"
+        claims.write_text('{"claim": "a.", "doc_ids": ["1"]}\n', encoding="utf-8")
+        no_list = (b'{"doc_id": 1, "sentences": "not a list"}\n', "line 1: needs 'doc_id' and a 'sentences' list")
+        cases = BAD_INPUTS + [no_list]
+        for n, (data, what) in enumerate(cases):
+            f = tmp_path / f"corpus{n}.jsonl"
+            f.write_bytes(data)
+            rc, _, err = _shadow(tmp_path, b"", "--corpus", str(f), str(claims))
+>           _assert_usage_error(rc, err, f"{f}: {what}")
+
+tests/test_shadow_cli_input.py:78: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rc = 2
+err = "usage: python -m roman_wheel_node.shadow [-h] [--log-dir LOG_DIR]\n                                         [--profil...ytest-of-box/pytest-484/test_bad_corpus_file_is_a_clea0/corpus4.jsonl: line 1: needs 'doc_id' and a 'sentences' list\n"
+what = '/tmp/pytest-of-box/pytest-484/test_bad_corpus_file_is_a_clea0/corpus4.jsonl: line 2: not valid Unicode text (lone surrogate \\ud800'
+
+    def _assert_usage_error(rc, err, what):
+        assert rc == 2, err[-400:]
+        assert "Traceback" not in err
+>       assert what in err
+E       assert '/tmp/pytest-of-box/pytest-484/test_bad_corpus_file_is_a_clea0/corpus4.jsonl: line 2: not valid Unicode text (lone surrogate \\ud800' in "usage: python -m roman_wheel_node.shadow [-h] [--log-dir LOG_DIR]\n                                         [--profil...ytest-of-box/pytest-484/test_bad_corpus_file_is_a_clea0/corpus4.jsonl: line 1: needs 'doc_id' and a 'sentences' list\n"
+
+tests/test_shadow_cli_input.py:52: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_shadow_cli_input.py::test_bad_corpus_file_is_a_clear_error
+1 failed in 0.67s
+--- end ---
+{
+  "gate": "revert-proof",
+  "commit": "781848c116d2e9aae0e4458f35ee0d1b2ef330da",
+  "fix_commit": "-",
+  "tests": [
+    "tests/test_shadow_cli_input.py::test_bad_corpus_file_is_a_clear_error"
+  ],
+  "mode": "patch",
+  "free_gb": 44.4,
+  "runner": "pytest",
+  "patch_file": "/workspace/repo-audit/rwn-121-781848c-evidence/proofs-input/patches/r11-no-surrogate-check.diff",
+  "verdicts": {
+    "tests/test_shadow_cli_input.py::test_bad_corpus_file_is_a_clear_error": "PROVEN"
+  },
+  "verdict": "PROVEN",
+  "ok": true,
+  "steps": [
+    {
+      "name": "build at 781848c11",
+      "ok": true,
+      "rc": 0,
+      "secs": 0.6,
+      "detail": "ok"
+    },
+    {
+      "name": "tests/test_shadow_cli_input.py::test_bad_corpus_file_is_a_clear_error passes at 781848c11",
+      "ok": true,
+      "rc": 0,
+      "secs": 1.0,
+      "detail": "PASSED: 1 passed, 0 failed, 0 errors, 0 skipped"
+    },
+    {
+      "name": "apply removal",
+      "ok": true,
+      "rc": 0,
+      "secs": 0.0,
+      "detail": "1 file(s): src/roman_wheel_node/shadow.py"
+    },
+    {
+      "name": "build with fix removed",
+      "ok": true,
+      "rc": 0,
+      "secs": 0.6,
+      "detail": "ok"
+    },
+    {
+      "name": "tests/test_shadow_cli_input.py::test_bad_corpus_file_is_a_clear_error fails with fix removed",
+      "ok": true,
+      "rc": 1,
+      "secs": 0.9,
+      "detail": "PROVEN: 0 passed, 1 failed, 0 errors, 0 skipped"
+    }
+  ],
+  "findings": []
+}
+
+| step | result | detail | secs |
+|---|---|---|---|
+| build at 781848c11 | PASS | ok | 0.6 |
+| tests/test_shadow_cli_input.py::test_bad_corpus_file_is_a_clear_error passes at 781848c11 | PASS | PASSED: 1 passed, 0 failed, 0 errors, 0 skipped | 1.0 |
+| apply removal | PASS | 1 file(s): src/roman_wheel_node/shadow.py | 0.0 |
+| build with fix removed | PASS | ok | 0.6 |
+| tests/test_shadow_cli_input.py::test_bad_corpus_file_is_a_clear_error fails with fix removed | PASS | PROVEN: 0 passed, 1 failed, 0 errors, 0 skipped | 0.9 |
+
+**Findings:** 0
+
+**Overall: PASS**
+VERDICT tests/test_shadow_cli_input.py::test_bad_corpus_file_is_a_clear_error PROVEN

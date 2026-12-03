@@ -1,0 +1,45 @@
+R1-separators: PROVEN  ../proofs/R1-separators.log
+R2-stdin: PROVEN  ../proofs/R2-stdin.log
+R2-claims: PROVEN  ../proofs/R2-claims.log
+R2-corpus: PROVEN  ../proofs/R2-corpus.log
+R2-unreadable: PROVEN  ../proofs/R2-unreadable.log
+R3-api: PROVEN  ../proofs/R3-api.log
+R3-cli: PROVEN  ../proofs/R3-cli.log
+R4a-wording: PROVEN  ../proofs/R4a-wording.log
+R4b-malformed: PROVEN  ../proofs/R4b-malformed.log
+R5-changelog: PROVEN  ../proofs/R5-changelog.log
+R6b-refit: PROVEN  ../proofs/R6b-refit.log
+R6b-no-skip: PROVEN  ../proofs/R6b-no-skip.log
+R6b-pins: PROVEN  ../proofs/R6b-pins.log
+R7-hypothesis: PROVEN  ../proofs/R7-hypothesis.log
+R9-overflow: PROVEN  ../proofs/R9-overflow.log
+R10-closed-stdin: PROVEN  ../proofs/R10-closed-stdin.log
+R11-surrogate-stdin: PROVEN  ../proofs/R11-surrogate-stdin.log
+R11-surrogate-claims: PROVEN  ../proofs/R11-surrogate-claims.log
+R11-surrogate-corpus: PROVEN  ../proofs/R11-surrogate-corpus.log
+R12-readme: PROVEN  ../proofs/R12-readme.log
+R12-bad-cache: PROVEN  ../proofs/R12-bad-cache.log
+
+| proof | fix commit | test | result |
+|---|---|---|---|
+| R1-separators | a4ad077 | `tests/test_shadow_cli_input.py::test_stdin_claim_with_unicode_line_separators_is_one_claim` | PROVEN |
+| R2-stdin | patch:r2-old-inline-loading.diff | `tests/test_shadow_cli_input.py::test_bad_stdin_is_a_clear_error` | PROVEN |
+| R2-claims | patch:r2-old-inline-loading.diff | `tests/test_shadow_cli_input.py::test_bad_claims_file_is_a_clear_error` | PROVEN |
+| R2-corpus | patch:r2-old-inline-loading.diff | `tests/test_shadow_cli_input.py::test_bad_corpus_file_is_a_clear_error` | PROVEN |
+| R2-unreadable | patch:r2-old-inline-loading.diff | `tests/test_shadow_cli_input.py::test_unreadable_claims_file_is_a_clear_error` | PROVEN |
+| R3-api | d153a8e | `tests/test_fit_input.py::test_deeply_nested_examples_line_is_a_fit_error` | PROVEN |
+| R3-cli | d153a8e | `tests/test_fit_input.py::test_deeply_nested_examples_line_is_a_cli_usage_error` | PROVEN |
+| R4a-wording | 9b1b785 | `tests/test_fit_input.py::test_too_few_examples_message_says_what_is_counted` | PROVEN |
+| R4b-malformed | patch:r4b-old-missing-label.diff | `tests/test_errors_reported.py::test_malformed_score_is_labelled_malformed_not_missing` | PROVEN |
+| R5-changelog | c251052 | `tests/test_changelog.py::test_only_the_current_version_is_unreleased` | PROVEN |
+| R6b-refit | patch:r6b-refit-old-loader.diff | `tests/test_repo_data.py::test_shipped_policy_is_reproduced_by_the_fit_api` | PROVEN |
+| R6b-no-skip | patch:r6b-missing-data-skips.diff | `tests/test_repo_data.py::test_missing_data_fails_with_the_fetch_command` | PROVEN |
+| R6b-pins | patch:r6b-no-pin-check.diff | `tests/test_repo_data.py::test_tampered_or_stale_data_is_rejected` | PROVEN |
+| R7-hypothesis | patch:r7-optional-hypothesis.diff | `tests/test_test_deps.py::test_hypothesis_is_never_optional_in_tests` | PROVEN |
+| R9-overflow | ac7e9fe | `tests/test_errors_reported.py::test_out_of_range_score_fails_closed_not_raises` | PROVEN |
+| R10-closed-stdin | 68e1826 | `tests/test_shadow_cli_input.py::test_closed_stdin_is_a_clear_error` | PROVEN |
+| R11-surrogate-stdin | patch:r11-no-surrogate-check.diff | `tests/test_shadow_cli_input.py::test_bad_stdin_is_a_clear_error` | PROVEN |
+| R11-surrogate-claims | patch:r11-no-surrogate-check.diff | `tests/test_shadow_cli_input.py::test_bad_claims_file_is_a_clear_error` | PROVEN |
+| R11-surrogate-corpus | patch:r11-no-surrogate-check.diff | `tests/test_shadow_cli_input.py::test_bad_corpus_file_is_a_clear_error` | PROVEN |
+| R12-readme | c3682ff | `tests/test_repo_manifest_check.py::test_readme_gives_the_command_its_output_and_exit_codes` | PROVEN |
+| R12-bad-cache | c3682ff | `tests/test_repo_manifest_check.py::test_unreadable_or_malformed_cache_exits_2` | PROVEN |

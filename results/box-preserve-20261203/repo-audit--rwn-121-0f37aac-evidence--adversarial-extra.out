@@ -1,0 +1,9 @@
+two lone surrogates (claim \ud801 first, z \udfff later): rc 2 | python -m roman_wheel_node.shadow: error: stdin: line 1: not valid Unicode text (lone surrogate \udfff from a JSON escape)
+library observe '\ud800 claim.' -> NOT_SURE error:UnicodeEncodeError errors 1
+library observe 'ok \udfff' -> NOT_SURE error:UnicodeEncodeError errors 2
+library decide RAISES UnicodeEncodeError 'utf-8' codec can't encode character '\ud800' in position 92: surrogates not allowed
+written: lib
+9dcdb4f RAISES UnicodeEncodeError
+0ee8243 RAISES UnicodeEncodeError
+0ee8243 rc=1 UnicodeEncodeError: 'utf-8' codec can't encode character '\ud800' in position 2: surrogates not allowed
+0f37aac rc=2 python -m roman_wheel_node.shadow: error: xdg/tmp.OLdhJuhBg0/k.jsonl: line 1: not valid Unicode text (lone surrogate \ud800 from a JSON escape)

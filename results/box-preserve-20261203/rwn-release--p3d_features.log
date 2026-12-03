@@ -1,0 +1,37 @@
+/tmp/rwnvenv/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 6561.77it/s]
+0 1s
+200 122s
+400 235s
+600 358s
+800 496s
+1000 610s
+1200 685s
+1400 708s
+1600 730s
+1800 751s
+2000 772s
+2200 792s
+2400 813s
+2600 832s
+2800 852s
+3000 873s
+3200 893s
+3400 914s
+3600 933s
+3800 953s
+4000 971s
+4200 990s
+4400 1011s
+4600 1034s
+4800 1055s
+5000 1077s
+5200 1095s
+5400 1113s
+5600 1134s
+5800 1152s
+6000 1175s
+6200 1193s
+6400 1212s
+wrote /workspace/rwn-release/roman-wheel-node/phase3/cache/step2/local.json 6421

@@ -1,0 +1,75 @@
+{
+  "gate": "python",
+  "repo": "/workspace/rv-0f37aac/src",
+  "commit": "0f37aac87249accc6cf14ebc4f9bc5f7c6d47c80",
+  "base": "9dcdb4f",
+  "free_gb": 25.3,
+  "tests": {
+    "passed": 290
+  },
+  "missing_tools": [],
+  "setup": [
+    "python scripts/fetch_test_data.py"
+  ],
+  "workdir": "/workspace/rv-0f37aac/gatework",
+  "clone": null,
+  "ok": true,
+  "steps": [
+    {
+      "name": "venv",
+      "ok": true,
+      "rc": 0,
+      "secs": 1.8,
+      "detail": ""
+    },
+    {
+      "name": "pip install -e",
+      "ok": true,
+      "rc": 0,
+      "secs": 3.2,
+      "detail": ""
+    },
+    {
+      "name": "setup: python scripts/fetch_test_data.py",
+      "ok": true,
+      "rc": 0,
+      "secs": 0.4,
+      "detail": "wrote /workspace/rv-0f37aac/home/.cache/roman_wheel_node/test-data/scifact-step2 (items.json 9b62c7ec235f\u2026, local.json bb7f2af49b7c\u2026)"
+    },
+    {
+      "name": "pytest -W error",
+      "ok": true,
+      "rc": 0,
+      "secs": 150.4,
+      "detail": "290 passed"
+    },
+    {
+      "name": "encoding check",
+      "ok": true,
+      "rc": 0,
+      "secs": 201.7,
+      "detail": "290 passed"
+    },
+    {
+      "name": "ruff check",
+      "ok": true,
+      "rc": 0,
+      "secs": 0.0,
+      "detail": ""
+    }
+  ],
+  "findings": []
+}
+
+| step | result | detail | secs |
+|---|---|---|---|
+| venv | PASS |  | 1.8 |
+| pip install -e | PASS |  | 3.2 |
+| setup: python scripts/fetch_test_data.py | PASS | wrote /workspace/rv-0f37aac/home/.cache/roman_wheel_node/test-data/scifact-step2 (items.json 9b62c7ec235f…, local.json bb7f2af49b7c…) | 0.4 |
+| pytest -W error | PASS | 290 passed | 150.4 |
+| encoding check | PASS | 290 passed | 201.7 |
+| ruff check | PASS |  | 0.0 |
+
+**Findings:** 0
+
+**Overall: PASS**

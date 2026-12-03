@@ -1,0 +1,79 @@
+=== 2026-10-21 17:19:58 MDT --ds scifact_train350 --judges J10
+spent $96.0218; 350 items, 219 uncached calls; estimated $1.37 (J10 $1.37); projected $97.40 vs cap $215.0
+finished: done 48/48; spend $97.0288; rc=0
+finished: done 61/61; spend $97.0066; rc=0
+finished: done 56/56; spend $97.0195; rc=0
+finished: done 54/54; spend $97.0356; rc=0
+rc=0
+=== 2026-10-21 17:21:22 MDT --ds scifact_train_unused
+spent $97.0356; 449 items, 2683 uncached calls; estimated $21.42 (J1 $0.52, J10 $2.79, J2 $1.20, J4 $2.81, J7 $9.12, J9 $4.98); projected $118.46 vs cap $215.0
+finished: done 637/637; spend $108.4730; rc=0
+finished: done 738/738; spend $109.1654; rc=0
+finished: done 678/678; spend $108.9868; rc=0
+finished: done 630/630; spend $108.1884; rc=0
+rc=0
+=== 2026-10-21 17:40:42 MDT --ds healthver_train
+spent $109.1654; 1999 items, 11748 uncached calls; estimated $79.44 (J1 $1.04, J10 $9.83, J2 $3.63, J4 $9.93, J7 $35.56, J9 $19.45); projected $188.61 vs cap $215.0
+=== resumed by watchdog 2026-10-21 23:08:48 MDT after shard3 hung ~55 min
+=== 2026-10-21 23:08:48 MDT --ds healthver_train
+spent $152.1265; 1999 items, 83 uncached calls; estimated $0.54 (J1 $0.01, J10 $0.07, J2 $0.03, J4 $0.07, J7 $0.24, J9 $0.13); projected $152.67 vs cap $215.0
+finished: done 1/1; spend $152.1523; rc=0
+finished: done 1/1; spend $152.1597; rc=0
+finished: done 1/1; spend $152.1508; rc=0
+finished: done 80/80; spend $152.4153; rc=0
+rc=0
+=== 2026-10-21 23:09:58 MDT --ds climatefever
+spent $152.4153; 1500 items, 8760 uncached calls; estimated $59.01 (J1 $0.76, J10 $7.29, J2 $2.68, J4 $7.37, J7 $26.45, J9 $14.46); projected $211.43 vs cap $215.0
+=== resumed by watchdog 2026-10-22 00:04:59 MDT after all 4 CF shards hung ~46 min (guarded runner p3d_run_resume2.sh)
+=== 2026-10-22 00:04:59 MDT --ds healthver_train (try 1)
+spent $156.3417; 1999 items, 0 uncached calls; estimated $0.00 (); projected $156.34 vs cap $215.0
+finished: done 0/0; spend $156.3417; rc=0
+finished: done 0/0; spend $156.3417; rc=0
+finished: done 0/0; spend $156.3417; rc=0
+finished: done 0/0; spend $156.3417; rc=0
+rc=0 stalled=0
+=== 2026-10-22 00:05:29 MDT --ds climatefever (try 1)
+spent $156.3417; 1500 items, 7681 uncached calls; estimated $51.74 (J1 $0.66, J10 $6.41, J2 $2.35, J4 $6.46, J7 $23.17, J9 $12.69); projected $208.08 vs cap $215.0
+=== resumed by watchdog 2026-10-22 04:09:36 MDT after box restart (~03:29) killed the CF run; venv rebuilt (p3d_run_resume3.sh)
+=== 2026-10-22 04:09:36 MDT --ds climatefever (try 1)
+spent $183.3705; 1500 items, 162 uncached calls; estimated $1.09 (J1 $0.01, J10 $0.13, J2 $0.05, J4 $0.14, J7 $0.49, J9 $0.27); projected $184.46 vs cap $215.0
+finished: done 0/0; spend $183.3705; rc=0
+finished: done 0/0; spend $183.3705; rc=0
+finished: done 0/0; spend $183.3705; rc=0
+finished: done 162/162; spend $183.9605; rc=0
+rc=0 stalled=0
+=== 2026-10-22 04:12:07 MDT --ds healthver_test --limit 300 (try 1)
+spent $183.9605; 300 items, 1800 uncached calls; estimated $12.16 (J1 $0.16, J10 $1.50, J2 $0.55, J4 $1.52, J7 $5.45, J9 $2.98); projected $196.12 vs cap $215.0
+finished: done 426/426; spend $190.2457; rc=0
+finished: done 468/468; spend $190.6114; rc=0
+finished: done 456/456; spend $190.4255; rc=0
+finished: done 450/450; spend $190.5439; rc=0
+rc=0 stalled=0
+=== 2026-10-22 04:23:01 MDT --ds healthver_test --limit 600 (try 1)
+spent $190.6114; 600 items, 1764 uncached calls; estimated $11.94 (J1 $0.16, J10 $1.48, J2 $0.55, J4 $1.49, J7 $5.34, J9 $2.92); projected $202.55 vs cap $215.0
+finished: done 384/384; spend $196.1189; rc=0
+finished: done 420/420; spend $196.7637; rc=0
+finished: done 468/468; spend $197.1311; rc=0
+finished: done 492/492; spend $197.2118; rc=0
+rc=0 stalled=0
+=== 2026-10-22 04:43:31 MDT --ds healthver_test --limit 900 (try 1)
+spent $197.2118; 900 items, 1722 uncached calls; estimated $11.64 (J1 $0.15, J10 $1.44, J2 $0.53, J4 $1.45, J7 $5.21, J9 $2.85); projected $208.85 vs cap $215.0
+finished: done 419/420; spend $203.1061; rc=0
+finished: done 480/480; spend $203.4505; rc=0
+finished: done 414/414; spend $203.2387; rc=0
+finished: done 406/408; spend $202.8841; rc=0
+rc=0 stalled=0
+=== 2026-10-22 04:52:03 MDT --ds healthver_test --limit 1200 (try 1)
+spent $203.4505; 1200 items, 1629 uncached calls; estimated $11.00 (J1 $0.14, J10 $1.36, J2 $0.51, J4 $1.38, J7 $4.92, J9 $2.69); projected $214.45 vs cap $215.0
+stall guard: ledger idle 742s, killing shards 2026-10-22 05:05:25 MDT
+stall guard: ledger idle 772s, killing shards 2026-10-22 05:05:55 MDT
+rc=143 stalled=1
+=== 2026-10-22 05:05:55 MDT --ds healthver_test --limit 1200 (try 2)
+spent $204.1673; 1200 items, 1403 uncached calls; estimated $9.62 (J1 $0.12, J10 $1.20, J2 $0.43, J4 $1.19, J7 $4.32, J9 $2.35); projected $213.79 vs cap $215.0
+finished: done 370/370; spend $209.5651; rc=0
+finished: done 387/387; spend $209.6152; rc=0
+finished: done 311/311; spend $208.7625; rc=0
+finished: done 335/335; spend $209.1656; rc=0
+rc=0 stalled=0
+=== 2026-10-22 05:12:26 MDT --ds healthver_test --limit 1500 (try 1)
+spent $209.6152; 1500 items, 1620 uncached calls; estimated $10.96 (J1 $0.14, J10 $1.36, J2 $0.50, J4 $1.37, J7 $4.91, J9 $2.68); projected $220.58 vs cap $215.0

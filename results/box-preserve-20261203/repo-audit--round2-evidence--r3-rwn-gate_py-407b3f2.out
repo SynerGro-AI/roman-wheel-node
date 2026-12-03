@@ -1,0 +1,65 @@
+{
+  "gate": "python",
+  "repo": "/tmp/rwnchk",
+  "commit": "407b3f238d9b9ad8dcc462b786f6eb35eb44c8a2",
+  "base": "0b3755a",
+  "free_gb": 23.7,
+  "tests": {
+    "passed": 155,
+    "subtests": 251
+  },
+  "missing_tools": [],
+  "clone": "/tmp/gate-py-4_hngfui",
+  "ok": false,
+  "steps": [
+    {
+      "name": "venv",
+      "ok": true,
+      "rc": 0,
+      "secs": 1.6,
+      "detail": ""
+    },
+    {
+      "name": "pip install -e",
+      "ok": true,
+      "rc": 0,
+      "secs": 1.5,
+      "detail": ""
+    },
+    {
+      "name": "pytest -W error",
+      "ok": true,
+      "rc": 0,
+      "secs": 27.7,
+      "detail": "155 passed 251 subtests"
+    },
+    {
+      "name": "encoding check",
+      "ok": false,
+      "rc": 1,
+      "secs": 26.1,
+      "detail": "41 failed 147 passed 218 subtests",
+      "log_tail": "FAILED tests/test_js_backend.py::NodeRunsEmittedJSTest::test_node_syntax_check_on_ts_free_js\nFAILED tests/test_js_backend.py::NodeRunsEmittedJSTest::test_non_str_receivers_forward_to_their_own_method\nSUBFAILED(program='range_forms') tests/test_js_backend.py::NodeRunsEmittedJSTest::test_programs_match_cpython\nSUBFAILED(program='comprehension_over_range') tests/test_js_backend.py::NodeRunsEmittedJSTest::test_programs_match_cpython\nSUBFAILED(program='sorted_sum_max_min') tests/test_js_backend.py::NodeRunsEmittedJSTest::test_programs_match_cpython\nSUBFAILED(program='str_case_and_strip') tests/test_js_backend.py::NodeRunsEmittedJSTest::test_programs_match_cpython\nSUBFAILED(program='str_split_join_replace') tests/test_js_backend.py::NodeRunsEmittedJSTest::test_programs_match_cpython\nSUBFAILED(program='str_search') tests/test_js_backend.py::NodeRunsEmittedJSTest::test_programs_match_cpython\nSUBFAILED(program='str_predicates') tests/test_js_backend.py::NodeRunsEmittedJSTest::test_programs_match_cpython\nSUBFAILED(program='str_format_and_str') tests/test_js_backend.py::NodeRunsEmittedJSTest::test_programs_match_cpython\nSUBFAILED(program='enumerate_and_functions') tests/test_js_backend.py::NodeRunsEmittedJSTest::test_programs_match_cpython\nFAILED tests/test_js_backend.py::NodeRunsEmittedJSTest::test_range_zero_step_raises\nSUBFAILED['a'.split('')] tests/test_js_backend.py::NodeRunsEmittedJSTest::test_str_errors_raise_like_python\nSUBFAILED['abc'.index('z')] tests/test_js_backend.py::NodeRunsEmittedJSTest::test_str_errors_raise_like_python\nSUBFAILED['-'.join(['a', 1])] tests/test_js_backend.py::NodeRunsEmittedJSTest::test_str_errors_raise_like_python\nSUBFAILED['{} {}'.format(1)] tests/test_js_backend.py::NodeRunsEmittedJSTest::test_str_errors_raise_like_python\nSUBFAILED['{x}'.format()] tests/test_js_backend.py::NodeRunsEmittedJSTest::test_str_errors_raise_like_python\nSUBFAILED[len(5)] tests/test_js_backend.py::NodeRunsEmittedJSTest::test_str_errors_raise_like_python\nFAILED tests/test_js_backend.py::NodeRunsEmittedJSTest::test_unsupported_format_field_fails_loudly\nSUBFAILED(program='auditor_cases.py') tests/test_js_semantics.py::ProgramsMatchCPythonTest::test_node_output_equals_cpython\nSUBFAILED(program='builtins_misc.py') tests/test_js_semantics.py::ProgramsMatchCPythonTest::test_node_output_equals_cpython\nSUBFAILED(program='core_semantics.py') tests/test_js_semantics.py::ProgramsMatchCPythonTest::test_node_output_equals_cpython\nSUBFAILED(program='exceptions.py') tests/test_js_semantics.py::ProgramsMatchCPythonTest::test_node_output_equals_cpython\nSUBFAILED(program='mutation_during_iteration.py') tests/test_js_semantics.py::ProgramsMatchCPythonTest::test_node_output_equals_cpython\nSUBFAILED(program='non_str_receivers.py') tests/test_js_semantics.py::ProgramsMatchCPythonTest::test_node_output_equals_cpython\nSUBFAILED(program='str_bounds.py') tests/test_js_semantics.py::ProgramsMatchCPythonTest::test_node_output_equals_cpython\nSUBFAILED(program='str_methods.py') tests/test_js_semantics.py::ProgramsMatchCPythonTest::test_node_output_equals_cpython\nSUBFAILED(program='tour.py') tests/test_js_semantics.py::ProgramsMatchCPythonTest::test_node_output_equals_cpython\nSUBFAILED(program='auditor_cases.py') tests/test_js_semantics.py::ProgramsMatchCPythonTest::test_ts_twin_is_checked\nSUBFAILED(program='builtins_misc.py') tests/test_js_semantics.py::ProgramsMatchCPythonTest::test_ts_twin_is_checked\nSUBFAILED(program='core_semantics.py') tests/test_js_semantics.py::ProgramsMatchCPythonTest::test_ts_twin_is_checked\nSUBFAILED(program='exceptions.py') tests/test_js_semantics.py::ProgramsMatchCPythonTest::test_ts_twin_is_checked\nSUBFAILED(program='mutation_during_iteration.py') tests/test_js_semantics.py::ProgramsMatchCPythonTest::test_ts_twin_is_checked\nSUBFAILED(program='non_str_receivers.py') tests/test_js_semantics.py::ProgramsMatchCPythonTest::test_ts_twin_is_checked\nSUBFAILED(program='str_bounds.py') tests/test_js_semantics.py::ProgramsMatchCPythonTest::test_ts_twin_is_checked\nSUBFAILED(program='str_methods.py') tests/test_js_semantics.py::ProgramsMatchCPythonTest::test_ts_twin_is_checked\nSUBFAILED(program='tour.py') tests/test_js_semantics.py::ProgramsMatchCPythonTest::test_ts_twin_is_checked\nFAILED tests/test_js_semantics.py::SyntaxCheckTest::test_validate_js_rejects_bad_javascript\nFAILED tests/test_rwl.py::RwastTest::test_python_round_trip_is_stable_and_equivalent\n41 failed, 147 passed, 218 subtests passed in 25.82s"
+    },
+    {
+      "name": "ruff check",
+      "ok": true,
+      "rc": 0,
+      "secs": 0.1,
+      "detail": ""
+    }
+  ],
+  "findings": []
+}
+
+| step | result | detail | secs |
+|---|---|---|---|
+| venv | PASS |  | 1.6 |
+| pip install -e | PASS |  | 1.5 |
+| pytest -W error | PASS | 155 passed 251 subtests | 27.7 |
+| encoding check | FAIL | 41 failed 147 passed 218 subtests | 26.1 |
+| ruff check | PASS |  | 0.1 |
+
+**Findings:** 0
+
+**Overall: FAIL**

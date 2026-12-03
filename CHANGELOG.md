@@ -17,8 +17,11 @@
   the paid fresh-set judge runner (cap $315 of the $320 total, stops on billing errors), and `run_fresh.py`.
 - `tests/test_phase4_shadow.py`: 13 tests, including property tests that shadow mode never alters outputs, that
   everything fails closed, and that judges are off by default. 188 passed, 2 skipped.
-- Fresh-set results are in `results/phase4/SUMMARY.md`. The free local profile reaches 67.8% precision at 10% coverage
-  and is not certified at any level. Nothing is certified at 1% or 2%.
+- Fresh-set results are in `results/phase4/SUMMARY.md`. Nothing is certified at 1%, 2% or 5%.
+  - Free local profile: 67.8% precision at 10.0% coverage (6,311 claims).
+  - Frozen panel rule: 73.5% precision at 14.6% coverage (3,829 judged claims; 132 of 148 false accepts were unanimous
+    6/6).
+  - xAI spend $216.60 → $315.88 of the $320 cap.
 - `PHASE4_DESKTOP.md`: a Windows + GPU runbook, including the Seraphina shadow hook.
 - Finding: the int8 ONNX NLI is non-deterministic on the box's CPU, so the default profile leaves it out.
 

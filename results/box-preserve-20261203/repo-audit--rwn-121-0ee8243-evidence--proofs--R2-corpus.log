@@ -1,0 +1,119 @@
+--- tests/test_shadow_cli_input.py::test_bad_corpus_file_is_a_clear_error with fix removed (last 40 lines) ---
+=================================== FAILURES ===================================
+____________________ test_bad_corpus_file_is_a_clear_error _____________________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-253/test_bad_corpus_file_is_a_clea0')
+
+    def test_bad_corpus_file_is_a_clear_error(tmp_path):
+        claims = tmp_path / "claims.jsonl"
+        claims.write_text('{"claim": "a.", "doc_ids": ["1"]}\n', encoding="utf-8")
+        no_list = (b'{"doc_id": 1, "sentences": "not a list"}\n', "line 1: needs 'doc_id' and a 'sentences' list")
+        cases = BAD_INPUTS + [no_list]
+        for n, (data, what) in enumerate(cases):
+            f = tmp_path / f"corpus{n}.jsonl"
+            f.write_bytes(data)
+            rc, _, err = _shadow(tmp_path, b"", "--corpus", str(f), str(claims))
+>           _assert_usage_error(rc, err, f"{f}: {what}")
+
+tests/test_shadow_cli_input.py:75: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rc = 1
+err = 'Traceback (most recent call last):\n  File "<frozen runpy>", line 198, in _run_module_as_main\n  File "<frozen runpy>... line 325, in decode\nUnicodeDecodeError: \'utf-8\' codec can\'t decode byte 0xff in position 16: invalid start byte\n'
+what = '/tmp/pytest-of-box/pytest-253/test_bad_corpus_file_is_a_clea0/corpus0.jsonl: not UTF-8'
+
+    def _assert_usage_error(rc, err, what):
+>       assert rc == 2, err[-400:]
+E       AssertionError: t-proof-cz_dmi35/src/roman_wheel_node/shadow.py", line 470, in <module>
+E             sys.exit(_main())
+E                      ~~~~~^^
+E           File "/workspace/rv-rwn121/rpwork/revert-proof-cz_dmi35/src/roman_wheel_node/shadow.py", line 423, in _main
+E             for line in f:
+E                         ^
+E           File "<frozen codecs>", line 325, in decode
+E         UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 16: invalid start byte
+E         
+E       assert 1 == 2
+
+tests/test_shadow_cli_input.py:47: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_shadow_cli_input.py::test_bad_corpus_file_is_a_clear_error
+1 failed in 0.48s
+--- end ---
+{
+  "gate": "revert-proof",
+  "commit": "0ee8243eb2161b63cdddea46d5e46c8a5cfddf34",
+  "fix_commit": "ebd9320",
+  "tests": [
+    "tests/test_shadow_cli_input.py::test_bad_corpus_file_is_a_clear_error"
+  ],
+  "mode": "filtered-reverse",
+  "free_gb": 29.9,
+  "runner": "pytest",
+  "reverted_files": [
+    "src/roman_wheel_node/shadow.py"
+  ],
+  "kept_test_files": [
+    "tests/test_shadow_cli_input.py"
+  ],
+  "kept_test_hunks": 0,
+  "reverted_hunks": 2,
+  "mixed_hunks": [],
+  "whole_file": [],
+  "verdicts": {
+    "tests/test_shadow_cli_input.py::test_bad_corpus_file_is_a_clear_error": "PROVEN"
+  },
+  "verdict": "PROVEN",
+  "ok": true,
+  "steps": [
+    {
+      "name": "build at 0ee8243eb",
+      "ok": true,
+      "rc": 0,
+      "secs": 0.6,
+      "detail": "ok"
+    },
+    {
+      "name": "tests/test_shadow_cli_input.py::test_bad_corpus_file_is_a_clear_error passes at 0ee8243eb",
+      "ok": true,
+      "rc": 0,
+      "secs": 1.1,
+      "detail": "PASSED: 1 passed, 0 failed, 0 errors, 0 skipped"
+    },
+    {
+      "name": "apply removal",
+      "ok": true,
+      "rc": 0,
+      "secs": 0.0,
+      "detail": "1 file(s): src/roman_wheel_node/shadow.py; kept 0 test hunk(s), 1 test file(s)"
+    },
+    {
+      "name": "build with fix removed",
+      "ok": true,
+      "rc": 0,
+      "secs": 0.6,
+      "detail": "ok"
+    },
+    {
+      "name": "tests/test_shadow_cli_input.py::test_bad_corpus_file_is_a_clear_error fails with fix removed",
+      "ok": true,
+      "rc": 1,
+      "secs": 0.7,
+      "detail": "PROVEN: 0 passed, 1 failed, 0 errors, 0 skipped"
+    }
+  ],
+  "findings": []
+}
+
+| step | result | detail | secs |
+|---|---|---|---|
+| build at 0ee8243eb | PASS | ok | 0.6 |
+| tests/test_shadow_cli_input.py::test_bad_corpus_file_is_a_clear_error passes at 0ee8243eb | PASS | PASSED: 1 passed, 0 failed, 0 errors, 0 skipped | 1.1 |
+| apply removal | PASS | 1 file(s): src/roman_wheel_node/shadow.py; kept 0 test hunk(s), 1 test file(s) | 0.0 |
+| build with fix removed | PASS | ok | 0.6 |
+| tests/test_shadow_cli_input.py::test_bad_corpus_file_is_a_clear_error fails with fix removed | PASS | PROVEN: 0 passed, 1 failed, 0 errors, 0 skipped | 0.7 |
+
+**Findings:** 0
+
+**Overall: PASS**
+VERDICT tests/test_shadow_cli_input.py::test_bad_corpus_file_is_a_clear_error PROVEN

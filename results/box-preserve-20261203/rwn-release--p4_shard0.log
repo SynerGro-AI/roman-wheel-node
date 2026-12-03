@@ -1,0 +1,13 @@
+spent $310.0688; 4086 items, 606 uncached calls; estimated $4.20 (J1 $0.06, J10 $0.52, J2 $0.20, J4 $0.53, J7 $1.87, J9 $1.02); projected $314.27 vs cap $315.0
+STOP: spend cap reached: spend $315.0415 reached the cap $315.00
+STOP: spend cap reached: spend $315.0415 reached the cap $315.00
+STOP: spend cap reached: spend $315.0415 reached the cap $315.00
+STOP: spend cap reached: spend $315.0415 reached the cap $315.00
+STOP: spend cap reached: spend $315.0415 reached the cap $315.00
+STOP: spend cap reached: spend $315.0415 reached the cap $315.00
+STOP: spend cap reached: spend $315.0415 reached the cap $315.00
+STOP: spend cap reached: spend $315.0415 reached the cap $315.00
+STOP: spend cap reached: spend $315.0415 reached the cap $315.00
+done 200; spend $315.04
+done 400; spend $315.04
+finished: done 597/606; spend $315.8045; rc=2

@@ -1,0 +1,216 @@
+diff --git a/tests/test_fail_closed.py b/tests/test_fail_closed.py
+index 42707cc..646650b 100644
+--- a/tests/test_fail_closed.py
++++ b/tests/test_fail_closed.py
+@@ -6,11 +6,16 @@ import os
+ import random
+ import uuid
+ 
+-from hypothesis import HealthCheck, given, settings  # a required test dependency ([test] extra): no silent skip
+-from hypothesis import strategies as st
+-
+ from roman_wheel_node.trace import ClaimTrace, replay
+ 
++try:
++    from hypothesis import HealthCheck, given, settings
++    from hypothesis import strategies as st
++
++    HAVE_HYP = True
++except ImportError:  # pragma: no cover
++    HAVE_HYP = False
++
+ 
+ def _case(tmp, ops, band, allow_hedge, mode):
+     t = ClaimTrace(
+@@ -40,25 +45,29 @@ def _case(tmp, ops, band, allow_hedge, mode):
+     assert rep.n_admitted == len(held) and rep.n_records == len(ops)
+ 
+ 
+-band_st = st.one_of(st.none(), st.tuples(st.floats(0, 1), st.floats(0, 1)).map(lambda x: (min(x), max(x))))
+-
+-op_st = st.tuples(
+-    st.sampled_from([0, 1, 1, 1]),
+-    st.dictionaries(st.sampled_from(list("abcd")), st.floats(-1, 2, allow_nan=False), max_size=4),
+-    st.booleans(),
+-    st.lists(st.integers(0, 40), max_size=2),
++band_st = (
++    st.one_of(st.none(), st.tuples(st.floats(0, 1), st.floats(0, 1)).map(lambda x: (min(x), max(x))))
++    if HAVE_HYP
++    else None
+ )
+ 
++if HAVE_HYP:
++    op_st = st.tuples(
++        st.sampled_from([0, 1, 1, 1]),
++        st.dictionaries(st.sampled_from(list("abcd")), st.floats(-1, 2, allow_nan=False), max_size=4),
++        st.booleans(),
++        st.lists(st.integers(0, 40), max_size=2),
++    )
+ 
+-@settings(max_examples=200, deadline=None, suppress_health_check=[HealthCheck.function_scoped_fixture])
+-@given(
+-    ops=st.lists(op_st, max_size=20),
+-    band=band_st,
+-    allow_hedge=st.booleans(),
+-    mode=st.sampled_from(["geomean", "product", "bayes"]),
+-)
+-def test_property_fail_closed(tmp_path, ops, band, allow_hedge, mode):
+-    _case(str(tmp_path), ops, band, allow_hedge, mode)
++    @settings(max_examples=200, deadline=None, suppress_health_check=[HealthCheck.function_scoped_fixture])
++    @given(
++        ops=st.lists(op_st, max_size=20),
++        band=band_st,
++        allow_hedge=st.booleans(),
++        mode=st.sampled_from(["geomean", "product", "bayes"]),
++    )
++    def test_property_fail_closed(tmp_path, ops, band, allow_hedge, mode):
++        _case(str(tmp_path), ops, band, allow_hedge, mode)
+ 
+ 
+ def test_fail_closed_fuzz_loop(tmp_path):
+diff --git a/tests/test_phase4_shadow.py b/tests/test_phase4_shadow.py
+index 284be47..d741717 100644
+--- a/tests/test_phase4_shadow.py
++++ b/tests/test_phase4_shadow.py
+@@ -8,8 +8,6 @@ import uuid
+ from pathlib import Path
+ 
+ import pytest
+-from hypothesis import HealthCheck, given, settings  # a required test dependency ([test] extra): no silent skip
+-from hypothesis import strategies as st
+ 
+ from roman_wheel_node import fresh as FR
+ from roman_wheel_node.policy import (
+@@ -24,6 +22,14 @@ from roman_wheel_node.policy import (
+ from roman_wheel_node.shadow import FrozenNode, ShadowRunner
+ from roman_wheel_node.sources import BM25, LocalSources, exact_gate, sha256
+ 
++try:
++    from hypothesis import HealthCheck, given, settings
++    from hypothesis import strategies as st
++
++    HAVE_HYP = True
++except ImportError:  # pragma: no cover
++    HAVE_HYP = False
++
+ EV = ["Vitamin D supplementation reduced the incidence of acute respiratory infection in the trial."]
+ TRUST = {sha256(s) for s in EV}
+ 
+@@ -83,7 +89,7 @@ class Out:
+         self.v = v
+ 
+ 
+-class TestShadowProperties:  # hypothesis property tests
++if HAVE_HYP:
+     outputs = st.one_of(
+         st.none(),
+         st.integers(),
+@@ -111,7 +117,7 @@ class TestShadowProperties:  # hypothesis property tests
+         trusted=st.booleans(),
+         claims=st.lists(st.text(max_size=30), max_size=3),
+     )
+-    def test_shadow_returns_the_agent_output_unchanged(self, tmp_path, out, raw, ev, boom, trusted, claims):
++    def test_shadow_returns_the_agent_output_unchanged(tmp_path, out, raw, ev, boom, trusted, claims):
+         def src(claim, sents):
+             if boom:
+                 raise RuntimeError("source crashed")
+@@ -138,7 +144,7 @@ class TestShadowProperties:  # hypothesis property tests
+ 
+     @settings(max_examples=60, deadline=None, suppress_health_check=[HealthCheck.function_scoped_fixture])
+     @given(nli2=st.floats(0, 1), ov=st.floats(0, 1), contra=st.floats(0, 1))
+-    def test_enforce_releases_only_accepts(self, tmp_path, nli2, ov, contra):
++    def test_enforce_releases_only_accepts(tmp_path, nli2, ov, contra):
+         r = runner(tmp_path, sources=fake_sources(nli2, ov, contra), enforce=True, on_withhold=lambda o, v: "WITHHELD")
+         res = r.wrap(lambda: "answer", extract=lambda o: [("claim", EV)])()
+         v = json.loads(Path(r.fresh_path).read_text(encoding="utf-8").splitlines()[-1])["outcome"]
+diff --git a/tests/test_trace.py b/tests/test_trace.py
+index 9e6ee19..2ae043b 100644
+--- a/tests/test_trace.py
++++ b/tests/test_trace.py
+@@ -9,12 +9,18 @@ import uuid
+ from pathlib import Path
+ 
+ import pytest
+-from hypothesis import HealthCheck, given, settings  # a required test dependency ([test] extra): no silent skip
+-from hypothesis import strategies as st
+ 
+ from roman_wheel_node import LiveWeights, ThresholdLearner, roman_wheel_node
+ from roman_wheel_node.trace import _TOKEN, Claim, ClaimTrace, TamperError, replay
+ 
++try:
++    from hypothesis import HealthCheck, given, settings
++    from hypothesis import strategies as st
++
++    HAVE_HYP = True
++except ImportError:  # pragma: no cover
++    HAVE_HYP = False
++
+ 
+ class Clock:
+     def __init__(self):
+@@ -400,36 +406,35 @@ def _fuzz_case(tmp, ops, mode, allow_hedge):
+     t.verify()
+ 
+ 
+-score_st = st.floats(min_value=-2, max_value=3, allow_nan=False)
+-op_st = st.tuples(
+-    st.sampled_from([0, 1, 1, 1]),
+-    st.dictionaries(st.sampled_from(list("abcde")), score_st, max_size=4),
+-    st.lists(st.integers(0, 50), max_size=3),
+-)
+-
+-
+-@settings(max_examples=150, deadline=None, suppress_health_check=[HealthCheck.function_scoped_fixture])
+-@given(
+-    ops=st.lists(op_st, max_size=25),
+-    mode=st.sampled_from(["geomean", "product", "bayes"]),
+-    allow_hedge=st.booleans(),
+-)
+-def test_property_invariants(tmp_path, ops, mode, allow_hedge):
+-    _fuzz_case(str(tmp_path), ops, mode, allow_hedge)
+-
+-
+-@settings(max_examples=200, deadline=None)
+-@given(
+-    st.lists(st.floats(min_value=-5, max_value=5, allow_nan=False), max_size=8),
+-    st.sampled_from(["geomean", "product"]),
+-)
+-def test_property_node_bounds(ws, mode):
+-    eff, op, status = roman_wheel_node(1, ws, mode=mode)
+-    assert 0.0 <= eff <= 1.0
+-    if not ws or any(min(1, max(0, w)) == 0 for w in ws):
+-        assert status == "BLOCK" and eff == 0.0
+-    if ws and all(w >= 1 for w in ws):
+-        assert eff == 1.0
++if HAVE_HYP:
++    score_st = st.floats(min_value=-2, max_value=3, allow_nan=False)
++    op_st = st.tuples(
++        st.sampled_from([0, 1, 1, 1]),
++        st.dictionaries(st.sampled_from(list("abcde")), score_st, max_size=4),
++        st.lists(st.integers(0, 50), max_size=3),
++    )
++
++    @settings(max_examples=150, deadline=None, suppress_health_check=[HealthCheck.function_scoped_fixture])
++    @given(
++        ops=st.lists(op_st, max_size=25),
++        mode=st.sampled_from(["geomean", "product", "bayes"]),
++        allow_hedge=st.booleans(),
++    )
++    def test_property_invariants(tmp_path, ops, mode, allow_hedge):
++        _fuzz_case(str(tmp_path), ops, mode, allow_hedge)
++
++    @settings(max_examples=200, deadline=None)
++    @given(
++        st.lists(st.floats(min_value=-5, max_value=5, allow_nan=False), max_size=8),
++        st.sampled_from(["geomean", "product"]),
++    )
++    def test_property_node_bounds(ws, mode):
++        eff, op, status = roman_wheel_node(1, ws, mode=mode)
++        assert 0.0 <= eff <= 1.0
++        if not ws or any(min(1, max(0, w)) == 0 for w in ws):
++            assert status == "BLOCK" and eff == 0.0
++        if ws and all(w >= 1 for w in ws):
++            assert eff == 1.0
+ 
+ 
+ def test_randomized_fuzz_loop(tmp_path):

@@ -1,0 +1,102 @@
+--- tests/test_shadow_cli_input.py::test_stdin_claim_with_unicode_line_separators_is_one_claim with fix removed (last 40 lines) ---
+F                                                                        [100%]
+=================================== FAILURES ===================================
+__________ test_stdin_claim_with_unicode_line_separators_is_one_claim __________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-247/test_stdin_claim_with_unicode_0')
+
+    def test_stdin_claim_with_unicode_line_separators_is_one_claim(tmp_path):
+        claim = "line\u2028sep and NEL\x85 and PS\u2029 caf\u00e9"
+        lines = [json.dumps({"claim": claim, "evidence": ["x y"]}, ensure_ascii=False), json.dumps({"claim": "b."})]
+        rc, out, err = _shadow(tmp_path, ("\r\n".join(lines) + "\n").encode("utf-8"), "-")
+>       assert rc == 0, err[-400:]
+E       AssertionError:                                        [--nli-dir NLI_DIR] [--nli2 NLI2]
+E                                                  [--hf-cache HF_CACHE]
+E                                                  [--device DEVICE] [--enforce]
+E                                                  claims
+E         python -m roman_wheel_node.shadow: error: stdin: line 1: not JSON (JSONDecodeError: Unterminated string starting at: line 1 column 11 (char 10))
+E         
+E       assert 2 == 0
+
+tests/test_shadow_cli_input.py:30: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_shadow_cli_input.py::test_stdin_claim_with_unicode_line_separators_is_one_claim
+1 failed in 0.51s
+--- end ---
+{
+  "gate": "revert-proof",
+  "commit": "0ee8243eb2161b63cdddea46d5e46c8a5cfddf34",
+  "fix_commit": "a4ad077",
+  "tests": [
+    "tests/test_shadow_cli_input.py::test_stdin_claim_with_unicode_line_separators_is_one_claim"
+  ],
+  "mode": "filtered-reverse",
+  "free_gb": 29.7,
+  "runner": "pytest",
+  "reverted_files": [
+    "src/roman_wheel_node/shadow.py"
+  ],
+  "kept_test_files": [
+    "tests/test_shadow_cli_input.py"
+  ],
+  "kept_test_hunks": 0,
+  "reverted_hunks": 1,
+  "mixed_hunks": [],
+  "whole_file": [],
+  "verdicts": {
+    "tests/test_shadow_cli_input.py::test_stdin_claim_with_unicode_line_separators_is_one_claim": "PROVEN"
+  },
+  "verdict": "PROVEN",
+  "ok": true,
+  "steps": [
+    {
+      "name": "build at 0ee8243eb",
+      "ok": true,
+      "rc": 0,
+      "secs": 0.6,
+      "detail": "ok"
+    },
+    {
+      "name": "tests/test_shadow_cli_input.py::test_stdin_claim_with_unicode_line_separators_is_one_claim passes at 0ee8243eb",
+      "ok": true,
+      "rc": 0,
+      "secs": 0.7,
+      "detail": "PASSED: 1 passed, 0 failed, 0 errors, 0 skipped"
+    },
+    {
+      "name": "apply removal",
+      "ok": true,
+      "rc": 0,
+      "secs": 0.0,
+      "detail": "1 file(s): src/roman_wheel_node/shadow.py; kept 0 test hunk(s), 1 test file(s)"
+    },
+    {
+      "name": "build with fix removed",
+      "ok": true,
+      "rc": 0,
+      "secs": 0.6,
+      "detail": "ok"
+    },
+    {
+      "name": "tests/test_shadow_cli_input.py::test_stdin_claim_with_unicode_line_separators_is_one_claim fails with fix removed",
+      "ok": true,
+      "rc": 1,
+      "secs": 0.7,
+      "detail": "PROVEN: 0 passed, 1 failed, 0 errors, 0 skipped"
+    }
+  ],
+  "findings": []
+}
+
+| step | result | detail | secs |
+|---|---|---|---|
+| build at 0ee8243eb | PASS | ok | 0.6 |
+| tests/test_shadow_cli_input.py::test_stdin_claim_with_unicode_line_separators_is_one_claim passes at 0ee8243eb | PASS | PASSED: 1 passed, 0 failed, 0 errors, 0 skipped | 0.7 |
+| apply removal | PASS | 1 file(s): src/roman_wheel_node/shadow.py; kept 0 test hunk(s), 1 test file(s) | 0.0 |
+| build with fix removed | PASS | ok | 0.6 |
+| tests/test_shadow_cli_input.py::test_stdin_claim_with_unicode_line_separators_is_one_claim fails with fix removed | PASS | PROVEN: 0 passed, 1 failed, 0 errors, 0 skipped | 0.7 |
+
+**Findings:** 0
+
+**Overall: PASS**
+VERDICT tests/test_shadow_cli_input.py::test_stdin_claim_with_unicode_line_separators_is_one_claim PROVEN

@@ -1,0 +1,72 @@
+{
+  "gate": "revert-proof",
+  "commit": "c9b17631ea66cadf8423d6da70f4b4becf3a7e68",
+  "reverted_files": [
+    ".github/workflows/ci.yml",
+    "PHASE4_DESKTOP.md",
+    "README.md",
+    "benchmarks/train_sim.py",
+    "phase3/check_box.py",
+    "phase3/evaluate.py",
+    "phase3/factcheck/interfaces.py",
+    "phase3/factcheck/scifact.py",
+    "phase3/features.py",
+    "phase3/features_r5.py",
+    "phase3/features_rv3.py",
+    "phase3/fewshot.py",
+    "phase3/judges.py",
+    "phase3/label_review.py",
+    "phase3/nli_base.py",
+    "phase3/p3c_select.py",
+    "phase3/report.py",
+    "phase3/retrieval_lab.py",
+    "phase3/s2_data.py",
+    "phase3/s2_eval.py",
+    "phase3/s2_features.py",
+    "phase3/s2_judges.py",
+    "phase3/s3e_eval.py",
+    "phase4/export_policy.py",
+    "phase4/fresh_data.py",
+    "phase4/fresh_judges.py",
+    "phase4/run_fresh.py",
+    "phase4/summary.py",
+    "phase4b/run_structural.py",
+    "phase5/eval_pair_checker.py",
+    "phase5/make_bundle.py",
+    "phase5/measure_fp2.py",
+    "phase5/train_pair_checker.py",
+    "phase5/write_protocol.py",
+    "phase6/refit_policy_42.py",
+    "phase6/refit_policy_43.py",
+    "phase6/structural_scifact.py",
+    "phase6/structural_scifact_43.py",
+    "src/roman_wheel_node/bench/__main__.py",
+    "src/roman_wheel_node/bench/generator.py",
+    "src/roman_wheel_node/core.py",
+    "src/roman_wheel_node/dependence.py",
+    "src/roman_wheel_node/fresh.py",
+    "src/roman_wheel_node/shadow.py",
+    "src/roman_wheel_node/sources.py",
+    "src/roman_wheel_node/trace.py"
+  ],
+  "ok": false,
+  "steps": [
+    {
+      "name": "reverse-apply 46 file(s)",
+      "ok": false,
+      "rc": 1,
+      "secs": 0.1,
+      "detail": ".github/workflows/ci.yml, PHASE4_DESKTOP.md, README.md, benchmarks/train_sim.py, phase3/check_box.py, phase3/evaluate.py, phase3/factcheck/interfaces.py, phase3/factcheck/scifact.py, phase3/features.p",
+      "log_tail": "Applied patch to 'phase6/structural_scifact.py' cleanly.\nApplied patch to 'phase6/refit_policy_43.py' cleanly.\nApplied patch to 'phase6/refit_policy_42.py' cleanly.\nApplied patch to 'phase5/write_protocol.py' cleanly.\nApplied patch to 'phase5/train_pair_checker.py' with conflicts.\nApplied patch to 'phase5/measure_fp2.py' cleanly.\nApplied patch to 'phase5/make_bundle.py' cleanly.\nApplied patch to 'phase5/eval_pair_checker.py' cleanly.\nApplied patch to 'phase4b/run_structural.py' cleanly.\nApplied patch to 'phase4/summary.py' cleanly.\nApplied patch to 'phase4/run_fresh.py' with conflicts.\nApplied patch to 'phase4/fresh_judges.py' cleanly.\nApplied patch to 'phase4/fresh_data.py' cleanly.\nApplied patch to 'phase4/export_policy.py' cleanly.\nApplied patch to 'phase3/s3e_eval.py' cleanly.\nApplied patch to 'phase3/s2_judges.py' cleanly.\nApplied patch to 'phase3/s2_features.py' cleanly.\nApplied patch to 'phase3/s2_eval.py' cleanly.\nApplied patch to 'phase3/s2_data.py' cleanly.\nApplied patch to 'phase3/retrieval_lab.py' cleanly.\nApplied patch to 'phase3/report.py' cleanly.\nApplied patch to 'phase3/p3c_select.py' cleanly.\nApplied patch to 'phase3/nli_base.py' cleanly.\nApplied patch to 'phase3/label_review.py' cleanly.\nApplied patch to 'phase3/judges.py' cleanly.\nApplied patch to 'phase3/fewshot.py' cleanly.\nApplied patch to 'phase3/features_rv3.py' cleanly.\nApplied patch to 'phase3/features_r5.py' cleanly.\nApplied patch to 'phase3/features.py' cleanly.\nApplied patch to 'phase3/factcheck/scifact.py' cleanly.\nApplied patch to 'phase3/factcheck/interfaces.py' cleanly.\nApplied patch to 'phase3/evaluate.py' cleanly.\nApplied patch to 'phase3/check_box.py' cleanly.\nApplied patch to 'benchmarks/train_sim.py' cleanly.\nApplied patch to 'README.md' cleanly.\nApplied patch to 'PHASE4_DESKTOP.md' cleanly.\nApplied patch to '.github/workflows/ci.yml' cleanly.\nU phase4/run_fresh.py\nU phase5/train_pair_checker.py\nU src/roman_wheel_node/shadow.py"
+    }
+  ],
+  "findings": []
+}
+
+| step | result | detail | secs |
+|---|---|---|---|
+| reverse-apply 46 file(s) | FAIL | .github/workflows/ci.yml, PHASE4_DESKTOP.md, README.md, benchmarks/train_sim.py, phase3/check_box.py, phase3/evaluate.py, phase3/factcheck/interfaces.py, phase3/factcheck/scifact.py, phase3/features.p | 0.1 |
+
+**Findings:** 0
+
+**Overall: FAIL**

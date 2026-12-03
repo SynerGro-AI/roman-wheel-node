@@ -1,0 +1,13 @@
+drop1 rc=1 tb=0 stdout=FAILED  stderr=manifest sha256 does not reproduce
+label rc=0 tb=0 stdout=manifest reproduces from data  stderr=
+nokey rc=2 tb=0 stdout= stderr=/workspace/rv-0f37aac/xdg/mcases/nokey.json: every covidfact item needs the keys claim, label3, evidence, unit
+trunc rc=2 tb=0 stdout= stderr=cannot read /workspace/rv-0f37aac/xdg/mcases/trunc.json: JSONDecodeError: Unterminated string starting at: lin
+bin rc=2 tb=0 stdout= stderr=cannot read /workspace/rv-0f37aac/xdg/mcases/bin.json: UnicodeDecodeError: 'utf-8' codec can't decode byte 0xf
+deep rc=2 tb=0 stdout= stderr=cannot read /workspace/rv-0f37aac/xdg/mcases/deep.json: RecursionError: maximum recursion depth exceeded while
+dict rc=2 tb=0 stdout= stderr=/workspace/rv-0f37aac/xdg/mcases/dict.json: expected a JSON list of item objects, each with a 'ds' key
+ints rc=2 tb=0 stdout= stderr=/workspace/rv-0f37aac/xdg/mcases/ints.json: expected a JSON list of item objects, each with a 'ds' key
+empty rc=2 tb=0 stdout= stderr=cannot read /workspace/rv-0f37aac/xdg/mcases/empty.json: JSONDecodeError: Expecting value: line 1 column 1 (ch
+dir rc=2 tb=0 stdout= stderr=missing /workspace/rv-0f37aac/xdg/mcases/dir: the internal COVID-Fact cache (licence unclear, never distribute
+missing rc=2 tb=0 stdout= stderr=missing /workspace/rv-0f37aac/xdg/mcases/missing.json: the internal COVID-Fact cache (licence unclear, never d
+flip rc=1
+note: 'label' case rewrote a non-SUPPORT label to another non-SUPPORT value; the split only reads label3=='SUPPORT', so rc 0 is correct

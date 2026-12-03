@@ -1,0 +1,27 @@
+{
+  "gate": "revert-proof",
+  "commit": "c9b17631ea66cadf8423d6da70f4b4becf3a7e68",
+  "reverted_files": [
+    "src/roman_wheel_node/shadow.py"
+  ],
+  "ok": false,
+  "steps": [
+    {
+      "name": "reverse-apply 1 file(s)",
+      "ok": false,
+      "rc": 1,
+      "secs": 0.0,
+      "detail": "src/roman_wheel_node/shadow.py",
+      "log_tail": "Applied patch to 'src/roman_wheel_node/shadow.py' with conflicts.\nU src/roman_wheel_node/shadow.py"
+    }
+  ],
+  "findings": []
+}
+
+| step | result | detail | secs |
+|---|---|---|---|
+| reverse-apply 1 file(s) | FAIL | src/roman_wheel_node/shadow.py | 0.0 |
+
+**Findings:** 0
+
+**Overall: FAIL**

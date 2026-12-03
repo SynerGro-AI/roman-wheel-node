@@ -1,0 +1,95 @@
+--- tests/test_repo_data.py::test_tampered_or_stale_data_is_rejected with fix removed (last 40 lines) ---
+F                                                                        [100%]
+=================================== FAILURES ===================================
+___________________ test_tampered_or_stale_data_is_rejected ____________________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-265/test_tampered_or_stale_data_is0')
+
+    def test_tampered_or_stale_data_is_rejected(tmp_path):
+        with open(FT.FEATURES, "rb") as f:
+            features = f.read()
+        with pytest.raises(FT.FetchError, match="scifact_step2_features.json: sha256"):
+            FT.build(b"", features.replace(b'"overlap": 0.05', b'"overlap": 0.06', 1))
+        d = tmp_path / FT.SUBDIR
+        d.mkdir()
+        (d / "items.json").write_text("[]\n", encoding="utf-8")
+        problems = FT.verify_installed(str(tmp_path))
+>       assert any("items.json: sha256" in p for p in problems) and any(
+            "missing" in p and "local.json" in p for p in problems
+        )
+E       assert (False)
+E        +  where False = any(<generator object test_tampered_or_stale_data_is_rejected.<locals>.<genexpr> at 0x7fbe41129700>)
+
+tests/test_repo_data.py:83: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_repo_data.py::test_tampered_or_stale_data_is_rejected - ass...
+1 failed in 0.42s
+--- end ---
+{
+  "gate": "revert-proof",
+  "commit": "0ee8243eb2161b63cdddea46d5e46c8a5cfddf34",
+  "fix_commit": "-",
+  "tests": [
+    "tests/test_repo_data.py::test_tampered_or_stale_data_is_rejected"
+  ],
+  "mode": "patch",
+  "free_gb": 29.9,
+  "runner": "pytest",
+  "patch_file": "/workspace/repo-audit/rwn-121-0ee8243-evidence/proofs-input/patches/r6b-no-pin-check.diff",
+  "verdicts": {
+    "tests/test_repo_data.py::test_tampered_or_stale_data_is_rejected": "PROVEN"
+  },
+  "verdict": "PROVEN",
+  "ok": true,
+  "steps": [
+    {
+      "name": "build at 0ee8243eb",
+      "ok": true,
+      "rc": 0,
+      "secs": 0.6,
+      "detail": "ok"
+    },
+    {
+      "name": "tests/test_repo_data.py::test_tampered_or_stale_data_is_rejected passes at 0ee8243eb",
+      "ok": true,
+      "rc": 0,
+      "secs": 0.6,
+      "detail": "PASSED: 1 passed, 0 failed, 0 errors, 0 skipped"
+    },
+    {
+      "name": "apply removal",
+      "ok": true,
+      "rc": 0,
+      "secs": 0.0,
+      "detail": "1 file(s): scripts/fetch_test_data.py"
+    },
+    {
+      "name": "build with fix removed",
+      "ok": true,
+      "rc": 0,
+      "secs": 0.6,
+      "detail": "ok"
+    },
+    {
+      "name": "tests/test_repo_data.py::test_tampered_or_stale_data_is_rejected fails with fix removed",
+      "ok": true,
+      "rc": 1,
+      "secs": 0.6,
+      "detail": "PROVEN: 0 passed, 1 failed, 0 errors, 0 skipped"
+    }
+  ],
+  "findings": []
+}
+
+| step | result | detail | secs |
+|---|---|---|---|
+| build at 0ee8243eb | PASS | ok | 0.6 |
+| tests/test_repo_data.py::test_tampered_or_stale_data_is_rejected passes at 0ee8243eb | PASS | PASSED: 1 passed, 0 failed, 0 errors, 0 skipped | 0.6 |
+| apply removal | PASS | 1 file(s): scripts/fetch_test_data.py | 0.0 |
+| build with fix removed | PASS | ok | 0.6 |
+| tests/test_repo_data.py::test_tampered_or_stale_data_is_rejected fails with fix removed | PASS | PROVEN: 0 passed, 1 failed, 0 errors, 0 skipped | 0.6 |
+
+**Findings:** 0
+
+**Overall: PASS**
+VERDICT tests/test_repo_data.py::test_tampered_or_stale_data_is_rejected PROVEN

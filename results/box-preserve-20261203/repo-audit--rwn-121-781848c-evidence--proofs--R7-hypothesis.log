@@ -1,0 +1,90 @@
+--- tests/test_test_deps.py::test_hypothesis_is_never_optional_in_tests with fix removed (last 40 lines) ---
+F                                                                        [100%]
+=================================== FAILURES ===================================
+__________________ test_hypothesis_is_never_optional_in_tests __________________
+
+    def test_hypothesis_is_never_optional_in_tests():
+        files = sorted(os.path.join(TESTS, f) for f in os.listdir(TESTS) if f.endswith(".py"))
+        users = [f for f in files if "hypothesis" in _read(f)]
+        assert len(users) >= 5  # the property-test files are really scanned
+        bad = [b for f in users for b in _guarded_imports(f)]
+>       assert bad == []
+E       AssertionError: assert ['test_fail_c...e try/except'] == []
+E         
+E         Left contains 3 more items, first extra item: 'test_fail_closed.py:11: hypothesis imported inside try/except'
+E         Use -v to get more diff
+
+tests/test_test_deps.py:44: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_test_deps.py::test_hypothesis_is_never_optional_in_tests - ...
+1 failed in 1.15s
+--- end ---
+{
+  "gate": "revert-proof",
+  "commit": "781848c116d2e9aae0e4458f35ee0d1b2ef330da",
+  "fix_commit": "-",
+  "tests": [
+    "tests/test_test_deps.py::test_hypothesis_is_never_optional_in_tests"
+  ],
+  "mode": "patch",
+  "free_gb": 34.8,
+  "runner": "pytest",
+  "patch_file": "/workspace/repo-audit/rwn-121-781848c-evidence/proofs-input/patches/r7-optional-hypothesis.diff",
+  "warning": "patch touches test files: ['tests/test_fail_closed.py', 'tests/test_phase4_shadow.py', 'tests/test_trace.py']",
+  "verdicts": {
+    "tests/test_test_deps.py::test_hypothesis_is_never_optional_in_tests": "PROVEN"
+  },
+  "verdict": "PROVEN",
+  "ok": true,
+  "steps": [
+    {
+      "name": "build at 781848c11",
+      "ok": true,
+      "rc": 0,
+      "secs": 2.0,
+      "detail": "ok"
+    },
+    {
+      "name": "tests/test_test_deps.py::test_hypothesis_is_never_optional_in_tests passes at 781848c11",
+      "ok": true,
+      "rc": 0,
+      "secs": 1.8,
+      "detail": "PASSED: 1 passed, 0 failed, 0 errors, 0 skipped"
+    },
+    {
+      "name": "apply removal",
+      "ok": true,
+      "rc": 0,
+      "secs": 0.0,
+      "detail": "3 file(s): tests/test_fail_closed.py, tests/test_phase4_shadow.py, tests/test_trace.py"
+    },
+    {
+      "name": "build with fix removed",
+      "ok": true,
+      "rc": 0,
+      "secs": 1.2,
+      "detail": "ok"
+    },
+    {
+      "name": "tests/test_test_deps.py::test_hypothesis_is_never_optional_in_tests fails with fix removed",
+      "ok": true,
+      "rc": 1,
+      "secs": 1.9,
+      "detail": "PROVEN: 0 passed, 1 failed, 0 errors, 0 skipped"
+    }
+  ],
+  "findings": []
+}
+
+| step | result | detail | secs |
+|---|---|---|---|
+| build at 781848c11 | PASS | ok | 2.0 |
+| tests/test_test_deps.py::test_hypothesis_is_never_optional_in_tests passes at 781848c11 | PASS | PASSED: 1 passed, 0 failed, 0 errors, 0 skipped | 1.8 |
+| apply removal | PASS | 3 file(s): tests/test_fail_closed.py, tests/test_phase4_shadow.py, tests/test_trace.py | 0.0 |
+| build with fix removed | PASS | ok | 1.2 |
+| tests/test_test_deps.py::test_hypothesis_is_never_optional_in_tests fails with fix removed | PASS | PROVEN: 0 passed, 1 failed, 0 errors, 0 skipped | 1.9 |
+
+**Findings:** 0
+
+**Overall: PASS**
+VERDICT tests/test_test_deps.py::test_hypothesis_is_never_optional_in_tests PROVEN

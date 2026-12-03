@@ -1,0 +1,32 @@
+/workspace/rwn-release/roman-wheel-node/phase3/judges.py:53: SyntaxWarning: invalid escape sequence '\$'
+  "J12": J("grok-4.20-0309-reasoning", "W", 3500, 1100, (), note="Phase 3c component-wise verifier: dropped after 47 calls (measured \$0.010/call, 2x the estimate; budget)"),
+/workspace/rwn-release/roman-wheel-node/phase3/judges.py:53: SyntaxWarning: invalid escape sequence '\$'
+  "J12": J("grok-4.20-0309-reasoning", "W", 3500, 1100, (), note="Phase 3c component-wise verifier: dropped after 47 calls (measured \$0.010/call, 2x the estimate; budget)"),
+/workspace/rwn-release/roman-wheel-node/phase3/judges.py:53: SyntaxWarning: invalid escape sequence '\$'
+  "J12": J("grok-4.20-0309-reasoning", "W", 3500, 1100, (), note="Phase 3c component-wise verifier: dropped after 47 calls (measured \$0.010/call, 2x the estimate; budget)"),
+/workspace/rwn-release/roman-wheel-node/phase3/judges.py:53: SyntaxWarning: invalid escape sequence '\$'
+  "J12": J("grok-4.20-0309-reasoning", "W", 3500, 1100, (), note="Phase 3c component-wise verifier: dropped after 47 calls (measured \$0.010/call, 2x the estimate; budget)"),
+spent so far $81.6636 over 16982 calls; 148 uncached calls; estimated $0.70 (J11 $0.70); projected total $82.36 vs cap $100.00
+done 148; total spend $87.0407 over 17547 calls
+spent so far $81.6636 over 16982 calls; 147 uncached calls; estimated $0.69 (J11 $0.69); projected total $82.36 vs cap $100.00
+done 147; total spend $87.4699 over 17590 calls
+spent so far $81.6636 over 16982 calls; 174 uncached calls; estimated $0.81 (J11 $0.81); projected total $82.47 vs cap $100.00
+done 174; total spend $87.8386 over 17624 calls
+spent so far $81.6636 over 16982 calls; 188 uncached calls; estimated $0.87 (J11 $0.87); projected total $82.54 vs cap $100.00
+done 188; total spend $87.9777 over 17639 calls
+spent so far $87.9777 over 17639 calls; 0 uncached calls; estimated $0.00 (); projected total $87.98 vs cap $100.00
+done 0; total spend $87.9777 over 17639 calls
+spent so far $87.9777 over 17639 calls; 0 uncached calls; estimated $0.00 (); projected total $87.98 vs cap $100.00
+p3c judges J11 train done Wed Oct 21 16:36:21 MDT 2026
+spent so far $87.9777 over 17639 calls; 122 uncached calls; estimated $0.56 (J11 $0.56); projected total $88.54 vs cap $100.00
+done 122; total spend $92.6073 over 18133 calls
+spent so far $87.9777 over 17639 calls; 152 uncached calls; estimated $0.72 (J11 $0.72); projected total $88.69 vs cap $100.00
+done 152; total spend $93.3334 over 18208 calls
+spent so far $87.9777 over 17639 calls; 160 uncached calls; estimated $0.74 (J11 $0.74); projected total $88.72 vs cap $100.00
+done 160; total spend $93.5480 over 18231 calls
+spent so far $87.9777 over 17639 calls; 166 uncached calls; estimated $0.77 (J11 $0.77); projected total $88.75 vs cap $100.00
+done 166; total spend $93.6323 over 18239 calls
+spent so far $93.6323 over 18239 calls; 0 uncached calls; estimated $0.00 (); projected total $93.63 vs cap $100.00
+done 0; total spend $93.6323 over 18239 calls
+spent so far $93.6323 over 18239 calls; 0 uncached calls; estimated $0.00 (); projected total $93.63 vs cap $100.00
+p3c judges J11 dev done Wed Oct 21 16:52:59 MDT 2026

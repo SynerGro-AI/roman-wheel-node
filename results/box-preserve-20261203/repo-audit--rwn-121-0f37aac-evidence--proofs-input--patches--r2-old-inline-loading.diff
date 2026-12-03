@@ -1,0 +1,26 @@
+diff --git a/src/roman_wheel_node/shadow.py b/src/roman_wheel_node/shadow.py
+index 5837c7e..b64c62f 100644
+--- a/src/roman_wheel_node/shadow.py
++++ b/src/roman_wheel_node/shadow.py
+@@ -489,11 +489,16 @@ def _main(argv: Optional[Sequence[str]] = None) -> int:
+     corpus = None
+     if args.corpus:
+         corpus = {}
+-        for i, d in _jsonl_objects(ap, args.corpus, _file_lines(ap, args.corpus)):
+-            if "doc_id" not in d or not isinstance(d.get("sentences"), list):
+-                ap.error(f"{args.corpus}: line {i}: needs 'doc_id' and a 'sentences' list")
+-            corpus[str(d["doc_id"])] = list(d["sentences"])
+-    items = _read_claims(ap, args.claims)
++        with open(args.corpus, encoding="utf-8") as f:
++            for line in f:
++                if line.strip():
++                    d = json.loads(line)
++                    corpus[str(d["doc_id"])] = list(d["sentences"])
++    if args.claims == "-":
++        items = [json.loads(line) for line in _read_text_lines(sys.stdin) if line.strip()]
++    else:
++        with open(args.claims, encoding="utf-8") as f:
++            items = [json.loads(line) for line in f if line.strip()]
+     trusted = {sha256(s) for it in items for s in it.get("evidence") or []} if args.trust_given_evidence else None
+     pol = load_policy(args.policy_file, args.policy_sha256)
+     if trusted is not None and pol.fingerprint == "fp2":

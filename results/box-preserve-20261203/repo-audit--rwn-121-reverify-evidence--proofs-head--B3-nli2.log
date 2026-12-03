@@ -1,0 +1,48 @@
+--- reverted test output (last 8 lines) ---
+        else:
+>           assert "torch/transformers not installed" in srcs.errors["nli2"]
+E           assert 'torch/transformers not installed' in "ModuleNotFoundError: No module named 'torch'"
+
+tests/test_errors_reported.py:43: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_errors_reported.py::test_unloadable_nli2_model_is_named_not_keyerror
+1 failed in 0.63s
+--- end ---
+{
+  "gate": "revert-proof",
+  "commit": "c9b17631ea66cadf8423d6da70f4b4becf3a7e68",
+  "fix_commit": "a13c7b8",
+  "test": "tests/test_errors_reported.py::test_unloadable_nli2_model_is_named_not_keyerror",
+  "reverted_files": [
+    "src/roman_wheel_node/shadow.py",
+    "src/roman_wheel_node/sources.py"
+  ],
+  "free_gb": 27.4,
+  "ok": true,
+  "steps": [
+    {
+      "name": "reverse-apply 2 file(s)",
+      "ok": true,
+      "rc": 0,
+      "secs": 0.0,
+      "detail": "src/roman_wheel_node/shadow.py, src/roman_wheel_node/sources.py"
+    },
+    {
+      "name": "test fails with fix reverted",
+      "ok": true,
+      "rc": 1,
+      "secs": 0.9,
+      "detail": "FAILED as expected"
+    }
+  ],
+  "findings": []
+}
+
+| step | result | detail | secs |
+|---|---|---|---|
+| reverse-apply 2 file(s) | PASS | src/roman_wheel_node/shadow.py, src/roman_wheel_node/sources.py | 0.0 |
+| test fails with fix reverted | PASS | FAILED as expected | 0.9 |
+
+**Findings:** 0
+
+**Overall: PASS**

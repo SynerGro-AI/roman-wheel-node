@@ -1,0 +1,48 @@
+--- reverted test output (last 8 lines) ---
+        else:
+>           assert "onnxruntime/tokenizers/numpy not installed" in s.errors["nli"]
+E           assert 'onnxruntime/tokenizers/numpy not installed' in "ModuleNotFoundError: No module named 'numpy'"
+
+tests/test_errors_reported.py:61: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_errors_reported.py::test_unloadable_onnx_nli_model_is_named
+1 failed in 0.50s
+--- end ---
+{
+  "gate": "revert-proof",
+  "commit": "c9b17631ea66cadf8423d6da70f4b4becf3a7e68",
+  "fix_commit": "a13c7b8",
+  "test": "tests/test_errors_reported.py::test_unloadable_onnx_nli_model_is_named",
+  "reverted_files": [
+    "src/roman_wheel_node/shadow.py",
+    "src/roman_wheel_node/sources.py"
+  ],
+  "free_gb": 27.5,
+  "ok": true,
+  "steps": [
+    {
+      "name": "reverse-apply 2 file(s)",
+      "ok": true,
+      "rc": 0,
+      "secs": 0.0,
+      "detail": "src/roman_wheel_node/shadow.py, src/roman_wheel_node/sources.py"
+    },
+    {
+      "name": "test fails with fix reverted",
+      "ok": true,
+      "rc": 1,
+      "secs": 0.7,
+      "detail": "FAILED as expected"
+    }
+  ],
+  "findings": []
+}
+
+| step | result | detail | secs |
+|---|---|---|---|
+| reverse-apply 2 file(s) | PASS | src/roman_wheel_node/shadow.py, src/roman_wheel_node/sources.py | 0.0 |
+| test fails with fix reverted | PASS | FAILED as expected | 0.7 |
+
+**Findings:** 0
+
+**Overall: PASS**

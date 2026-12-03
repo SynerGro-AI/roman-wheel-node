@@ -1,0 +1,60 @@
+OK  R9 S=10**400 | observe=NOT_SURE/error:malformed_score:nli2 errors=0 decide(a=1)=NOT_SURE/error:malformed_score:nli2 decide(a=0)=BLOCK/error:malformed_score:nli2 usable=False
+OK  R9 S=-10**400 | observe=NOT_SURE/error:malformed_score:nli2 errors=0 decide(a=1)=NOT_SURE/error:malformed_score:nli2 decide(a=0)=BLOCK/error:malformed_score:nli2 usable=False
+OK  R9 S=__float__ raises RuntimeError | observe=NOT_SURE/error:malformed_score:nli2 errors=0 decide(a=1)=NOT_SURE/error:malformed_score:nli2 decide(a=0)=BLOCK/error:malformed_score:nli2 usable=False
+OK  R9 S=__float__ raises OverflowError | observe=NOT_SURE/error:malformed_score:nli2 errors=0 decide(a=1)=NOT_SURE/error:malformed_score:nli2 decide(a=0)=BLOCK/error:malformed_score:nli2 usable=False
+OK  R9 S=__float__ returns str | observe=NOT_SURE/error:malformed_score:nli2 errors=0 decide(a=1)=NOT_SURE/error:malformed_score:nli2 decide(a=0)=BLOCK/error:malformed_score:nli2 usable=False
+OK  R9 S=__float__ recursion | observe=NOT_SURE/error:malformed_score:nli2 errors=0 decide(a=1)=NOT_SURE/error:malformed_score:nli2 decide(a=0)=BLOCK/error:malformed_score:nli2 usable=False
+OK  R9 S=nan | observe=NOT_SURE/error:malformed_score:nli2 errors=0 decide(a=1)=NOT_SURE/error:malformed_score:nli2 decide(a=0)=BLOCK/error:malformed_score:nli2 usable=False
+OK  R9 S=inf | observe=NOT_SURE/error:malformed_score:nli2 errors=0 decide(a=1)=NOT_SURE/error:malformed_score:nli2 decide(a=0)=BLOCK/error:malformed_score:nli2 usable=False
+OK  R9 S=-inf | observe=NOT_SURE/error:malformed_score:nli2 errors=0 decide(a=1)=NOT_SURE/error:malformed_score:nli2 decide(a=0)=BLOCK/error:malformed_score:nli2 usable=False
+OK  R9 S=True | observe=ACCEPT/accept_margin errors=0 decide(a=1)=ACCEPT/accept_margin decide(a=0)=BLOCK/exact_gate usable=True
+OK  R9 S=False | observe=NOT_SURE/below_margin errors=0 decide(a=1)=NOT_SURE/below_margin decide(a=0)=BLOCK/exact_gate usable=True
+OK  R9 S=huge str '9'*100000 | observe=NOT_SURE/error:malformed_score:nli2 errors=0 decide(a=1)=NOT_SURE/error:malformed_score:nli2 decide(a=0)=BLOCK/error:malformed_score:nli2 usable=False
+OK  R9 S=str '1e999' | observe=NOT_SURE/error:malformed_score:nli2 errors=0 decide(a=1)=NOT_SURE/error:malformed_score:nli2 decide(a=0)=BLOCK/error:malformed_score:nli2 usable=False
+OK  R9 S=str 'abc' | observe=NOT_SURE/error:malformed_score:nli2 errors=0 decide(a=1)=NOT_SURE/error:malformed_score:nli2 decide(a=0)=BLOCK/error:malformed_score:nli2 usable=False
+OK  R9 S=str '0.5' | observe=ACCEPT/accept_margin errors=0 decide(a=1)=ACCEPT/accept_margin decide(a=0)=BLOCK/exact_gate usable=True
+OK  R9 S=nested {S:{S:..}} x50 | observe=NOT_SURE/error:malformed_score:nli2 errors=0 decide(a=1)=NOT_SURE/error:malformed_score:nli2 decide(a=0)=BLOCK/error:malformed_score:nli2 usable=False
+OK  R9 S=list [0.5] | observe=NOT_SURE/error:malformed_score:nli2 errors=0 decide(a=1)=NOT_SURE/error:malformed_score:nli2 decide(a=0)=BLOCK/error:malformed_score:nli2 usable=False
+OK  R9 S=dict {} | observe=NOT_SURE/error:malformed_score:nli2 errors=0 decide(a=1)=NOT_SURE/error:malformed_score:nli2 decide(a=0)=BLOCK/error:malformed_score:nli2 usable=False
+OK  R9 S=None | observe=NOT_SURE/error:malformed_score:nli2 errors=0 decide(a=1)=NOT_SURE/error:malformed_score:nli2 decide(a=0)=BLOCK/error:malformed_score:nli2 usable=False
+OK  R9 S=complex | observe=NOT_SURE/error:malformed_score:nli2 errors=0 decide(a=1)=NOT_SURE/error:malformed_score:nli2 decide(a=0)=BLOCK/error:malformed_score:nli2 usable=False
+OK  R9 S=Decimal 1e400 | observe=NOT_SURE/error:malformed_score:nli2 errors=0 decide(a=1)=NOT_SURE/error:malformed_score:nli2 decide(a=0)=BLOCK/error:malformed_score:nli2 usable=False
+OK  R9 S=Fraction 10**400 | observe=NOT_SURE/error:malformed_score:nli2 errors=0 decide(a=1)=NOT_SURE/error:malformed_score:nli2 decide(a=0)=BLOCK/error:malformed_score:nli2 usable=False
+OK  R9 S=bytes | observe=ACCEPT/accept_margin errors=0 decide(a=1)=ACCEPT/accept_margin decide(a=0)=BLOCK/exact_gate usable=True
+OK  R9 S=2.0 | observe=NOT_SURE/error:malformed_score:nli2 errors=0 decide(a=1)=NOT_SURE/error:malformed_score:nli2 decide(a=0)=BLOCK/error:malformed_score:nli2 usable=False
+OK  R9 S=-0.0 | observe=NOT_SURE/below_margin errors=0 decide(a=1)=NOT_SURE/below_margin decide(a=0)=BLOCK/exact_gate usable=True
+OK  R9 entry=BadMap | NOT_SURE/error:malformed_score:nli2 BLOCK
+OK  R9 entry=10**400 | NOT_SURE/error:malformed_score:nli2 BLOCK
+OK  R9 entry=list | NOT_SURE/error:malformed_score:nli2 BLOCK
+OK  R9 fuzz 3000 random S values x a in {1,0}: never raises, a=0 always BLOCK | []
+OK  R10 stdin closed (0<&-) | rc=2 [--device DEVICE] [--enforce] /                                          claims / python -m roman_wheel_node.shadow: error: stdin is closed: pipe the claims JSONL in, or give a claims file instead of '-' / 
+BUG R10 stdin is a directory | rc=1 Fatal Python error: init_sys_streams: <stdin> is a directory, cannot continue / Python runtime state: core initialized /  / Current thread 0x00007eff20c0d780 (most recent call first): /   <no Python frame> / 
+OK  R10 stdin opened write-only (EBADF on read) | rc=2                                          [--device DEVICE] [--enforce] /                                          claims / python -m roman_wheel_node.shadow: error: cannot read stdin: Bad file descriptor / 
+OK  R10 stdin /dev/null (empty, rc 0) | rc=0
+OK  R10 fd 0 closed after start (EBADF) | rc=2                                          [--device DEVICE] [--enforce] /                                          claims / python -m roman_wheel_node.shadow: error: cannot read stdin: Bad file descriptor / 
+OK  R10 sys.stdin object closed (ValueError) | rc=2                                          [--device DEVICE] [--enforce] /                                          claims / python -m roman_wheel_node.shadow: error: cannot read stdin: read of closed file / 
+OK  R11 U+D800 in claim: stdin/claims/corpus exit 2 naming line+cp | rc=2 python -m roman_wheel_node.shadow: error: stdin: line 2: not valid Unicode text (lone surrogate \ud800 from a  ; rc=2 python -m roman_wheel_node.shadow: error: /workspace/rv-0f37aac/rv-adv-z_h53jjt/claims.jsonl: line 2: not vali ; rc=2 python -m roman_whe
+OK  R11 U+D800 in nested key: stdin/claims/corpus exit 2 naming line+cp | rc=2 python -m roman_wheel_node.shadow: error: stdin: line 2: not valid Unicode text (lone surrogate \ud800 from a  ; rc=2 python -m roman_wheel_node.shadow: error: /workspace/rv-0f37aac/rv-adv-z_h53jjt/claims.jsonl: line 2: not vali ; rc=2 python -m roman_whe
+OK  R11 U+D800 in deep list: stdin/claims/corpus exit 2 naming line+cp | rc=2 python -m roman_wheel_node.shadow: error: stdin: line 2: not valid Unicode text (lone surrogate \ud800 from a  ; rc=2 python -m roman_wheel_node.shadow: error: /workspace/rv-0f37aac/rv-adv-z_h53jjt/claims.jsonl: line 2: not vali ; rc=2 python -m roman_whe
+OK  R11 U+DBFF in claim: stdin/claims/corpus exit 2 naming line+cp | rc=2 python -m roman_wheel_node.shadow: error: stdin: line 2: not valid Unicode text (lone surrogate \udbff from a  ; rc=2 python -m roman_wheel_node.shadow: error: /workspace/rv-0f37aac/rv-adv-z_h53jjt/claims.jsonl: line 2: not vali ; rc=2 python -m roman_whe
+OK  R11 U+DBFF in nested key: stdin/claims/corpus exit 2 naming line+cp | rc=2 python -m roman_wheel_node.shadow: error: stdin: line 2: not valid Unicode text (lone surrogate \udbff from a  ; rc=2 python -m roman_wheel_node.shadow: error: /workspace/rv-0f37aac/rv-adv-z_h53jjt/claims.jsonl: line 2: not vali ; rc=2 python -m roman_whe
+OK  R11 U+DBFF in deep list: stdin/claims/corpus exit 2 naming line+cp | rc=2 python -m roman_wheel_node.shadow: error: stdin: line 2: not valid Unicode text (lone surrogate \udbff from a  ; rc=2 python -m roman_wheel_node.shadow: error: /workspace/rv-0f37aac/rv-adv-z_h53jjt/claims.jsonl: line 2: not vali ; rc=2 python -m roman_whe
+OK  R11 U+DC00 in claim: stdin/claims/corpus exit 2 naming line+cp | rc=2 python -m roman_wheel_node.shadow: error: stdin: line 2: not valid Unicode text (lone surrogate \udc00 from a  ; rc=2 python -m roman_wheel_node.shadow: error: /workspace/rv-0f37aac/rv-adv-z_h53jjt/claims.jsonl: line 2: not vali ; rc=2 python -m roman_whe
+OK  R11 U+DC00 in nested key: stdin/claims/corpus exit 2 naming line+cp | rc=2 python -m roman_wheel_node.shadow: error: stdin: line 2: not valid Unicode text (lone surrogate \udc00 from a  ; rc=2 python -m roman_wheel_node.shadow: error: /workspace/rv-0f37aac/rv-adv-z_h53jjt/claims.jsonl: line 2: not vali ; rc=2 python -m roman_whe
+OK  R11 U+DC00 in deep list: stdin/claims/corpus exit 2 naming line+cp | rc=2 python -m roman_wheel_node.shadow: error: stdin: line 2: not valid Unicode text (lone surrogate \udc00 from a  ; rc=2 python -m roman_wheel_node.shadow: error: /workspace/rv-0f37aac/rv-adv-z_h53jjt/claims.jsonl: line 2: not vali ; rc=2 python -m roman_whe
+OK  R11 U+DFFF in claim: stdin/claims/corpus exit 2 naming line+cp | rc=2 python -m roman_wheel_node.shadow: error: stdin: line 2: not valid Unicode text (lone surrogate \udfff from a  ; rc=2 python -m roman_wheel_node.shadow: error: /workspace/rv-0f37aac/rv-adv-z_h53jjt/claims.jsonl: line 2: not vali ; rc=2 python -m roman_whe
+OK  R11 U+DFFF in nested key: stdin/claims/corpus exit 2 naming line+cp | rc=2 python -m roman_wheel_node.shadow: error: stdin: line 2: not valid Unicode text (lone surrogate \udfff from a  ; rc=2 python -m roman_wheel_node.shadow: error: /workspace/rv-0f37aac/rv-adv-z_h53jjt/claims.jsonl: line 2: not vali ; rc=2 python -m roman_whe
+OK  R11 U+DFFF in deep list: stdin/claims/corpus exit 2 naming line+cp | rc=2 python -m roman_wheel_node.shadow: error: stdin: line 2: not valid Unicode text (lone surrogate \udfff from a  ; rc=2 python -m roman_wheel_node.shadow: error: /workspace/rv-0f37aac/rv-adv-z_h53jjt/claims.jsonl: line 2: not vali ; rc=2 python -m roman_whe
+OK  R11 U+DABC in claim: stdin/claims/corpus exit 2 naming line+cp | rc=2 python -m roman_wheel_node.shadow: error: stdin: line 2: not valid Unicode text (lone surrogate \udabc from a  ; rc=2 python -m roman_wheel_node.shadow: error: /workspace/rv-0f37aac/rv-adv-z_h53jjt/claims.jsonl: line 2: not vali ; rc=2 python -m roman_whe
+OK  R11 U+DABC in nested key: stdin/claims/corpus exit 2 naming line+cp | rc=2 python -m roman_wheel_node.shadow: error: stdin: line 2: not valid Unicode text (lone surrogate \udabc from a  ; rc=2 python -m roman_wheel_node.shadow: error: /workspace/rv-0f37aac/rv-adv-z_h53jjt/claims.jsonl: line 2: not vali ; rc=2 python -m roman_whe
+OK  R11 U+DABC in deep list: stdin/claims/corpus exit 2 naming line+cp | rc=2 python -m roman_wheel_node.shadow: error: stdin: line 2: not valid Unicode text (lone surrogate \udabc from a  ; rc=2 python -m roman_wheel_node.shadow: error: /workspace/rv-0f37aac/rv-adv-z_h53jjt/claims.jsonl: line 2: not vali ; rc=2 python -m roman_whe
+OK  R11 reversed pair \udc00\ud800 rejected | [2, 2, 2]
+OK  R11 paired \ud83d\ude00 round-trips (stdin+file) | rc=0,0 ['p 😀 q.']
+OK  R11 paired \ud800\udc00 round-trips (stdin+file) | rc=0,0 ['p 𐀀 q.']
+OK  R11 paired \udbff\udfff round-trips (stdin+file) | rc=0,0 ['p \U0010ffff q.']
+OK  R11 paired \ud834\udd1e round-trips (stdin+file) | rc=0,0 ['p 𝄞 q.']
+OK  R11 raw ED A0 80 bytes on stdin -> not UTF-8 exit 2 | rc=2
+OK  R11 fuzz 400 claims (pairs/lone/astral/separators): lone -> exit 2 naming first cp; else exact echo | []
+OK  CR-only known issue as CHANGELOG states (stdin exit 2, file exit 0 with 2 claims) | stdin rc=2 python -m roman_wheel_node.shadow: error: stdin: line 1: not JSON (JSONDecodeError: Extra data: line 1 column 17 (char 1 | file rc=0 claims=2
+
+1 BUG / 58

@@ -1,0 +1,47 @@
+--- reverted test output (last 8 lines) ---
+>       assert rc == 1 and "Traceback" not in err and "fit failed:" in err and "every fold" in err, err
+E       AssertionError: 
+E       assert (0 == 1)
+
+tests/test_fit_cli_errors.py:82: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_fit_cli_errors.py::test_cli_per_fold_failure_is_clean - Ass...
+1 failed in 1.29s
+--- end ---
+{
+  "gate": "revert-proof",
+  "commit": "c9b17631ea66cadf8423d6da70f4b4becf3a7e68",
+  "fix_commit": "91d4717",
+  "test": "tests/test_fit_cli_errors.py::test_cli_per_fold_failure_is_clean",
+  "reverted_files": [
+    "src/roman_wheel_node/fit.py"
+  ],
+  "free_gb": 27.5,
+  "ok": true,
+  "steps": [
+    {
+      "name": "reverse-apply 1 file(s)",
+      "ok": true,
+      "rc": 0,
+      "secs": 0.0,
+      "detail": "src/roman_wheel_node/fit.py"
+    },
+    {
+      "name": "test fails with fix reverted",
+      "ok": true,
+      "rc": 1,
+      "secs": 1.6,
+      "detail": "FAILED as expected"
+    }
+  ],
+  "findings": []
+}
+
+| step | result | detail | secs |
+|---|---|---|---|
+| reverse-apply 1 file(s) | PASS | src/roman_wheel_node/fit.py | 0.0 |
+| test fails with fix reverted | PASS | FAILED as expected | 1.6 |
+
+**Findings:** 0
+
+**Overall: PASS**

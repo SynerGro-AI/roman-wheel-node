@@ -1,0 +1,18 @@
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: is subject to change. To configure the initial branch name to use in all
+hint: of your new repositories, which will suppress this warning, call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+sdist roman_wheel_node-1.2.1.tar.gz: 24 test files
+py=3.9 241 passed, 11 skipped in 43.31s
+py=3.10 241 passed, 11 skipped in 37.66s
+py=3.11 241 passed, 11 skipped in 28.88s
+py=3.12 241 passed, 11 skipped in 27.01s
+py=3.13 241 passed, 11 skipped in 29.05s
+py=3.14 241 passed, 11 skipped in 25.58s
+exit=0

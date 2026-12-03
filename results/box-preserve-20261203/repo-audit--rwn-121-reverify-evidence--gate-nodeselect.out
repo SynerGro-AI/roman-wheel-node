@@ -1,0 +1,86 @@
+{
+  "gate": "python",
+  "repo": "SynerGro-AI/roman-wheel-node",
+  "commit": "c9b17631ea66cadf8423d6da70f4b4becf3a7e68",
+  "base": "9dcdb4f",
+  "free_gb": 25.9,
+  "tests": {
+    "passed": 266,
+    "skipped": 4
+  },
+  "missing_tools": [],
+  "clone": null,
+  "ok": false,
+  "steps": [
+    {
+      "name": "venv",
+      "ok": true,
+      "rc": 0,
+      "secs": 1.6,
+      "detail": ""
+    },
+    {
+      "name": "pip install -e",
+      "ok": true,
+      "rc": 0,
+      "secs": 2.8,
+      "detail": ""
+    },
+    {
+      "name": "pytest -W error",
+      "ok": true,
+      "rc": 0,
+      "secs": 29.1,
+      "detail": "266 passed 4 skipped"
+    },
+    {
+      "name": "encoding check",
+      "ok": true,
+      "rc": 0,
+      "secs": 26.2,
+      "detail": "266 passed 4 skipped"
+    },
+    {
+      "name": "ruff check",
+      "ok": true,
+      "rc": 0,
+      "secs": 0.1,
+      "detail": ""
+    }
+  ],
+  "findings": [
+    {
+      "rule": "pytest-skip-at-runtime",
+      "text": "SKIPPED [1] tests/test_bench.py:116: set RWN_FULL_BENCH=1 (~1 min on 8 cores)"
+    },
+    {
+      "rule": "pytest-skip-at-runtime",
+      "text": "SKIPPED [1] tests/test_bench.py:177: set RWN_FULL_BENCH=1 (~70 s on 8 cores)"
+    },
+    {
+      "rule": "pytest-skip-at-runtime",
+      "text": "SKIPPED [1] tests/test_fit.py:182: phase3/cache/step2 (SciFact local features) is a local research cache, not in git or the sdist"
+    },
+    {
+      "rule": "pytest-skip-at-runtime",
+      "text": "SKIPPED [1] tests/test_phase5_pairs.py:70: internal COVID-Fact cache not present"
+    }
+  ]
+}
+
+| step | result | detail | secs |
+|---|---|---|---|
+| venv | PASS |  | 1.6 |
+| pip install -e | PASS |  | 2.8 |
+| pytest -W error | PASS | 266 passed 4 skipped | 29.1 |
+| encoding check | PASS | 266 passed 4 skipped | 26.2 |
+| ruff check | PASS |  | 0.1 |
+
+**Findings:** 4
+- `pytest-skip-at-runtime` : `SKIPPED [1] tests/test_bench.py:116: set RWN_FULL_BENCH=1 (~1 min on 8 cores)`
+- `pytest-skip-at-runtime` : `SKIPPED [1] tests/test_bench.py:177: set RWN_FULL_BENCH=1 (~70 s on 8 cores)`
+- `pytest-skip-at-runtime` : `SKIPPED [1] tests/test_fit.py:182: phase3/cache/step2 (SciFact local features) is a local research cache, not in git or the sdist`
+- `pytest-skip-at-runtime` : `SKIPPED [1] tests/test_phase5_pairs.py:70: internal COVID-Fact cache not present`
+
+**Overall: FAIL**
+rc=1

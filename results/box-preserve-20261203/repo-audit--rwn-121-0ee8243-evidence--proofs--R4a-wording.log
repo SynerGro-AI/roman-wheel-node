@@ -1,0 +1,98 @@
+--- tests/test_fit_input.py::test_too_few_examples_message_says_what_is_counted with fix removed (last 40 lines) ---
+F                                                                        [100%]
+=================================== FAILURES ===================================
+______________ test_too_few_examples_message_says_what_is_counted ______________
+
+    def test_too_few_examples_message_says_what_is_counted():
+        """R4: the count-only check says how many examples the folds need; it does not claim to check classes."""
+        rows = [{"claim": f"c{i}", "label": i % 2 == 0, "scores": {"overlap": {"S": 0.5}}} for i in range(12)]
+        with pytest.raises(FIT.FitError) as e:
+            FIT.fit_policy(rows, profiles={"lex": ("overlap",)}, folds=5)
+>       assert str(e.value) == "need at least 50 examples for 5-fold cross-fitting; got 12"
+E       AssertionError: assert 'need at leas... fold; got 12' == 'need at leas...tting; got 12'
+E         
+E         - need at least 50 examples for 5-fold cross-fitting; got 12
+E         + need at least 50 examples with both classes in every fold; got 12
+
+tests/test_fit_input.py:42: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_fit_input.py::test_too_few_examples_message_says_what_is_counted
+1 failed in 0.44s
+--- end ---
+{
+  "gate": "revert-proof",
+  "commit": "0ee8243eb2161b63cdddea46d5e46c8a5cfddf34",
+  "fix_commit": "9b1b785",
+  "tests": [
+    "tests/test_fit_input.py::test_too_few_examples_message_says_what_is_counted"
+  ],
+  "mode": "filtered-reverse",
+  "free_gb": 29.9,
+  "runner": "pytest",
+  "reverted_files": [
+    "src/roman_wheel_node/fit.py"
+  ],
+  "kept_test_files": [
+    "tests/test_fit_input.py"
+  ],
+  "kept_test_hunks": 0,
+  "reverted_hunks": 1,
+  "mixed_hunks": [],
+  "whole_file": [],
+  "verdicts": {
+    "tests/test_fit_input.py::test_too_few_examples_message_says_what_is_counted": "PROVEN"
+  },
+  "verdict": "PROVEN",
+  "ok": true,
+  "steps": [
+    {
+      "name": "build at 0ee8243eb",
+      "ok": true,
+      "rc": 0,
+      "secs": 0.6,
+      "detail": "ok"
+    },
+    {
+      "name": "tests/test_fit_input.py::test_too_few_examples_message_says_what_is_counted passes at 0ee8243eb",
+      "ok": true,
+      "rc": 0,
+      "secs": 0.6,
+      "detail": "PASSED: 1 passed, 0 failed, 0 errors, 0 skipped"
+    },
+    {
+      "name": "apply removal",
+      "ok": true,
+      "rc": 0,
+      "secs": 0.0,
+      "detail": "1 file(s): src/roman_wheel_node/fit.py; kept 0 test hunk(s), 1 test file(s)"
+    },
+    {
+      "name": "build with fix removed",
+      "ok": true,
+      "rc": 0,
+      "secs": 0.6,
+      "detail": "ok"
+    },
+    {
+      "name": "tests/test_fit_input.py::test_too_few_examples_message_says_what_is_counted fails with fix removed",
+      "ok": true,
+      "rc": 1,
+      "secs": 0.6,
+      "detail": "PROVEN: 0 passed, 1 failed, 0 errors, 0 skipped"
+    }
+  ],
+  "findings": []
+}
+
+| step | result | detail | secs |
+|---|---|---|---|
+| build at 0ee8243eb | PASS | ok | 0.6 |
+| tests/test_fit_input.py::test_too_few_examples_message_says_what_is_counted passes at 0ee8243eb | PASS | PASSED: 1 passed, 0 failed, 0 errors, 0 skipped | 0.6 |
+| apply removal | PASS | 1 file(s): src/roman_wheel_node/fit.py; kept 0 test hunk(s), 1 test file(s) | 0.0 |
+| build with fix removed | PASS | ok | 0.6 |
+| tests/test_fit_input.py::test_too_few_examples_message_says_what_is_counted fails with fix removed | PASS | PROVEN: 0 passed, 1 failed, 0 errors, 0 skipped | 0.6 |
+
+**Findings:** 0
+
+**Overall: PASS**
+VERDICT tests/test_fit_input.py::test_too_few_examples_message_says_what_is_counted PROVEN

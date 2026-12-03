@@ -1,0 +1,98 @@
+--- tests/test_changelog.py::test_only_the_current_version_is_unreleased with fix removed (last 40 lines) ---
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_________________ test_only_the_current_version_is_unreleased __________________
+
+    def test_only_the_current_version_is_unreleased():
+        version = re.search(r'^__version__ = "([^"]+)"', _read("src/roman_wheel_node/_version.py"), re.M).group(1)
+        heads = re.findall(r"^## (\S+) \(([^)]*)\)", _read("CHANGELOG.md"), re.M)
+        assert heads and heads[0][0] == version, heads[:2]  # newest entry first, and it is the package version
+        for v, when in heads[1:]:
+>           assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", when), f"CHANGELOG entry {v} is ({when}), not a release date"
+E           AssertionError: CHANGELOG entry 1.2.0 is (unreleased), not a release date
+E           assert None
+E            +  where None = <function fullmatch at 0x7feecd9d72e0>('\\d{4}-\\d{2}-\\d{2}', 'unreleased')
+E            +    where <function fullmatch at 0x7feecd9d72e0> = re.fullmatch
+
+tests/test_changelog.py:19: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_changelog.py::test_only_the_current_version_is_unreleased
+1 failed in 1.28s
+--- end ---
+{
+  "gate": "revert-proof",
+  "commit": "781848c116d2e9aae0e4458f35ee0d1b2ef330da",
+  "fix_commit": "c251052",
+  "tests": [
+    "tests/test_changelog.py::test_only_the_current_version_is_unreleased"
+  ],
+  "mode": "filtered-reverse",
+  "free_gb": 35.7,
+  "runner": "pytest",
+  "reverted_files": [
+    "CHANGELOG.md"
+  ],
+  "kept_test_files": [
+    "tests/test_changelog.py"
+  ],
+  "kept_test_hunks": 0,
+  "reverted_hunks": 1,
+  "mixed_hunks": [],
+  "whole_file": [],
+  "verdicts": {
+    "tests/test_changelog.py::test_only_the_current_version_is_unreleased": "PROVEN"
+  },
+  "verdict": "PROVEN",
+  "ok": true,
+  "steps": [
+    {
+      "name": "build at 781848c11",
+      "ok": true,
+      "rc": 0,
+      "secs": 1.6,
+      "detail": "ok"
+    },
+    {
+      "name": "tests/test_changelog.py::test_only_the_current_version_is_unreleased passes at 781848c11",
+      "ok": true,
+      "rc": 0,
+      "secs": 1.7,
+      "detail": "PASSED: 1 passed, 0 failed, 0 errors, 0 skipped"
+    },
+    {
+      "name": "apply removal",
+      "ok": true,
+      "rc": 0,
+      "secs": 0.0,
+      "detail": "1 file(s): CHANGELOG.md; kept 0 test hunk(s), 1 test file(s)"
+    },
+    {
+      "name": "build with fix removed",
+      "ok": true,
+      "rc": 0,
+      "secs": 1.4,
+      "detail": "ok"
+    },
+    {
+      "name": "tests/test_changelog.py::test_only_the_current_version_is_unreleased fails with fix removed",
+      "ok": true,
+      "rc": 1,
+      "secs": 1.7,
+      "detail": "PROVEN: 0 passed, 1 failed, 0 errors, 0 skipped"
+    }
+  ],
+  "findings": []
+}
+
+| step | result | detail | secs |
+|---|---|---|---|
+| build at 781848c11 | PASS | ok | 1.6 |
+| tests/test_changelog.py::test_only_the_current_version_is_unreleased passes at 781848c11 | PASS | PASSED: 1 passed, 0 failed, 0 errors, 0 skipped | 1.7 |
+| apply removal | PASS | 1 file(s): CHANGELOG.md; kept 0 test hunk(s), 1 test file(s) | 0.0 |
+| build with fix removed | PASS | ok | 1.4 |
+| tests/test_changelog.py::test_only_the_current_version_is_unreleased fails with fix removed | PASS | PROVEN: 0 passed, 1 failed, 0 errors, 0 skipped | 1.7 |
+
+**Findings:** 0
+
+**Overall: PASS**
+VERDICT tests/test_changelog.py::test_only_the_current_version_is_unreleased PROVEN

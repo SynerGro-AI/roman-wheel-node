@@ -1,0 +1,20 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 20427.30it/s]
+/tmp/rwnvenv/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 2816.85it/s]
+train 0 17s
+train 25 353s
+train 50 687s
+train 75 1004s
+train 100 1347s
+train 125 2025s
+train 150 2171s
+train 175 2243s
+train 200 2312s
+train 225 2384s
+train 250 2462s
+train 275 2550s
+train 300 2634s
+train 325 2708s
+wrote /workspace/rwn-release/roman-wheel-node/phase3/cache/local_features_rv3.json 350

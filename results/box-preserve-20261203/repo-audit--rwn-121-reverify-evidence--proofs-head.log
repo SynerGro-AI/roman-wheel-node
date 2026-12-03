@@ -1,0 +1,29 @@
+B1-locale: FAIL  /tmp/rv121/proofs-head.md/B1-locale.log
+B1-scan: FAIL  /tmp/rv121/proofs-head.md/B1-scan.log
+B2-stderr: FAIL  /tmp/rv121/proofs-head.md/B2-stderr.log
+B3-nli2: PASS (test fails without fix)  /tmp/rv121/proofs-head.md/B3-nli2.log
+B3-nli: PASS (test fails without fix)  /tmp/rv121/proofs-head.md/B3-nli.log
+B3-unconfigured: PASS (test fails without fix)  /tmp/rv121/proofs-head.md/B3-unconfigured.log
+F1-cli-folds1: PASS (test fails without fix)  /tmp/rv121/proofs-head.md/F1-cli-folds1.log
+F2-api-folds: PASS (test fails without fix)  /tmp/rv121/proofs-head.md/F2-api-folds.log
+F3-per-fold: PASS (test fails without fix)  /tmp/rv121/proofs-head.md/F3-per-fold.log
+F3-cli-per-fold: PASS (test fails without fix)  /tmp/rv121/proofs-head.md/F3-cli-per-fold.log
+F4-bad-json: PASS (test fails without fix)  /tmp/rv121/proofs-head.md/F4-bad-json.log
+F4-missing-nonutf8: PASS (test fails without fix)  /tmp/rv121/proofs-head.md/F4-missing-nonutf8.log
+F4-unwritable-out: PASS (test fails without fix)  /tmp/rv121/proofs-head.md/F4-unwritable-out.log
+
+| proof | fix commit | test | result |
+|---|---|---|---|
+| B1-locale | b427193 | `tests/test_encoding.py::test_non_ascii_claims_survive_a_non_utf8_locale` | FAIL |
+| B1-scan | b427193 | `tests/test_encoding.py::test_package_has_no_locale_dependent_text_io` | FAIL |
+| B2-stderr | 107d194 | `tests/test_errors_reported.py::test_unwritable_error_log_is_reported_on_stderr` | FAIL |
+| B3-nli2 | a13c7b8 | `tests/test_errors_reported.py::test_unloadable_nli2_model_is_named_not_keyerror` | PASS |
+| B3-nli | a13c7b8 | `tests/test_errors_reported.py::test_unloadable_onnx_nli_model_is_named` | PASS |
+| B3-unconfigured | a13c7b8 | `tests/test_errors_reported.py::test_profile_source_never_configured_is_reported` | PASS |
+| F1-cli-folds1 | 91d4717 | `tests/test_fit_cli_errors.py::test_cli_folds_below_two_is_a_usage_error[1]` | PASS |
+| F2-api-folds | 91d4717 | `tests/test_fit_cli_errors.py::test_api_rejects_folds_below_two[1]` | PASS |
+| F3-per-fold | 91d4717 | `tests/test_fit_cli_errors.py::test_every_fold_needs_both_classes` | PASS |
+| F3-cli-per-fold | 91d4717 | `tests/test_fit_cli_errors.py::test_cli_per_fold_failure_is_clean` | PASS |
+| F4-bad-json | 91d4717 | `tests/test_fit_cli_errors.py::test_cli_bad_examples_file_is_a_clean_error` | PASS |
+| F4-missing-nonutf8 | 91d4717 | `tests/test_fit_cli_errors.py::test_cli_missing_or_non_utf8_examples_file_is_a_clean_error` | PASS |
+| F4-unwritable-out | 91d4717 | `tests/test_fit_cli_errors.py::test_cli_unwritable_output_is_a_clean_error` | PASS |

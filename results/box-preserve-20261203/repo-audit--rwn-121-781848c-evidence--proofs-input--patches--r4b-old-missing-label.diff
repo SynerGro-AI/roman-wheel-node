@@ -1,0 +1,29 @@
+diff --git a/src/roman_wheel_node/shadow.py b/src/roman_wheel_node/shadow.py
+index 5837c7e..ec5d03d 100644
+--- a/src/roman_wheel_node/shadow.py
++++ b/src/roman_wheel_node/shadow.py
+@@ -114,12 +114,7 @@ class FrozenNode:
+                 d = self.trace.submit(claim if isinstance(claim, str) else repr(claim), {}, a=a, not_sure=True)
+                 out = BLOCK if a != 1 else NOT_SURE
+                 miss = _missing_sources(self.prof, raw) if isinstance(raw, Mapping) else []
+-                bad = _malformed_scores(self.prof, raw) if isinstance(raw, Mapping) and not miss else []
+-                why = (
+-                    f"error:missing_source:{','.join(miss)}"
+-                    if miss
+-                    else (f"error:malformed_score:{','.join(bad)}" if bad else f"error:{type(e).__name__}")
+-                )
++                why = f"error:missing_source:{','.join(miss)}" if miss else f"error:{type(e).__name__}"
+                 return Verdict(out, None, why, "", self.trace.head(), d.seq)
+ 
+ 
+@@ -148,8 +143,8 @@ def _stderr(line: str) -> None:
+ 
+ 
+ def _missing_sources(prof: Profile, raw: Mapping[str, Any]) -> List[str]:
+-    """Sources the profile needs that are absent from ``raw`` (no entry, or None)."""
+-    return [s for s in prof.sources if raw.get(s) is None]
++    """Sources the profile needs that gave no usable score in ``raw``."""
++    return [s for s in prof.sources if not (isinstance(raw.get(s), Mapping) and "S" in raw[s])]
+ 
+ 
+ def _malformed_scores(prof: Profile, raw: Mapping[str, Any]) -> List[str]:

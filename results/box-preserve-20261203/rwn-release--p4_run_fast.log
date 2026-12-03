@@ -1,0 +1,113 @@
+=== 2026-10-22 09:33:41 MDT --ds hv_test_unjudged (try 1)
+spent $247.3407; 308 items, 0 uncached calls; estimated $0.00 (); projected $247.34 vs cap $315.0
+finished: done 0/0; spend $247.3407; rc=0
+finished: done 0/0; spend $247.3407; rc=0
+finished: done 0/0; spend $247.3407; rc=0
+finished: done 0/0; spend $247.3407; rc=0
+finished: done 0/0; spend $247.3407; rc=0
+finished: done 0/0; spend $247.3407; rc=0
+finished: done 0/0; spend $247.3407; rc=0
+finished: done 0/0; spend $247.3407; rc=0
+rc=0 stalled=0
+=== 2026-10-22 09:34:13 MDT --ds covidfact --limit 900 (try 1)
+spent $247.3407; 900 items, 0 uncached calls; estimated $0.00 (); projected $247.34 vs cap $315.0
+finished: done 0/0; spend $247.3407; rc=0
+finished: done 0/0; spend $247.3407; rc=0
+finished: done 0/0; spend $247.3407; rc=0
+finished: done 0/0; spend $247.3407; rc=0
+finished: done 0/0; spend $247.3407; rc=0
+finished: done 0/0; spend $247.3407; rc=0
+finished: done 0/0; spend $247.3407; rc=0
+finished: done 0/0; spend $247.3407; rc=0
+rc=0 stalled=0
+=== 2026-10-22 09:34:44 MDT --ds covidfact --limit 1500 (try 1)
+spent $247.3407; 1500 items, 3594 uncached calls; estimated $24.95 (J1 $0.38, J10 $3.11, J2 $1.18, J4 $3.15, J7 $11.08, J9 $6.06); projected $272.29 vs cap $315.0
+finished: done 498/498; spend $263.0535; rc=0
+finished: done 306/306; spend $257.9358; rc=0
+finished: done 450/450; spend $261.9225; rc=0
+finished: done 426/426; spend $262.2684; rc=0
+finished: done 468/468; spend $263.1033; rc=0
+finished: done 468/468; spend $262.3175; rc=0
+finished: done 534/534; spend $263.1434; rc=0
+finished: done 444/444; spend $262.9169; rc=0
+rc=0 stalled=0
+=== 2026-10-22 09:44:15 MDT --ds covidfact --limit 2100 (try 1)
+spent $263.1434; 2100 items, 3594 uncached calls; estimated $24.93 (J1 $0.37, J10 $3.11, J2 $1.18, J4 $3.14, J7 $11.07, J9 $6.05); projected $288.08 vs cap $315.0
+finished: done 360/360; spend $275.1736; rc=0
+finished: done 468/468; spend $277.6986; rc=0
+finished: done 516/516; spend $278.5224; rc=0
+finished: done 540/540; spend $278.6456; rc=0
+finished: done 396/396; spend $277.1369; rc=0
+finished: done 372/372; spend $276.1373; rc=0
+finished: done 504/504; spend $278.5751; rc=0
+finished: done 438/438; spend $278.2641; rc=0
+rc=0 stalled=0
+=== 2026-10-22 09:55:23 MDT --ds covidfact --limit 2700 (try 1)
+spent $278.6456; 2700 items, 3600 uncached calls; estimated $24.98 (J1 $0.37, J10 $3.12, J2 $1.18, J4 $3.15, J7 $11.09, J9 $6.06); projected $303.63 vs cap $315.0
+finished: done 492/492; spend $294.4626; rc=0
+finished: done 456/456; spend $293.8510; rc=0
+finished: done 390/390; spend $293.0185; rc=0
+finished: done 462/462; spend $294.0587; rc=0
+finished: done 468/468; spend $293.6586; rc=0
+finished: done 468/468; spend $294.1552; rc=0
+finished: done 408/408; spend $292.4262; rc=0
+finished: done 456/456; spend $293.5306; rc=0
+rc=0 stalled=0
+=== 2026-10-22 10:09:45 MDT --ds covidfact --limit 3300 (try 1)
+spent $294.4626; 3300 items, 3600 uncached calls; estimated $24.99 (J1 $0.38, J10 $3.12, J2 $1.19, J4 $3.15, J7 $11.10, J9 $6.07); projected $319.45 vs cap $315.0
+finished: done 486/486; spend $310.0310; rc=0
+finished: done 390/390; spend $308.3750; rc=0
+finished: done 473/474; spend $310.0468; rc=0
+finished: done 462/462; spend $310.0688; rc=0
+finished: done 468/468; spend $310.0235; rc=0
+finished: done 426/426; spend $309.8628; rc=0
+finished: done 438/438; spend $309.5222; rc=0
+finished: done 456/456; spend $309.6547; rc=0
+rc=0 stalled=0
+=== 2026-10-22 10:16:46 MDT --ds covidfact --limit 4086 (try 1)
+spent $310.0688; 4086 items, 4699 uncached calls; estimated $32.61 (J1 $0.49, J10 $4.07, J2 $1.55, J4 $4.11, J7 $14.48, J9 $7.91); projected $342.68 vs cap $315.0
+STOP: spend cap reached: spend $315.0415 reached the cap $315.00
+STOP: spend cap reached: spend $315.0415 reached the cap $315.00
+STOP: spend cap reached: spend $315.0415 reached the cap $315.00
+STOP: spend cap reached: spend $315.0415 reached the cap $315.00
+STOP: spend cap reached: spend $315.0415 reached the cap $315.00
+STOP: spend cap reached: spend $315.0415 reached the cap $315.00
+STOP: spend cap reached: spend $315.0415 reached the cap $315.00
+STOP: spend cap reached: spend $315.0415 reached the cap $315.00
+STOP: spend cap reached: spend $315.0415 reached the cap $315.00
+finished: done 597/606; spend $315.8045; rc=2
+STOP: spend cap reached: spend $315.0033 reached the cap $315.00
+STOP: spend cap reached: spend $315.0033 reached the cap $315.00
+STOP: spend cap reached: spend $315.0033 reached the cap $315.00
+finished: done 531/534; spend $315.8589; rc=2
+STOP: spend cap reached: spend $315.0427 reached the cap $315.00
+STOP: spend cap reached: spend $315.0427 reached the cap $315.00
+STOP: spend cap reached: spend $315.0427 reached the cap $315.00
+finished: done 544/547; spend $315.7676; rc=2
+STOP: spend cap reached: spend $315.0536 reached the cap $315.00
+STOP: spend cap reached: spend $315.0536 reached the cap $315.00
+STOP: spend cap reached: spend $315.0536 reached the cap $315.00
+finished: done 657/660; spend $315.8764; rc=2
+STOP: spend cap reached: spend $315.0209 reached the cap $315.00
+STOP: spend cap reached: spend $315.0209 reached the cap $315.00
+finished: done 580/582; spend $315.8369; rc=2
+STOP: spend cap reached: spend $315.1260 reached the cap $315.00
+STOP: spend cap reached: spend $315.1260 reached the cap $315.00
+finished: done 586/588; spend $315.7756; rc=2
+STOP: spend cap reached: spend $315.0423 reached the cap $315.00
+STOP: spend cap reached: spend $315.0423 reached the cap $315.00
+STOP: spend cap reached: spend $315.0423 reached the cap $315.00
+STOP: spend cap reached: spend $315.0423 reached the cap $315.00
+STOP: spend cap reached: spend $315.0423 reached the cap $315.00
+STOP: spend cap reached: spend $315.0423 reached the cap $315.00
+STOP: spend cap reached: spend $315.0423 reached the cap $315.00
+STOP: spend cap reached: spend $315.0423 reached the cap $315.00
+STOP: spend cap reached: spend $315.0423 reached the cap $315.00
+STOP: spend cap reached: spend $315.0423 reached the cap $315.00
+STOP: spend cap reached: spend $315.0423 reached the cap $315.00
+finished: done 583/594; spend $315.7462; rc=2
+STOP: spend cap reached: spend $315.0240 reached the cap $315.00
+STOP: spend cap reached: spend $315.0240 reached the cap $315.00
+finished: done 586/588; spend $315.7838; rc=2
+rc=2 stalled=0
+CAP_STOP 2026-10-22 10:19:48 MDT

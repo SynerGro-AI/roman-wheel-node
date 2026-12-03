@@ -1,0 +1,5 @@
+gold J11 bayes-ess [all] no-veto 0.9143 veto 0.7543 {'SUPPORT': 0.421, 'CONTRADICT': 0.013, 'NEI': 0.015}
+gold no verifier {'config': 'bayes-logit [all]', 'cv': 0.9114285714285715}
+rv3 J11 bayes-ess [all] no-veto 0.8914 veto 0.7971 {'SUPPORT': 0.552, 'CONTRADICT': 0.027, 'NEI': 0.038}
+rv3 no verifier {'config': 'bayes-ess [all]', 'cv': 0.8885714285714286}
+selected J11 {'gold': False, 'rv3': False}

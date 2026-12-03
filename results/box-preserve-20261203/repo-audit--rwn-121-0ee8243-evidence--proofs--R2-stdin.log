@@ -1,0 +1,112 @@
+--- tests/test_shadow_cli_input.py::test_bad_stdin_is_a_clear_error with fix removed (last 40 lines) ---
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_______________________ test_bad_stdin_is_a_clear_error ________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-249/test_bad_stdin_is_a_clear_erro0')
+
+    def test_bad_stdin_is_a_clear_error(tmp_path):
+        for data, what in BAD_INPUTS:
+            rc, _, err = _shadow(tmp_path, data, "-")
+>           _assert_usage_error(rc, err, "stdin: " + what)
+
+tests/test_shadow_cli_input.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rc = 1
+err = 'Traceback (most recent call last):\n  File "<frozen runpy>", line 198, in _run_module_as_main\n  File "<frozen runpy>...~~~~~~~~~~~^^^^^^^^^\nUnicodeDecodeError: \'utf-8\' codec can\'t decode byte 0xff in position 16: invalid start byte\n'
+what = 'stdin: not UTF-8'
+
+    def _assert_usage_error(rc, err, what):
+>       assert rc == 2, err[-400:]
+E       AssertionError: )]
+E                                                   ~~~~~~~~~~~~~~~~^^^^^^^^^^^
+E           File "/workspace/rv-rwn121/rpwork/revert-proof-70dhhegc/src/roman_wheel_node/shadow.py", line 171, in _read_text_lines
+E             data = buf.read().decode("utf-8") if buf is not None else stream.read()
+E                    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+E         UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 16: invalid start byte
+E         
+E       assert 1 == 2
+
+tests/test_shadow_cli_input.py:47: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_shadow_cli_input.py::test_bad_stdin_is_a_clear_error - Asse...
+1 failed in 0.47s
+--- end ---
+{
+  "gate": "revert-proof",
+  "commit": "0ee8243eb2161b63cdddea46d5e46c8a5cfddf34",
+  "fix_commit": "ebd9320",
+  "tests": [
+    "tests/test_shadow_cli_input.py::test_bad_stdin_is_a_clear_error"
+  ],
+  "mode": "filtered-reverse",
+  "free_gb": 29.7,
+  "runner": "pytest",
+  "reverted_files": [
+    "src/roman_wheel_node/shadow.py"
+  ],
+  "kept_test_files": [
+    "tests/test_shadow_cli_input.py"
+  ],
+  "kept_test_hunks": 0,
+  "reverted_hunks": 2,
+  "mixed_hunks": [],
+  "whole_file": [],
+  "verdicts": {
+    "tests/test_shadow_cli_input.py::test_bad_stdin_is_a_clear_error": "PROVEN"
+  },
+  "verdict": "PROVEN",
+  "ok": true,
+  "steps": [
+    {
+      "name": "build at 0ee8243eb",
+      "ok": true,
+      "rc": 0,
+      "secs": 0.6,
+      "detail": "ok"
+    },
+    {
+      "name": "tests/test_shadow_cli_input.py::test_bad_stdin_is_a_clear_error passes at 0ee8243eb",
+      "ok": true,
+      "rc": 0,
+      "secs": 0.9,
+      "detail": "PASSED: 1 passed, 0 failed, 0 errors, 0 skipped"
+    },
+    {
+      "name": "apply removal",
+      "ok": true,
+      "rc": 0,
+      "secs": 0.0,
+      "detail": "1 file(s): src/roman_wheel_node/shadow.py; kept 0 test hunk(s), 1 test file(s)"
+    },
+    {
+      "name": "build with fix removed",
+      "ok": true,
+      "rc": 0,
+      "secs": 0.6,
+      "detail": "ok"
+    },
+    {
+      "name": "tests/test_shadow_cli_input.py::test_bad_stdin_is_a_clear_error fails with fix removed",
+      "ok": true,
+      "rc": 1,
+      "secs": 0.6,
+      "detail": "PROVEN: 0 passed, 1 failed, 0 errors, 0 skipped"
+    }
+  ],
+  "findings": []
+}
+
+| step | result | detail | secs |
+|---|---|---|---|
+| build at 0ee8243eb | PASS | ok | 0.6 |
+| tests/test_shadow_cli_input.py::test_bad_stdin_is_a_clear_error passes at 0ee8243eb | PASS | PASSED: 1 passed, 0 failed, 0 errors, 0 skipped | 0.9 |
+| apply removal | PASS | 1 file(s): src/roman_wheel_node/shadow.py; kept 0 test hunk(s), 1 test file(s) | 0.0 |
+| build with fix removed | PASS | ok | 0.6 |
+| tests/test_shadow_cli_input.py::test_bad_stdin_is_a_clear_error fails with fix removed | PASS | PROVEN: 0 passed, 1 failed, 0 errors, 0 skipped | 0.6 |
+
+**Findings:** 0
+
+**Overall: PASS**
+VERDICT tests/test_shadow_cli_input.py::test_bad_stdin_is_a_clear_error PROVEN

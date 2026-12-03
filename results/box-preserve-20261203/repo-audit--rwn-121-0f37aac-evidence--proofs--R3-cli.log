@@ -1,0 +1,111 @@
+--- tests/test_fit_input.py::test_deeply_nested_examples_line_is_a_cli_usage_error with fix removed (last 40 lines) ---
+F                                                                        [100%]
+=================================== FAILURES ===================================
+____________ test_deeply_nested_examples_line_is_a_cli_usage_error _____________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-354/test_deeply_nested_examples_li0')
+
+    def test_deeply_nested_examples_line_is_a_cli_usage_error(tmp_path):
+        f = tmp_path / "ex.jsonl"
+        f.write_text(DEEP + "\n", encoding="utf-8")
+        p = subprocess.run(
+            [sys.executable, "-m", "roman_wheel_node.fit", str(f), "-o", str(tmp_path / "p.json")],
+            capture_output=True,
+            env=dict(os.environ, PYTHONPATH=os.path.join(ROOT, "src")),
+            timeout=120,
+        )
+        err = p.stderr.decode("utf-8", "replace")
+>       assert p.returncode == 2, err[-400:]
+E       AssertionError: thon3.13/json/decoder.py", line 345, in decode
+E             obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+E                        ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+E           File "/usr/lib/python3.13/json/decoder.py", line 361, in raw_decode
+E             obj, end = self.scan_once(s, idx)
+E                        ~~~~~~~~~~~~~~^^^^^^^^
+E         RecursionError: maximum recursion depth exceeded while decoding a JSON array from a unicode string
+E         
+E       assert 1 == 2
+E        +  where 1 = CompletedProcess(args=['/workspace/rv-0f37aac/proofwork/revert-proof-wvolkxik-venv/bin/python', '-m', 'roman_wheel_nod...~~~~~~~^^^^^^^^\nRecursionError: maximum recursion depth exceeded while decoding a JSON array from a unicode string\n').returncode
+
+tests/test_fit_input.py:33: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_fit_input.py::test_deeply_nested_examples_line_is_a_cli_usage_error
+1 failed in 1.18s
+--- end ---
+{
+  "gate": "revert-proof",
+  "commit": "0f37aac87249accc6cf14ebc4f9bc5f7c6d47c80",
+  "fix_commit": "d153a8e",
+  "tests": [
+    "tests/test_fit_input.py::test_deeply_nested_examples_line_is_a_cli_usage_error"
+  ],
+  "mode": "filtered-reverse",
+  "free_gb": 24.7,
+  "runner": "pytest",
+  "reverted_files": [
+    "src/roman_wheel_node/fit.py"
+  ],
+  "kept_test_files": [
+    "tests/test_fit_input.py"
+  ],
+  "kept_test_hunks": 0,
+  "reverted_hunks": 1,
+  "mixed_hunks": [],
+  "whole_file": [],
+  "verdicts": {
+    "tests/test_fit_input.py::test_deeply_nested_examples_line_is_a_cli_usage_error": "PROVEN"
+  },
+  "verdict": "PROVEN",
+  "ok": true,
+  "steps": [
+    {
+      "name": "build at 0f37aac87",
+      "ok": true,
+      "rc": 0,
+      "secs": 2.1,
+      "detail": "ok"
+    },
+    {
+      "name": "tests/test_fit_input.py::test_deeply_nested_examples_line_is_a_cli_usage_error passes at 0f37aac87",
+      "ok": true,
+      "rc": 0,
+      "secs": 1.5,
+      "detail": "PASSED: 1 passed, 0 failed, 0 errors, 0 skipped"
+    },
+    {
+      "name": "apply removal",
+      "ok": true,
+      "rc": 0,
+      "secs": 0.0,
+      "detail": "1 file(s): src/roman_wheel_node/fit.py; kept 0 test hunk(s), 1 test file(s)"
+    },
+    {
+      "name": "build with fix removed",
+      "ok": true,
+      "rc": 0,
+      "secs": 1.4,
+      "detail": "ok"
+    },
+    {
+      "name": "tests/test_fit_input.py::test_deeply_nested_examples_line_is_a_cli_usage_error fails with fix removed",
+      "ok": true,
+      "rc": 1,
+      "secs": 1.6,
+      "detail": "PROVEN: 0 passed, 1 failed, 0 errors, 0 skipped"
+    }
+  ],
+  "findings": []
+}
+
+| step | result | detail | secs |
+|---|---|---|---|
+| build at 0f37aac87 | PASS | ok | 2.1 |
+| tests/test_fit_input.py::test_deeply_nested_examples_line_is_a_cli_usage_error passes at 0f37aac87 | PASS | PASSED: 1 passed, 0 failed, 0 errors, 0 skipped | 1.5 |
+| apply removal | PASS | 1 file(s): src/roman_wheel_node/fit.py; kept 0 test hunk(s), 1 test file(s) | 0.0 |
+| build with fix removed | PASS | ok | 1.4 |
+| tests/test_fit_input.py::test_deeply_nested_examples_line_is_a_cli_usage_error fails with fix removed | PASS | PROVEN: 0 passed, 1 failed, 0 errors, 0 skipped | 1.6 |
+
+**Findings:** 0
+
+**Overall: PASS**
+VERDICT tests/test_fit_input.py::test_deeply_nested_examples_line_is_a_cli_usage_error PROVEN

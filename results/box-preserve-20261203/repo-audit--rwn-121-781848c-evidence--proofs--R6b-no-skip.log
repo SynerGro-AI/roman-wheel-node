@@ -1,0 +1,111 @@
+--- tests/test_repo_data.py::test_missing_data_fails_with_the_fetch_command with fix removed (last 40 lines) ---
+________________ test_missing_data_fails_with_the_fetch_command ________________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-471/test_missing_data_fails_with_t0')
+
+    def test_missing_data_fails_with_the_fetch_command(tmp_path):
+        env = dict(os.environ, RWN_TEST_DATA=str(tmp_path / "empty"))
+        r = subprocess.run(
+            [
+                sys.executable,
+                "-m",
+                "pytest",
+                "-q",
+                "-rs",
+                "-p",
+                "no:cacheprovider",
+                "-W",
+                "error",
+                f"{__file__}::test_shipped_policy_is_reproduced_by_the_fit_api",
+            ],
+            cwd=ROOT,
+            env=env,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+        )
+        out = r.stdout + r.stderr
+>       assert r.returncode == 1, out
+E       AssertionError: s                                                                        [100%]
+E         =========================== short test summary info ============================
+E         SKIPPED [1] tests/test_repo_data.py:30: SciFact test data not ready: missing /tmp/pytest-of-box/pytest-471/test_missing_data_fails_with_t0/empty/scifact-step2/items.json; missing /tmp/pytest-of-box/pytest-471/test_missing_data_fails_with_t0/empty/scifact-step2/local.json
+E         run: python scripts/fetch_test_data.py --dest /tmp/pytest-of-box/pytest-471/test_missing_data_fails_with_t0/empty
+E         1 skipped in 1.25s
+E         
+E       assert 0 == 1
+E        +  where 0 = CompletedProcess(args=['/workspace/rv-0f37aac/proofwork/revert-proof-z7j7cet8-venv/bin/python', '-m', 'pytest', '-q', ...t_data.py --dest /tmp/pytest-of-box/pytest-471/test_missing_data_fails_with_t0/empty\n1 skipped in 1.25s\n', stderr='').returncode
+
+tests/test_repo_data.py:69: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_repo_data.py::test_missing_data_fails_with_the_fetch_command
+1 failed in 2.94s
+--- end ---
+{
+  "gate": "revert-proof",
+  "commit": "781848c116d2e9aae0e4458f35ee0d1b2ef330da",
+  "fix_commit": "-",
+  "tests": [
+    "tests/test_repo_data.py::test_missing_data_fails_with_the_fetch_command"
+  ],
+  "mode": "patch",
+  "free_gb": 35.1,
+  "runner": "pytest",
+  "patch_file": "/workspace/repo-audit/rwn-121-781848c-evidence/proofs-input/patches/r6b-missing-data-skips.diff",
+  "warning": "patch touches test files: ['tests/test_repo_data.py']",
+  "verdicts": {
+    "tests/test_repo_data.py::test_missing_data_fails_with_the_fetch_command": "PROVEN"
+  },
+  "verdict": "PROVEN",
+  "ok": true,
+  "steps": [
+    {
+      "name": "build at 781848c11",
+      "ok": true,
+      "rc": 0,
+      "secs": 1.6,
+      "detail": "ok"
+    },
+    {
+      "name": "tests/test_repo_data.py::test_missing_data_fails_with_the_fetch_command passes at 781848c11",
+      "ok": true,
+      "rc": 0,
+      "secs": 3.1,
+      "detail": "PASSED: 1 passed, 0 failed, 0 errors, 0 skipped"
+    },
+    {
+      "name": "apply removal",
+      "ok": true,
+      "rc": 0,
+      "secs": 0.0,
+      "detail": "1 file(s): tests/test_repo_data.py"
+    },
+    {
+      "name": "build with fix removed",
+      "ok": true,
+      "rc": 0,
+      "secs": 1.4,
+      "detail": "ok"
+    },
+    {
+      "name": "tests/test_repo_data.py::test_missing_data_fails_with_the_fetch_command fails with fix removed",
+      "ok": true,
+      "rc": 1,
+      "secs": 3.4,
+      "detail": "PROVEN: 0 passed, 1 failed, 0 errors, 0 skipped"
+    }
+  ],
+  "findings": []
+}
+
+| step | result | detail | secs |
+|---|---|---|---|
+| build at 781848c11 | PASS | ok | 1.6 |
+| tests/test_repo_data.py::test_missing_data_fails_with_the_fetch_command passes at 781848c11 | PASS | PASSED: 1 passed, 0 failed, 0 errors, 0 skipped | 3.1 |
+| apply removal | PASS | 1 file(s): tests/test_repo_data.py | 0.0 |
+| build with fix removed | PASS | ok | 1.4 |
+| tests/test_repo_data.py::test_missing_data_fails_with_the_fetch_command fails with fix removed | PASS | PROVEN: 0 passed, 1 failed, 0 errors, 0 skipped | 3.4 |
+
+**Findings:** 0
+
+**Overall: PASS**
+VERDICT tests/test_repo_data.py::test_missing_data_fails_with_the_fetch_command PROVEN

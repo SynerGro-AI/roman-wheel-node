@@ -1,0 +1,95 @@
+--- tests/test_repo_manifest_check.py::test_readme_gives_the_command_its_output_and_exit_codes with fix removed (last 40 lines) ---
+F                                                                        [100%]
+=================================== FAILURES ===================================
+___________ test_readme_gives_the_command_its_output_and_exit_codes ____________
+
+    def test_readme_gives_the_command_its_output_and_exit_codes():
+        with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as fh:
+            readme = fh.read()
+>       assert f"`{CMD}`" in readme
+E       AssertionError: assert '`python phase5/check_manifest_from_data.py`' in '# Roman Wheel Node\n\n[![CI](https://github.com/SynerGro-AI/roman-wheel-node/actions/workflows/ci.yml/badge.svg)](htt... score calibration per source: histogram P(truth | score bin) from the ledger, replacing the fixed soft/hard models.\n'
+
+tests/test_repo_manifest_check.py:69: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_repo_manifest_check.py::test_readme_gives_the_command_its_output_and_exit_codes
+1 failed in 0.45s
+--- end ---
+{
+  "gate": "revert-proof",
+  "commit": "781848c116d2e9aae0e4458f35ee0d1b2ef330da",
+  "fix_commit": "c3682ff",
+  "tests": [
+    "tests/test_repo_manifest_check.py::test_readme_gives_the_command_its_output_and_exit_codes"
+  ],
+  "mode": "filtered-reverse",
+  "free_gb": 44.4,
+  "runner": "pytest",
+  "reverted_files": [
+    "MANIFEST.in",
+    "README.md",
+    "phase5/check_manifest_from_data.py"
+  ],
+  "kept_test_files": [
+    "tests/test_repo_manifest_check.py"
+  ],
+  "kept_test_hunks": 0,
+  "reverted_hunks": 4,
+  "mixed_hunks": [],
+  "whole_file": [],
+  "verdicts": {
+    "tests/test_repo_manifest_check.py::test_readme_gives_the_command_its_output_and_exit_codes": "PROVEN"
+  },
+  "verdict": "PROVEN",
+  "ok": true,
+  "steps": [
+    {
+      "name": "build at 781848c11",
+      "ok": true,
+      "rc": 0,
+      "secs": 0.6,
+      "detail": "ok"
+    },
+    {
+      "name": "tests/test_repo_manifest_check.py::test_readme_gives_the_command_its_output_and_exit_codes passes at 781848c11",
+      "ok": true,
+      "rc": 0,
+      "secs": 0.6,
+      "detail": "PASSED: 1 passed, 0 failed, 0 errors, 0 skipped"
+    },
+    {
+      "name": "apply removal",
+      "ok": true,
+      "rc": 0,
+      "secs": 0.0,
+      "detail": "3 file(s): MANIFEST.in, README.md, phase5/check_manifest_from_data.py; kept 0 test hunk(s), 1 test file(s)"
+    },
+    {
+      "name": "build with fix removed",
+      "ok": true,
+      "rc": 0,
+      "secs": 0.6,
+      "detail": "ok"
+    },
+    {
+      "name": "tests/test_repo_manifest_check.py::test_readme_gives_the_command_its_output_and_exit_codes fails with fix removed",
+      "ok": true,
+      "rc": 1,
+      "secs": 0.7,
+      "detail": "PROVEN: 0 passed, 1 failed, 0 errors, 0 skipped"
+    }
+  ],
+  "findings": []
+}
+
+| step | result | detail | secs |
+|---|---|---|---|
+| build at 781848c11 | PASS | ok | 0.6 |
+| tests/test_repo_manifest_check.py::test_readme_gives_the_command_its_output_and_exit_codes passes at 781848c11 | PASS | PASSED: 1 passed, 0 failed, 0 errors, 0 skipped | 0.6 |
+| apply removal | PASS | 3 file(s): MANIFEST.in, README.md, phase5/check_manifest_from_data.py; kept 0 test hunk(s), 1 test file(s) | 0.0 |
+| build with fix removed | PASS | ok | 0.6 |
+| tests/test_repo_manifest_check.py::test_readme_gives_the_command_its_output_and_exit_codes fails with fix removed | PASS | PROVEN: 0 passed, 1 failed, 0 errors, 0 skipped | 0.7 |
+
+**Findings:** 0
+
+**Overall: PASS**
+VERDICT tests/test_repo_manifest_check.py::test_readme_gives_the_command_its_output_and_exit_codes PROVEN

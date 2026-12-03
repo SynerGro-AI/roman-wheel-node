@@ -1,0 +1,3 @@
+=== 2026-10-22 08:43:07 MDT shadow run profile local
+available sources: ('nli', 'nli2', 'overlap') {}
+0 5s {'ACCEPT': 0, 'NOT_SURE': 1, 'BLOCK': 0} errors 0

@@ -1,0 +1,13 @@
+diff --git a/tests/test_repo_data.py b/tests/test_repo_data.py
+index 8b228ae..508800d 100644
+--- a/tests/test_repo_data.py
++++ b/tests/test_repo_data.py
+@@ -27,7 +27,7 @@ def _fetch_command() -> str:
+ def _require_data() -> str:
+     problems = FT.verify_installed(DATA)
+     if problems:
+-        pytest.fail("SciFact test data not ready: " + "; ".join(problems) + f"\nrun: {_fetch_command()}")
++        pytest.skip("SciFact test data not ready: " + "; ".join(problems) + f"\nrun: {_fetch_command()}")
+     return os.path.join(DATA, FT.SUBDIR)
+ 
+ 

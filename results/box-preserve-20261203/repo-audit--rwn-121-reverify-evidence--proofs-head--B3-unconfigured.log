@@ -1,0 +1,48 @@
+--- reverted test output (last 8 lines) ---
+        err = capsys.readouterr().err
+>       assert "needs source(s) ['nli2']" in err and "nli2: not configured (pass nli2=...)" in err
+E       assert ("needs source(s) ['nli2']" in '')
+
+tests/test_errors_reported.py:69: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_errors_reported.py::test_profile_source_never_configured_is_reported
+1 failed in 0.45s
+--- end ---
+{
+  "gate": "revert-proof",
+  "commit": "c9b17631ea66cadf8423d6da70f4b4becf3a7e68",
+  "fix_commit": "a13c7b8",
+  "test": "tests/test_errors_reported.py::test_profile_source_never_configured_is_reported",
+  "reverted_files": [
+    "src/roman_wheel_node/shadow.py",
+    "src/roman_wheel_node/sources.py"
+  ],
+  "free_gb": 27.5,
+  "ok": true,
+  "steps": [
+    {
+      "name": "reverse-apply 2 file(s)",
+      "ok": true,
+      "rc": 0,
+      "secs": 0.0,
+      "detail": "src/roman_wheel_node/shadow.py, src/roman_wheel_node/sources.py"
+    },
+    {
+      "name": "test fails with fix reverted",
+      "ok": true,
+      "rc": 1,
+      "secs": 0.6,
+      "detail": "FAILED as expected"
+    }
+  ],
+  "findings": []
+}
+
+| step | result | detail | secs |
+|---|---|---|---|
+| reverse-apply 2 file(s) | PASS | src/roman_wheel_node/shadow.py, src/roman_wheel_node/sources.py | 0.0 |
+| test fails with fix reverted | PASS | FAILED as expected | 0.6 |
+
+**Findings:** 0
+
+**Overall: PASS**

@@ -1,0 +1,372 @@
+[
+ [
+  "R1 stdin LF 9 separator claims",
+  "OK",
+  "rc=0 n=9 rror:missing_source:nli2).\n{\"counts\": {\"ACCEPT\": 0, \"NOT_SURE\": 0, \"BLOCK\": 9}, \"errors\": 0, \"profile\": \"local\", \"available_sources\": [\"overlap\"], \"log_dir\": \"/workspace/rv-rwn121/rv-adv-dpygrfy7/d\"}\n"
+ ],
+ [
+  "R1 file LF 9 separator claims",
+  "OK",
+  "rc=0 n=9 rror:missing_source:nli2).\n{\"counts\": {\"ACCEPT\": 0, \"NOT_SURE\": 0, \"BLOCK\": 9}, \"errors\": 0, \"profile\": \"local\", \"available_sources\": [\"overlap\"], \"log_dir\": \"/workspace/rv-rwn121/rv-adv-dpygrfy7/d\"}\n"
+ ],
+ [
+  "R1 stdin CRLF 9 separator claims",
+  "OK",
+  "rc=0 n=9 rror:missing_source:nli2).\n{\"counts\": {\"ACCEPT\": 0, \"NOT_SURE\": 0, \"BLOCK\": 9}, \"errors\": 0, \"profile\": \"local\", \"available_sources\": [\"overlap\"], \"log_dir\": \"/workspace/rv-rwn121/rv-adv-dpygrfy7/d\"}\n"
+ ],
+ [
+  "R1 file CRLF 9 separator claims",
+  "OK",
+  "rc=0 n=9 rror:missing_source:nli2).\n{\"counts\": {\"ACCEPT\": 0, \"NOT_SURE\": 0, \"BLOCK\": 9}, \"errors\": 0, \"profile\": \"local\", \"available_sources\": [\"overlap\"], \"log_dir\": \"/workspace/rv-rwn121/rv-adv-dpygrfy7/d\"}\n"
+ ],
+ [
+  "R1 stdin CR-only line endings: clean (error or 2 claims)",
+  "OK",
+  "rc=2 out_lines=0 -device DEVICE] [--enforce]\n                                         claims\npython -m roman_wheel_node.shadow: error: stdin: line 1: not JSON (JSONDecodeError: Extra data: line 1 column 16 (char 15))\n"
+ ],
+ [
+  "R1 CR-only: stdin and file agree",
+  "BUG",
+  "stdin rc=2 file rc=0 file_out_lines=2"
+ ],
+ [
+  "R1 stdin UTF-8 BOM: clean",
+  "OK",
+  "rc=2                                     claims\npython -m roman_wheel_node.shadow: error: stdin: line 1: not JSON (JSONDecodeError: Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0))\n"
+ ],
+ [
+  "R1 stdin no trailing newline",
+  "OK",
+  "rc=0"
+ ],
+ [
+  "R1 stdin blank/whitespace only",
+  "OK",
+  "rc=0 , \"NOT_SURE\": 0, \"BLOCK\": 0}, \"errors\": 0, \"profile\": \"local\", \"available_sources\": [\"overlap\"], \"log_dir\": \"/workspace/rv-rwn121/rv-adv-dpygrfy7/d\"}\n"
+ ],
+ [
+  "R2 closed stdin (fd 0 closed)",
+  "BUG",
+  "rc=1 e \"/workspace/rv-rwn121/repo/src/roman_wheel_node/shadow.py\", line 171, in _read_text_lines\n    data = buf.read().decode(\"utf-8\") if buf is not None else stream.read()\n                                                              ^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'read'\n"
+ ],
+ [
+  "R2 empty stdin (/dev/null)",
+  "OK",
+  "rc=0 rror:missing_source:nli2).\n{\"counts\": {\"ACCEPT\": 0, \"NOT_SURE\": 0, \"BLOCK\": 0}, \"errors\": 0, \"profile\": \"local\", \"available_sources\": [\"overlap\"], \"log_dir\": \"/workspace/rv-rwn121/rv-adv-dpygrfy7/d\"}\n"
+ ],
+ [
+  "R2 binary stdin (random bytes)",
+  "OK",
+  "rc=2  [--enforce]\n                                         claims\npython -m roman_wheel_node.shadow: error: stdin: not UTF-8 ('utf-8' codec can't decode byte 0xea in position 0: invalid continuation byte)\n"
+ ],
+ [
+  "R2 NUL bytes stdin",
+  "OK",
+  "rc=2 vice DEVICE] [--enforce]\n                                         claims\npython -m roman_wheel_node.shadow: error: stdin: line 1: not JSON (JSONDecodeError: Expecting value: line 1 column 1 (char 0))\n"
+ ],
+ [
+  "R2 UTF-16 stdin",
+  "OK",
+  "rc=2 DEVICE] [--enforce]\n                                         claims\npython -m roman_wheel_node.shadow: error: stdin: not UTF-8 ('utf-8' codec can't decode byte 0xff in position 0: invalid start byte)\n"
+ ],
+ [
+  "R2 lone surrogate escape in JSON",
+  "BUG",
+  "rc=1 _line\n    buf.write((line + \"\\n\").encode(\"utf-8\"))\n              ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^\nUnicodeEncodeError: 'utf-8' codec can't encode character '\\ud800' in position 11: surrogates not allowed\n"
+ ],
+ [
+  "R2 stdin string",
+  "OK",
+  "rc=2                                  [--device DEVICE] [--enforce]\n                                         claims\npython -m roman_wheel_node.shadow: error: stdin: line 1: expected a JSON object, got str\n"
+ ],
+ [
+  "R2 stdin string --trust-given-evidence",
+  "OK",
+  "rc=2                                  [--device DEVICE] [--enforce]\n                                         claims\npython -m roman_wheel_node.shadow: error: stdin: line 1: expected a JSON object, got str\n"
+ ],
+ [
+  "R2 stdin null",
+  "OK",
+  "rc=2                             [--device DEVICE] [--enforce]\n                                         claims\npython -m roman_wheel_node.shadow: error: stdin: line 1: expected a JSON object, got NoneType\n"
+ ],
+ [
+  "R2 stdin null --trust-given-evidence",
+  "OK",
+  "rc=2                             [--device DEVICE] [--enforce]\n                                         claims\npython -m roman_wheel_node.shadow: error: stdin: line 1: expected a JSON object, got NoneType\n"
+ ],
+ [
+  "R2 stdin number",
+  "OK",
+  "rc=2                                  [--device DEVICE] [--enforce]\n                                         claims\npython -m roman_wheel_node.shadow: error: stdin: line 1: expected a JSON object, got int\n"
+ ],
+ [
+  "R2 stdin number --trust-given-evidence",
+  "OK",
+  "rc=2                                  [--device DEVICE] [--enforce]\n                                         claims\npython -m roman_wheel_node.shadow: error: stdin: line 1: expected a JSON object, got int\n"
+ ],
+ [
+  "R2 stdin NaN",
+  "OK",
+  "rc=2                                [--device DEVICE] [--enforce]\n                                         claims\npython -m roman_wheel_node.shadow: error: stdin: line 1: expected a JSON object, got float\n"
+ ],
+ [
+  "R2 stdin NaN --trust-given-evidence",
+  "OK",
+  "rc=2                                [--device DEVICE] [--enforce]\n                                         claims\npython -m roman_wheel_node.shadow: error: stdin: line 1: expected a JSON object, got float\n"
+ ],
+ [
+  "R2 stdin claim=int",
+  "OK",
+  "rc=0 rror:missing_source:nli2).\n{\"counts\": {\"ACCEPT\": 0, \"NOT_SURE\": 0, \"BLOCK\": 1}, \"errors\": 0, \"profile\": \"local\", \"available_sources\": [\"overlap\"], \"log_dir\": \"/workspace/rv-rwn121/rv-adv-dpygrfy7/d\"}\n"
+ ],
+ [
+  "R2 stdin claim=int --trust-given-evidence",
+  "OK",
+  "rc=0 rror:missing_source:nli2).\n{\"counts\": {\"ACCEPT\": 0, \"NOT_SURE\": 0, \"BLOCK\": 1}, \"errors\": 0, \"profile\": \"local\", \"available_sources\": [\"overlap\"], \"log_dir\": \"/workspace/rv-rwn121/rv-adv-dpygrfy7/d\"}\n"
+ ],
+ [
+  "R2 stdin no claim key",
+  "OK",
+  "rc=0 rror:missing_source:nli2).\n{\"counts\": {\"ACCEPT\": 0, \"NOT_SURE\": 0, \"BLOCK\": 1}, \"errors\": 0, \"profile\": \"local\", \"available_sources\": [\"overlap\"], \"log_dir\": \"/workspace/rv-rwn121/rv-adv-dpygrfy7/d\"}\n"
+ ],
+ [
+  "R2 stdin no claim key --trust-given-evidence",
+  "OK",
+  "rc=0 rror:missing_source:nli2).\n{\"counts\": {\"ACCEPT\": 0, \"NOT_SURE\": 1, \"BLOCK\": 0}, \"errors\": 0, \"profile\": \"local\", \"available_sources\": [\"overlap\"], \"log_dir\": \"/workspace/rv-rwn121/rv-adv-dpygrfy7/d\"}\n"
+ ],
+ [
+  "R2 stdin evidence=int",
+  "OK",
+  "rc=0 rror:missing_source:nli2).\n{\"counts\": {\"ACCEPT\": 0, \"NOT_SURE\": 1, \"BLOCK\": 0}, \"errors\": 1, \"profile\": \"local\", \"available_sources\": [\"overlap\"], \"log_dir\": \"/workspace/rv-rwn121/rv-adv-dpygrfy7/d\"}\n"
+ ],
+ [
+  "R2 stdin evidence=int --trust-given-evidence",
+  "BUG",
+  "rc=1 t in items for s in it.get(\"evidence\") or []} if args.trust_given_evidence else None\n                                                  ^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: 'int' object is not iterable\n"
+ ],
+ [
+  "R2 stdin evidence=non-str items",
+  "OK",
+  "rc=0 rror:missing_source:nli2).\n{\"counts\": {\"ACCEPT\": 0, \"NOT_SURE\": 0, \"BLOCK\": 1}, \"errors\": 0, \"profile\": \"local\", \"available_sources\": [\"overlap\"], \"log_dir\": \"/workspace/rv-rwn121/rv-adv-dpygrfy7/d\"}\n"
+ ],
+ [
+  "R2 stdin evidence=non-str items --trust-given-evidence",
+  "BUG",
+  "rc=1 src/roman_wheel_node/sources.py\", line 30, in sha256\n    return hashlib.sha256(s.encode(\"utf-8\")).hexdigest()\n                          ^^^^^^^^\nAttributeError: 'int' object has no attribute 'encode'\n"
+ ],
+ [
+  "R2 stdin doc_ids=int",
+  "OK",
+  "rc=0 rror:missing_source:nli2).\n{\"counts\": {\"ACCEPT\": 0, \"NOT_SURE\": 0, \"BLOCK\": 1}, \"errors\": 0, \"profile\": \"local\", \"available_sources\": [\"overlap\"], \"log_dir\": \"/workspace/rv-rwn121/rv-adv-dpygrfy7/d\"}\n"
+ ],
+ [
+  "R2 stdin doc_ids=int --trust-given-evidence",
+  "OK",
+  "rc=0 rror:missing_source:nli2).\n{\"counts\": {\"ACCEPT\": 0, \"NOT_SURE\": 0, \"BLOCK\": 1}, \"errors\": 0, \"profile\": \"local\", \"available_sources\": [\"overlap\"], \"log_dir\": \"/workspace/rv-rwn121/rv-adv-dpygrfy7/d\"}\n"
+ ],
+ [
+  "R2 stdin doc_ids=[{}]",
+  "OK",
+  "rc=0 rror:missing_source:nli2).\n{\"counts\": {\"ACCEPT\": 0, \"NOT_SURE\": 0, \"BLOCK\": 1}, \"errors\": 0, \"profile\": \"local\", \"available_sources\": [\"overlap\"], \"log_dir\": \"/workspace/rv-rwn121/rv-adv-dpygrfy7/d\"}\n"
+ ],
+ [
+  "R2 stdin doc_ids=[{}] --trust-given-evidence",
+  "OK",
+  "rc=0 rror:missing_source:nli2).\n{\"counts\": {\"ACCEPT\": 0, \"NOT_SURE\": 0, \"BLOCK\": 1}, \"errors\": 0, \"profile\": \"local\", \"available_sources\": [\"overlap\"], \"log_dir\": \"/workspace/rv-rwn121/rv-adv-dpygrfy7/d\"}\n"
+ ],
+ [
+  "R2 stdin a=str",
+  "OK",
+  "rc=0 rror:missing_source:nli2).\n{\"counts\": {\"ACCEPT\": 0, \"NOT_SURE\": 0, \"BLOCK\": 1}, \"errors\": 0, \"profile\": \"local\", \"available_sources\": [\"overlap\"], \"log_dir\": \"/workspace/rv-rwn121/rv-adv-dpygrfy7/d\"}\n"
+ ],
+ [
+  "R2 stdin a=str --trust-given-evidence",
+  "OK",
+  "rc=0 rror:missing_source:nli2).\n{\"counts\": {\"ACCEPT\": 0, \"NOT_SURE\": 0, \"BLOCK\": 1}, \"errors\": 0, \"profile\": \"local\", \"available_sources\": [\"overlap\"], \"log_dir\": \"/workspace/rv-rwn121/rv-adv-dpygrfy7/d\"}\n"
+ ],
+ [
+  "R2 corpus with non-str sentences",
+  "BUG",
+  "rc=1 rces.py\", line 70, in __init__\n    for t in _TOK.findall(\" \".join(self.docs[i]).lower()):\n                          ~~~~~~~~^^^^^^^^^^^^^^\nTypeError: sequence item 1: expected str instance, int found\n"
+ ],
+ [
+  "R2 claims path is a directory",
+  "OK",
+  "rc=2                [--device DEVICE] [--enforce]\n                                         claims\npython -m roman_wheel_node.shadow: error: cannot read /workspace/rv-rwn121/rv-adv-dpygrfy7: Is a directory\n"
+ ],
+ [
+  "R2/R3 deep --policy-file",
+  "BUG",
+  "rc=1  line 361, in raw_decode\n    obj, end = self.scan_once(s, idx)\n               ~~~~~~~~~~~~~~^^^^^^^^\nRecursionError: maximum recursion depth exceeded while decoding a JSON array from a unicode string\n"
+ ],
+ [
+  "R2 missing --policy-file",
+  "BUG",
+  "rc=1 \") from e\nroman_wheel_node.policy.PolicyError: cannot read policy /workspace/rv-rwn121/rv-adv-dpygrfy7/nope.json: [Errno 2] No such file or directory: '/workspace/rv-rwn121/rv-adv-dpygrfy7/nope.json'\n"
+ ],
+ [
+  "R2 binary --policy-file",
+  "BUG",
+  "rc=1 policy {p}: {e}\") from e\nroman_wheel_node.policy.PolicyError: cannot read policy /workspace/rv-rwn121/rv-adv-dpygrfy7/garb.json: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte\n"
+ ],
+ [
+  "R3 fit CLI deep lists 200k",
+  "OK",
+  "rc=2 python -m roman_wheel_node.fit: error: /workspace/rv-rwn121/rv-adv-dpygrfy7/deep.jsonl:1: not JSON (RecursionError: maximum recursion depth exceeded while decoding a JSON array from a unicode string)\n"
+ ],
+ [
+  "R3 load_examples lists 200k",
+  "OK",
+  "/workspace/rv-rwn121/rv-adv-dpygrfy7/deep.jsonl:1: not JSON (RecursionError: maximum recursion depth exceeded while deco"
+ ],
+ [
+  "R3 fit CLI deep lists max+1",
+  "OK",
+  "rc=2 python -m roman_wheel_node.fit: error: /workspace/rv-rwn121/rv-adv-dpygrfy7/deep.jsonl:1: not JSON (RecursionError: maximum recursion depth exceeded while decoding a JSON array from a unicode string)\n"
+ ],
+ [
+  "R3 load_examples lists max+1",
+  "OK",
+  "/workspace/rv-rwn121/rv-adv-dpygrfy7/deep.jsonl:1: not JSON (RecursionError: maximum recursion depth exceeded while deco"
+ ],
+ [
+  "R3 fit CLI deep dicts 100k",
+  "OK",
+  "rc=2 ython -m roman_wheel_node.fit: error: /workspace/rv-rwn121/rv-adv-dpygrfy7/deep.jsonl:1: not JSON (RecursionError: maximum recursion depth exceeded while decoding a JSON object from a unicode string)\n"
+ ],
+ [
+  "R3 load_examples dicts 100k",
+  "OK",
+  "/workspace/rv-rwn121/rv-adv-dpygrfy7/deep.jsonl:1: not JSON (RecursionError: maximum recursion depth exceeded while deco"
+ ],
+ [
+  "R3 fit CLI max-depth value in 'claim'",
+  "OK",
+  "rc=2                         [--hf-cache HF_CACHE] [--device DEVICE]\n                                      examples\npython -m roman_wheel_node.fit: error: deepf.jsonl:1: 'claim' must be a non-empty string\n"
+ ],
+ [
+  "R3 fit CLI max-depth value in 'evidence'",
+  "OK",
+  "rc=2           [--hf-cache HF_CACHE] [--device DEVICE]\n                                      examples\npython -m roman_wheel_node.fit: error: deepf.jsonl:1: 'evidence' must be a string or a list of strings\n"
+ ],
+ [
+  "R3 fit CLI max-depth value in 'label'",
+  "OK",
+  "rc=2 ]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]\n"
+ ],
+ [
+  "R3 fit CLI max-depth value in 'scores'",
+  "OK",
+  "rc=2      [--hf-cache HF_CACHE] [--device DEVICE]\n                                      examples\npython -m roman_wheel_node.fit: error: deepf.jsonl:1: 'scores' must be an object {source: {'S': p, 'C': p}}\n"
+ ],
+ [
+  "R3 fit CLI max-depth value in 'id'",
+  "OK",
+  "rc=1 fit failed: no default profile can be fitted: every example has scores for ['overlap'] only\n"
+ ],
+ [
+  "R3 fit CLI max-depth value in 'extra'",
+  "OK",
+  "rc=1 fit failed: no default profile can be fitted: every example has scores for ['overlap'] only\n"
+ ],
+ [
+  "R3 shadow echo of max-depth extra field",
+  "OK",
+  "rc=0 ot available: nli2: not configured (pass nli2=...). Every claim will fail closed (NOT_SURE, reason error:missing_source:nli2).\n{\"counts\": {\"ACCEPT\": 0, \"NOT_SURE\": 1, \"BLOCK\": 0}, \"errors\": 1, \"profile\": \"local\", \"available_sources\": [\"overlap\"], \"log_dir\": \"/workspace/rv-rwn121/rv-adv-dpygrfy7/d\"}\n"
+ ],
+ [
+  "R3 shadow max-depth evidence --trust-given-evidence",
+  "BUG",
+  "rc=1  if args.trust_given_evidence else None\n               ~~~~~~^^^\n  File \"/workspace/rv-rwn121/repo/src/roman_wheel_node/sources.py\", line 30, in sha256\n    return hashlib.sha256(s.encode(\"utf-8\")).hexdigest()\n                          ^^^^^^^^\nAttributeError: 'list' object has no attribute 'encode'\n"
+ ],
+ [
+  "R4a wording folds=3",
+  "OK",
+  "need at least 30 examples for 3-fold cross-fitting; got 12"
+ ],
+ [
+  "R4b nli=float",
+  "OK",
+  "NOT_SURE error:malformed_score:nli"
+ ],
+ [
+  "R4b nli=list",
+  "OK",
+  "NOT_SURE error:malformed_score:nli"
+ ],
+ [
+  "R4b nli=str",
+  "OK",
+  "NOT_SURE error:malformed_score:nli"
+ ],
+ [
+  "R4b nli=S=str-num",
+  "OK",
+  "NOT_SURE below_margin"
+ ],
+ [
+  "R4b nli=S=NaN",
+  "OK",
+  "NOT_SURE error:malformed_score:nli"
+ ],
+ [
+  "R4b nli=S=2",
+  "OK",
+  "NOT_SURE error:malformed_score:nli"
+ ],
+ [
+  "R4b nli=S=-0.1",
+  "OK",
+  "NOT_SURE error:malformed_score:nli"
+ ],
+ [
+  "R4b nli=S=None",
+  "OK",
+  "NOT_SURE error:malformed_score:nli"
+ ],
+ [
+  "R4b nli=S=True",
+  "OK",
+  "NOT_SURE below_margin"
+ ],
+ [
+  "R4b nli=S=huge-int",
+  "BUG",
+  "uncaught OverflowError: int too large to convert to float"
+ ],
+ [
+  "R4b nli=S=inf",
+  "OK",
+  "NOT_SURE error:malformed_score:nli"
+ ],
+ [
+  "R4b nli=S=dict",
+  "OK",
+  "NOT_SURE error:malformed_score:nli"
+ ],
+ [
+  "R4b nli=noS",
+  "OK",
+  "NOT_SURE error:malformed_score:nli"
+ ],
+ [
+  "R4b nli=None",
+  "OK",
+  "NOT_SURE error:missing_source:nli"
+ ],
+ [
+  "R4b nli=empty dict",
+  "OK",
+  "NOT_SURE error:malformed_score:nli"
+ ],
+ [
+  "R4b absent source",
+  "OK",
+  "error:missing_source:nli"
+ ],
+ [
+  "R4b raw not a mapping",
+  "OK",
+  "error:TypeError"
+ ]
+]

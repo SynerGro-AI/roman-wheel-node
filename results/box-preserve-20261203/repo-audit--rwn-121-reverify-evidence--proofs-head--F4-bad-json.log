@@ -1,0 +1,47 @@
+--- reverted test output (last 8 lines) ---
+E         
+E       assert (1 == 2)
+
+tests/test_fit_cli_errors.py:95: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_fit_cli_errors.py::test_cli_bad_examples_file_is_a_clean_error[content0-not JSON]
+FAILED tests/test_fit_cli_errors.py::test_cli_bad_examples_file_is_a_clean_error[content1-x]
+2 failed in 2.05s
+--- end ---
+{
+  "gate": "revert-proof",
+  "commit": "c9b17631ea66cadf8423d6da70f4b4becf3a7e68",
+  "fix_commit": "91d4717",
+  "test": "tests/test_fit_cli_errors.py::test_cli_bad_examples_file_is_a_clean_error",
+  "reverted_files": [
+    "src/roman_wheel_node/fit.py"
+  ],
+  "free_gb": 27.6,
+  "ok": true,
+  "steps": [
+    {
+      "name": "reverse-apply 1 file(s)",
+      "ok": true,
+      "rc": 0,
+      "secs": 0.0,
+      "detail": "src/roman_wheel_node/fit.py"
+    },
+    {
+      "name": "test fails with fix reverted",
+      "ok": true,
+      "rc": 1,
+      "secs": 2.8,
+      "detail": "FAILED as expected"
+    }
+  ],
+  "findings": []
+}
+
+| step | result | detail | secs |
+|---|---|---|---|
+| reverse-apply 1 file(s) | PASS | src/roman_wheel_node/fit.py | 0.0 |
+| test fails with fix reverted | PASS | FAILED as expected | 2.8 |
+
+**Findings:** 0
+
+**Overall: PASS**

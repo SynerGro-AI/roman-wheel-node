@@ -1,0 +1,17 @@
+imports /workspace/rv-rwn121/mx-3.14/lib/python3.14/site-packages/roman_wheel_node/__init__.py
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.prefix, expected /workspace/rv-rwn121/mx-3.14, got /workspace/rv-rwn121/sdrun-3.14/../mx-3.14
+<frozen site>:101: RuntimeWarning: Unexpected value in sys.exec_prefix, expected /workspace/rv-rwn121/mx-3.14, got /workspace/rv-rwn121/sdrun-3.14/../mx-3.14
+.........sss......sss................................................... [ 29%]
+........................................................................ [ 59%]
+........................................................................ [ 88%]
+............................                                             [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_no_dataset_text.py:16: results/phase3/ and phase3/ are repo-only (not in the sdist/wheel)
+SKIPPED [1] tests/test_phase3_scaffold.py:11: phase3/ research scripts are repo-only (not in the sdist/wheel)
+SKIPPED [1] tests/test_phase3e_rules.py:11: phase3/ research scripts are repo-only (not in the sdist/wheel)
+SKIPPED [1] tests/test_phase5_pairs.py:13: phase5/ research scripts are repo-only (not in the sdist/wheel)
+SKIPPED [1] tests/test_quote_gates_research.py:12: phase5/ research scripts are repo-only (not in the sdist/wheel)
+SKIPPED [3] tests/test_bench.py:103: committed results not present
+SKIPPED [3] tests/test_bench.py:153: committed dependence results not present
+238 passed, 11 skipped in 44.87s
+exit=0

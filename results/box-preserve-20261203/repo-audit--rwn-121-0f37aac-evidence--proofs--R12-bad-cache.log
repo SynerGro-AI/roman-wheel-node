@@ -1,0 +1,115 @@
+--- tests/test_repo_manifest_check.py::test_unreadable_or_malformed_cache_exits_2 with fix removed (last 40 lines) ---
+F                                                                        [100%]
+=================================== FAILURES ===================================
+__________________ test_unreadable_or_malformed_cache_exits_2 __________________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-373/test_unreadable_or_malformed_c0')
+
+    def test_unreadable_or_malformed_cache_exits_2(tmp_path):
+        cases = {
+            "bad-utf8.json": b"\xff\xfe[",
+            "bad-json.json": b"[{",
+            "deep.json": b"[" * 200000,
+            "not-a-list.json": b'{"ds": "covidfact"}',
+            "no-ds.json": b'[{"claim": "x"}]',
+            "no-units.json": b'[{"ds": "covidfact", "claim": "x", "label3": "SUPPORT", "evidence": "e"}]',
+        }
+        for name, data in cases.items():
+            f = tmp_path / name
+            f.write_bytes(data)
+            rc, out, err = _run("--items", str(f))
+>           assert (rc, out) == (2, ""), (name, err[-400:])
+E           AssertionError: ('bad-utf8.json', 'py", line 548, in read_text
+E                 return PathBase.read_text(self, encoding, errors, newline)
+E                   ... line 325, in decode
+E             UnicodeDecodeError: \'utf-8\' codec can\'t decode byte 0xff in position 0: invalid start byte
+E             ')
+E           assert (1, '') == (2, '')
+E             
+E             At index 0 diff: 1 != 2
+E             Use -v to get more diff
+
+tests/test_repo_manifest_check.py:43: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_repo_manifest_check.py::test_unreadable_or_malformed_cache_exits_2
+1 failed in 1.06s
+--- end ---
+{
+  "gate": "revert-proof",
+  "commit": "0f37aac87249accc6cf14ebc4f9bc5f7c6d47c80",
+  "fix_commit": "c3682ff",
+  "tests": [
+    "tests/test_repo_manifest_check.py::test_unreadable_or_malformed_cache_exits_2"
+  ],
+  "mode": "filtered-reverse",
+  "free_gb": 23.7,
+  "runner": "pytest",
+  "reverted_files": [
+    "MANIFEST.in",
+    "README.md",
+    "phase5/check_manifest_from_data.py"
+  ],
+  "kept_test_files": [
+    "tests/test_repo_manifest_check.py"
+  ],
+  "kept_test_hunks": 0,
+  "reverted_hunks": 4,
+  "mixed_hunks": [],
+  "whole_file": [],
+  "verdicts": {
+    "tests/test_repo_manifest_check.py::test_unreadable_or_malformed_cache_exits_2": "PROVEN"
+  },
+  "verdict": "PROVEN",
+  "ok": true,
+  "steps": [
+    {
+      "name": "build at 0f37aac87",
+      "ok": true,
+      "rc": 0,
+      "secs": 1.7,
+      "detail": "ok"
+    },
+    {
+      "name": "tests/test_repo_manifest_check.py::test_unreadable_or_malformed_cache_exits_2 passes at 0f37aac87",
+      "ok": true,
+      "rc": 0,
+      "secs": 2.3,
+      "detail": "PASSED: 1 passed, 0 failed, 0 errors, 0 skipped"
+    },
+    {
+      "name": "apply removal",
+      "ok": true,
+      "rc": 0,
+      "secs": 0.0,
+      "detail": "3 file(s): MANIFEST.in, README.md, phase5/check_manifest_from_data.py; kept 0 test hunk(s), 1 test file(s)"
+    },
+    {
+      "name": "build with fix removed",
+      "ok": true,
+      "rc": 0,
+      "secs": 1.7,
+      "detail": "ok"
+    },
+    {
+      "name": "tests/test_repo_manifest_check.py::test_unreadable_or_malformed_cache_exits_2 fails with fix removed",
+      "ok": true,
+      "rc": 1,
+      "secs": 1.4,
+      "detail": "PROVEN: 0 passed, 1 failed, 0 errors, 0 skipped"
+    }
+  ],
+  "findings": []
+}
+
+| step | result | detail | secs |
+|---|---|---|---|
+| build at 0f37aac87 | PASS | ok | 1.7 |
+| tests/test_repo_manifest_check.py::test_unreadable_or_malformed_cache_exits_2 passes at 0f37aac87 | PASS | PASSED: 1 passed, 0 failed, 0 errors, 0 skipped | 2.3 |
+| apply removal | PASS | 3 file(s): MANIFEST.in, README.md, phase5/check_manifest_from_data.py; kept 0 test hunk(s), 1 test file(s) | 0.0 |
+| build with fix removed | PASS | ok | 1.7 |
+| tests/test_repo_manifest_check.py::test_unreadable_or_malformed_cache_exits_2 fails with fix removed | PASS | PROVEN: 0 passed, 1 failed, 0 errors, 0 skipped | 1.4 |
+
+**Findings:** 0
+
+**Overall: PASS**
+VERDICT tests/test_repo_manifest_check.py::test_unreadable_or_malformed_cache_exits_2 PROVEN

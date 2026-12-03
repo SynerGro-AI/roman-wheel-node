@@ -205,8 +205,19 @@ Full table: `results/phase4/SUMMARY.md`. Per-profile reports: `results/phase4/fr
     see a one-word swap.
   * On HealthVer dev it accepts only 1.1%, at 95.2% precision.
   * The free sources are much weaker than the judge panel, as expected.
-* **Judge panel (`panel`, frozen Phase 3e rule):** see `results/phase4/SUMMARY.md`. The paid run was capped at $315
-  of the user's $320 total.
+* **Judge panel (`panel`, the frozen Phase 3e rule; judged on all 308 HealthVer pairs + 3,521 of 4,086 COVID-Fact pairs
+  before the $315 stop):**
+  * 559 ACCEPTs of 3,829 (14.6% coverage), 148 of them unsupported. Precision is 73.5% [69.7, 77.1], and the upper bound
+    on the false-accept share is 29.7%. **Not certified at 1%, 2% or 5%.**
+  * HealthVer: 4 accepted, 0 false (too few accepts to certify anything).
+  * COVID-Fact: 555 accepted, 148 false (precision 73.3%).
+  * On the same items the free `local` profile accepts 530 with 180 false (66.0%), so the panel is better, but **the
+    SciFact ≤ 5% certificate does not transfer to COVID-Fact.**
+  * 132 of the 148 panel false accepts were unanimous (6/6 judges SUPPORT), and 15 more were 5/6. That points to
+    COVID-Fact's automatically generated counterfactual "refuted" claims, which are often still supported by the
+    evidence (label noise), as much as to judge error. It still means no certificate on this distribution without
+    reviewed labels.
+  * Spend $216.60 → $315.88 of the $320 total. In-flight calls at the stop overshot $315 by $0.88.
 * **Non-determinism finding.** The int8 ONNX DeBERTa-v3-small model (`nli`) gives different outputs for the same
   input on the box's CPU (onnxruntime 1.31, avx512-vnni kernels). The default `local` profile therefore leaves it out.
   `local-lite` and the certified `panel` configuration keep it, as frozen in Phase 3. The audit log records the scores

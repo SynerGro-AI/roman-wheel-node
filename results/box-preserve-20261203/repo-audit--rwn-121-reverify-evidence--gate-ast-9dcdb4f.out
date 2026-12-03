@@ -1,0 +1,1655 @@
+{
+  "gate": "python",
+  "repo": "SynerGro-AI/roman-wheel-node",
+  "commit": "9dcdb4f9ac2f439ce628fc7e5b9b954dc57db5c2",
+  "base": "9dcdb4f~1",
+  "free_gb": 27.5,
+  "tests": {
+    "passed": 248,
+    "skipped": 2
+  },
+  "missing_tools": [],
+  "clone": null,
+  "ok": false,
+  "steps": [
+    {
+      "name": "venv",
+      "ok": true,
+      "rc": 0,
+      "secs": 1.6,
+      "detail": ""
+    },
+    {
+      "name": "pip install -e",
+      "ok": true,
+      "rc": 0,
+      "secs": 2.8,
+      "detail": ""
+    },
+    {
+      "name": "pytest -W error",
+      "ok": true,
+      "rc": 0,
+      "secs": 203.0,
+      "detail": "248 passed 2 skipped"
+    },
+    {
+      "name": "encoding check",
+      "ok": false,
+      "rc": 1,
+      "secs": 25.3,
+      "detail": "128 failed 120 passed 2 skipped",
+      "log_tail": "FAILED tests/test_roman_wheel.py::test_threshold_default_before_min_obs - Enc...\nFAILED tests/test_roman_wheel.py::test_threshold_finds_separating_cutoff - En...\nFAILED tests/test_roman_wheel.py::test_threshold_modes_are_separate_and_replay_deterministic\nFAILED tests/test_roman_wheel.py::test_threshold_decay_follows_shift - Encodi...\nFAILED tests/test_roman_wheel.py::test_node_uses_learned_cutoff_and_feedback_roundtrip\nFAILED tests/test_roman_wheel.py::test_audit_log - EncodingWarning: 'encoding...\nFAILED tests/test_trace.py::test_claim_is_immutable - EncodingWarning: 'encod...\nFAILED tests/test_trace.py::test_claim_cannot_be_pickled_or_copied_into_a_new_object\nFAILED tests/test_trace.py::test_forged_claim_object_cannot_become_parent - E...\nFAILED tests/test_trace.py::test_claim_from_another_trace_is_not_a_parent - E...\nFAILED tests/test_trace.py::test_in_memory_tampering_is_caught_by_verify - En...\nFAILED tests/test_trace.py::test_deleted_log_is_caught_by_verify - EncodingWa...\nFAILED tests/test_trace.py::test_private_list_injection_is_caught_by_verify\nFAILED tests/test_trace.py::test_only_exact_a_equal_1_passes[0] - EncodingWar...\nFAILED tests/test_trace.py::test_only_exact_a_equal_1_passes[0.0] - EncodingW...\nFAILED tests/test_trace.py::test_only_exact_a_equal_1_passes[0.5] - EncodingW...\nFAILED tests/test_trace.py::test_only_exact_a_equal_1_passes[2] - EncodingWar...\nFAILED tests/test_trace.py::test_only_exact_a_equal_1_passes[-1] - EncodingWa...\nFAILED tests/test_trace.py::test_only_exact_a_equal_1_passes[False] - Encodin...\nFAILED tests/test_trace.py::test_only_exact_a_equal_1_passes[None] - Encoding...\nFAILED tests/test_trace.py::test_only_exact_a_equal_1_passes[1] - EncodingWar...\nFAILED tests/test_trace.py::test_a_true_or_1_passes - EncodingWarning: 'encod...\nFAILED tests/test_trace.py::test_block_and_zero_score_never_enter - EncodingW...\nFAILED tests/test_trace.py::test_zero_propagation_through_generations - Encod...\nFAILED tests/test_trace.py::test_blocked_is_invisible - EncodingWarning: 'enc...\nFAILED tests/test_trace.py::test_hedge_off_by_default_and_configurable - Enco...\nFAILED tests/test_trace.py::test_clamping_in_trace - EncodingWarning: 'encodi...\nFAILED tests/test_trace.py::test_geomean_vs_product - EncodingWarning: 'encod...\nFAILED tests/test_trace.py::test_every_call_logged_with_full_audit_tuple - En...\nFAILED tests/test_trace.py::test_replay_reconstructs_exactly - EncodingWarnin...\nFAILED tests/test_trace.py::test_replay_with_learning_state - EncodingWarning...\nFAILED tests/test_trace.py::test_resume_from_log - EncodingWarning: 'encoding...\nFAILED tests/test_trace.py::test_editing_a_logged_decision_is_detected - Enco...\nFAILED tests/test_trace.py::test_deleting_or_reordering_records_is_detected\nFAILED tests/test_trace.py::test_forged_entry_with_recomputed_hash_but_wrong_decision_is_detected\nFAILED tests/test_trace.py::test_forged_consistent_entry_detected_with_hmac\nFAILED tests/test_trace.py::test_truncated_or_garbage_line_detected - Encodin...\nFAILED tests/test_trace.py::test_property_invariants - EncodingWarning: 'enco...\nFAILED tests/test_trace.py::test_randomized_fuzz_loop - EncodingWarning: 'enc...\n128 failed, 120 passed, 2 skipped in 24.71s"
+    },
+    {
+      "name": "ruff check",
+      "ok": true,
+      "rc": 0,
+      "secs": 0.0,
+      "detail": ""
+    }
+  ],
+  "findings": [
+    {
+      "rule": "pytest-skip-at-runtime",
+      "text": "SKIPPED [1] tests/test_fit.py:171: phase3/cache/step2 (SciFact local features) is a local research cache, not in git or the sdist"
+    },
+    {
+      "rule": "pytest-skip-at-runtime",
+      "text": "SKIPPED [1] tests/test_phase5_pairs.py:70: internal COVID-Fact cache not present"
+    },
+    {
+      "rule": "mock/fake",
+      "file": "PHASE5_DESKTOP.md",
+      "line": 3,
+      "text": "This trains a small NLI cross-encoder on COVID-Fact true/fake claim pairs. It then tests the checker once, as an"
+    },
+    {
+      "rule": "mock/fake",
+      "file": "SAFETY.md",
+      "line": 32,
+      "text": "| G9 | **Fit API is deterministic and its output is checked like the shipped policy.** `roman_wheel_node.fit` turns labelled (claim, evidence, label) JSONL into"
+    },
+    {
+      "rule": "random",
+      "file": "benchmarks/train_sim.py",
+      "line": 7,
+      "text": "import random"
+    },
+    {
+      "rule": "random",
+      "file": "phase3/evaluate.py",
+      "line": 20,
+      "text": "import random"
+    },
+    {
+      "rule": "random",
+      "file": "phase3/evaluate.py",
+      "line": 251,
+      "text": "rng = random.Random(rng_seed)"
+    },
+    {
+      "rule": "random",
+      "file": "phase3/evaluate.py",
+      "line": 261,
+      "text": "rng = random.Random(2)"
+    },
+    {
+      "rule": "random",
+      "file": "phase3/evaluate.py",
+      "line": 602,
+      "text": "rng = random.Random(5)"
+    },
+    {
+      "rule": "mock/fake",
+      "file": "phase5/train_pair_checker.py",
+      "line": 1,
+      "text": "\"\"\"Phase 5 Task A: fine-tune a small NLI cross-encoder as a meaning-change checker on COVID-Fact true/fake pairs."
+    },
+    {
+      "rule": "random",
+      "file": "phase5/train_pair_checker.py",
+      "line": 22,
+      "text": "import random"
+    },
+    {
+      "rule": "random",
+      "file": "phase5/train_pair_checker.py",
+      "line": 37,
+      "text": "random.seed(seed)"
+    },
+    {
+      "rule": "random",
+      "file": "phase5/train_pair_checker.py",
+      "line": 38,
+      "text": "np.random.seed(seed)"
+    },
+    {
+      "rule": "random",
+      "file": "phase5/train_pair_checker.py",
+      "line": 149,
+      "text": "rng = random.Random(a.seed)"
+    },
+    {
+      "rule": "random",
+      "file": "phase5/train_pair_checker.py",
+      "line": 172,
+      "text": "hist, t0, g = [], time.time(), random.Random(a.seed)"
+    },
+    {
+      "rule": "mock/fake",
+      "file": "phase5/write_protocol.py",
+      "line": 26,
+      "text": "\"targets\": \"true claim -> entailment, fake claim -> contradiction (3-way head kept)\","
+    },
+    {
+      "rule": "mock/fake",
+      "file": "results/phase5/protocol.json",
+      "line": 16,
+      "text": "\"targets\": \"true claim -> entailment, fake claim -> contradiction (3-way head kept)\","
+    },
+    {
+      "rule": "random",
+      "file": "src/roman_wheel_node/bench/generator.py",
+      "line": 3,
+      "text": "Model (per claim i, with ``rng = random.Random(seed)``, consumed in exactly this order):"
+    },
+    {
+      "rule": "random",
+      "file": "src/roman_wheel_node/bench/generator.py",
+      "line": 32,
+      "text": "import random"
+    },
+    {
+      "rule": "random",
+      "file": "src/roman_wheel_node/bench/generator.py",
+      "line": 272,
+      "text": "def _score(says_true: bool, rng: random.Random) -> float:"
+    },
+    {
+      "rule": "random",
+      "file": "src/roman_wheel_node/bench/generator.py",
+      "line": 327,
+      "text": "rng = random.Random(seed)"
+    },
+    {
+      "rule": "pytest-skip",
+      "file": "tests/test_bench.py",
+      "line": 103,
+      "text": "@pytest.mark.skipif(not os.path.exists(COMMITTED), reason=\"committed results not present\")"
+    },
+    {
+      "rule": "pytest-skip",
+      "file": "tests/test_bench.py",
+      "line": 116,
+      "text": "@pytest.mark.skipif(os.environ.get(\"RWN_FULL_BENCH\") != \"1\", reason=\"set RWN_FULL_BENCH=1 (~1 min on 8 cores)\")"
+    },
+    {
+      "rule": "pytest-skip",
+      "file": "tests/test_bench.py",
+      "line": 163,
+      "text": "@pytest.mark.skipif(not os.path.exists(COMMITTED_DEP), reason=\"committed dependence results not present\")"
+    },
+    {
+      "rule": "pytest-skip",
+      "file": "tests/test_bench.py",
+      "line": 176,
+      "text": "@pytest.mark.skipif(os.environ.get(\"RWN_FULL_BENCH\") != \"1\", reason=\"set RWN_FULL_BENCH=1 (~70 s on 8 cores)\")"
+    },
+    {
+      "rule": "random",
+      "file": "tests/test_core_band.py",
+      "line": 3,
+      "text": "import random"
+    },
+    {
+      "rule": "random",
+      "file": "tests/test_core_band.py",
+      "line": 9,
+      "text": "rng = random.Random(0)"
+    },
+    {
+      "rule": "random",
+      "file": "tests/test_dependence.py",
+      "line": 5,
+      "text": "import random"
+    },
+    {
+      "rule": "random",
+      "file": "tests/test_dependence.py",
+      "line": 51,
+      "text": "rng = random.Random(0)"
+    },
+    {
+      "rule": "random",
+      "file": "tests/test_dependence.py",
+      "line": 80,
+      "text": "rng = random.Random(1)"
+    },
+    {
+      "rule": "random",
+      "file": "tests/test_dependence.py",
+      "line": 220,
+      "text": "rng = random.Random(7)"
+    },
+    {
+      "rule": "random",
+      "file": "tests/test_dependence.py",
+      "line": 238,
+      "text": "rng = random.Random(3)"
+    },
+    {
+      "rule": "random",
+      "file": "tests/test_fail_closed.py",
+      "line": 6,
+      "text": "import random"
+    },
+    {
+      "rule": "random",
+      "file": "tests/test_fail_closed.py",
+      "line": 74,
+      "text": "rng = random.Random(2026)"
+    },
+    {
+      "rule": "mock/fake",
+      "file": "tests/test_fit.py",
+      "line": 4,
+      "text": "the mechanics only and are not an evaluation of anything. No mocks: the real local ``overlap`` scorer"
+    },
+    {
+      "rule": "random",
+      "file": "tests/test_fit.py",
+      "line": 11,
+      "text": "import random"
+    },
+    {
+      "rule": "random",
+      "file": "tests/test_fit.py",
+      "line": 28,
+      "text": "rng = random.Random(seed)"
+    },
+    {
+      "rule": "random",
+      "file": "tests/test_fit.py",
+      "line": 79,
+      "text": "rng = random.Random(7)"
+    },
+    {
+      "rule": "pytest-skip",
+      "file": "tests/test_fit.py",
+      "line": 171,
+      "text": "pytest.skip(\"phase3/cache/step2 (SciFact local features) is a local research cache, not in git or the sdist\")"
+    },
+    {
+      "rule": "pytest-skip",
+      "file": "tests/test_no_dataset_text.py",
+      "line": 16,
+      "text": "pytest.skip(\"results/phase3/ and phase3/ are repo-only (not in the sdist/wheel)\", allow_module_level=True)"
+    },
+    {
+      "rule": "pytest-skip",
+      "file": "tests/test_phase3_scaffold.py",
+      "line": 11,
+      "text": "pytest.skip(\"phase3/ research scripts are repo-only (not in the sdist/wheel)\", allow_module_level=True)"
+    },
+    {
+      "rule": "mock/fake",
+      "file": "tests/test_phase3_scaffold.py",
+      "line": 42,
+      "text": "def test_judge_uses_cache_without_network_or_key(tmp_path, monkeypatch):"
+    },
+    {
+      "rule": "mock/fake",
+      "file": "tests/test_phase3_scaffold.py",
+      "line": 43,
+      "text": "monkeypatch.delenv(\"XAI_API_KEY\", raising=False)"
+    },
+    {
+      "rule": "random",
+      "file": "tests/test_phase3e_rules.py",
+      "line": 4,
+      "text": "import random"
+    },
+    {
+      "rule": "pytest-skip",
+      "file": "tests/test_phase3e_rules.py",
+      "line": 11,
+      "text": "pytest.skip(\"phase3/ research scripts are repo-only (not in the sdist/wheel)\", allow_module_level=True)"
+    },
+    {
+      "rule": "random",
+      "file": "tests/test_phase3e_rules.py",
+      "line": 96,
+      "text": "rng = random.Random(0)"
+    },
+    {
+      "rule": "random",
+      "file": "tests/test_phase3e_rules.py",
+      "line": 112,
+      "text": "rng = random.Random(1)"
+    },
+    {
+      "rule": "mock/fake",
+      "file": "tests/test_phase4_shadow.py",
+      "line": 37,
+      "text": "def fake_sources(nli2=0.99, overlap=0.95, contra=0.01):"
+    },
+    {
+      "rule": "mock/fake",
+      "file": "tests/test_phase4_shadow.py",
+      "line": 42,
+      "text": "kw.setdefault(\"sources\", fake_sources())"
+    },
+    {
+      "rule": "mock/fake",
+      "file": "tests/test_phase4_shadow.py",
+      "line": 148,
+      "text": "r = runner(tmp_path, sources=fake_sources(nli2, ov, contra), enforce=True, on_withhold=lambda o, v: \"WITHHELD\")"
+    },
+    {
+      "rule": "mock/fake",
+      "file": "tests/test_phase4_shadow.py",
+      "line": 188,
+      "text": "rr = runner(tmp_path, sources=fake_sources(contra=0.99))"
+    },
+    {
+      "rule": "mock/fake",
+      "file": "tests/test_phase4_shadow.py",
+      "line": 220,
+      "text": "def test_no_api_key_is_read(tmp_path, monkeypatch):"
+    },
+    {
+      "rule": "mock/fake",
+      "file": "tests/test_phase4_shadow.py",
+      "line": 224,
+      "text": "monkeypatch.setattr(os, \"environ\", spy)"
+    },
+    {
+      "rule": "mock/fake",
+      "file": "tests/test_phase4_shadow.py",
+      "line": 225,
+      "text": "r = ShadowRunner(str(tmp_path / \"d\"), sources=fake_sources(), trusted_hashes=TRUST)"
+    },
+    {
+      "rule": "pytest-skip",
+      "file": "tests/test_phase5_pairs.py",
+      "line": 13,
+      "text": "pytest.skip(\"phase5/ research scripts are repo-only (not in the sdist/wheel)\", allow_module_level=True)"
+    },
+    {
+      "rule": "mock/fake",
+      "file": "tests/test_phase5_pairs.py",
+      "line": 25,
+      "text": "out.append({\"id\": f\"t{g}r\", \"claim\": f\"claim {g} fake\", \"label3\": \"CONTRADICT\", \"evidence\": ev, \"units\": [ev]})"
+    },
+    {
+      "rule": "pytest-skip",
+      "file": "tests/test_phase5_pairs.py",
+      "line": 70,
+      "text": "@pytest.mark.skipif(not os.path.exists(ITEMS), reason=\"internal COVID-Fact cache not present\")"
+    },
+    {
+      "rule": "pytest-skip",
+      "file": "tests/test_quote_gates_research.py",
+      "line": 12,
+      "text": "pytest.skip(\"phase5/ research scripts are repo-only (not in the sdist/wheel)\", allow_module_level=True)"
+    },
+    {
+      "rule": "random",
+      "file": "tests/test_roman_wheel.py",
+      "line": 6,
+      "text": "import random"
+    },
+    {
+      "rule": "random",
+      "file": "tests/test_roman_wheel.py",
+      "line": 54,
+      "text": "rng = random.Random(1)"
+    },
+    {
+      "rule": "random",
+      "file": "tests/test_roman_wheel.py",
+      "line": 133,
+      "text": "rng = random.Random(3)"
+    },
+    {
+      "rule": "random",
+      "file": "tests/test_roman_wheel.py",
+      "line": 257,
+      "text": "rng = random.Random(5)"
+    },
+    {
+      "rule": "random",
+      "file": "tests/test_roman_wheel.py",
+      "line": 269,
+      "text": "rng = random.Random(9)"
+    },
+    {
+      "rule": "random",
+      "file": "tests/test_trace.py",
+      "line": 7,
+      "text": "import random"
+    },
+    {
+      "rule": "random",
+      "file": "tests/test_trace.py",
+      "line": 232,
+      "text": "rng = random.Random(seed)"
+    },
+    {
+      "rule": "random",
+      "file": "tests/test_trace.py",
+      "line": 281,
+      "text": "rng = random.Random(1)"
+    },
+    {
+      "rule": "mock/fake",
+      "file": "tests/test_trace.py",
+      "line": 364,
+      "text": "fake = dict(r)"
+    },
+    {
+      "rule": "mock/fake",
+      "file": "tests/test_trace.py",
+      "line": 365,
+      "text": "fake.pop(\"hash\")"
+    },
+    {
+      "rule": "mock/fake",
+      "file": "tests/test_trace.py",
+      "line": 366,
+      "text": "fake.update(seq=1, content=\"injected\", prev=prev)"
+    },
+    {
+      "rule": "mock/fake",
+      "file": "tests/test_trace.py",
+      "line": 367,
+      "text": "fake[\"hash\"] = _chain_hash(prev, fake, None)  # attacker without the key"
+    },
+    {
+      "rule": "mock/fake",
+      "file": "tests/test_trace.py",
+      "line": 369,
+      "text": "f.write(_canon(fake).decode() + \"\\n\")"
+    },
+    {
+      "rule": "random",
+      "file": "tests/test_trace.py",
+      "line": 441,
+      "text": "rng = random.Random(42)"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase3/check_box.py",
+      "line": 24,
+      "text": "open() without encoding=: for line in open(\"/proc/meminfo\")"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase3/check_box.py",
+      "line": 28,
+      "text": "open() without encoding=: flags = set(next(line for line in open(\"/proc/cpuinfo\") if line.startswith(\"flags\")).split())"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase3/evaluate.py",
+      "line": 77,
+      "text": "open() without encoding=: feats = json.load(open(os.path.join(CACHE, \"local_features.json\")))"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase3/evaluate.py",
+      "line": 739,
+      "text": "open() without encoding=: sel3c = json.load(open(SELECTION_3C)) if os.path.exists(SELECTION_3C) else {}"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase3/evaluate.py",
+      "line": 902,
+      "text": "open() without encoding=: noisy = {x[\"key\"] for x in json.load(open(lr_path))[\"dev\"]} if os.path.exists(lr_path) else set()"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase3/evaluate.py",
+      "line": 1040,
+      "text": "open() without encoding=: json.dump(report, open(os.path.join(OUT, \"scifact.json\"), \"w\"), indent=1, sort_keys=True)"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase3/factcheck/interfaces.py",
+      "line": 144,
+      "text": "open() without encoding=: with open(os.path.join(model_dir, \"config.json\")) as f:"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase3/factcheck/interfaces.py",
+      "line": 238,
+      "text": "open() without encoding=: with open(self.path) as f:"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase3/factcheck/interfaces.py",
+      "line": 257,
+      "text": "open() without encoding=: with open(self.path, \"a\") as f:"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase3/factcheck/interfaces.py",
+      "line": 430,
+      "text": "open() without encoding=: with open(cache_path) as f:"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase3/factcheck/interfaces.py",
+      "line": 515,
+      "text": "open() without encoding=: with open(self.cache_path, \"a\") as f:"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase3/factcheck/scifact.py",
+      "line": 49,
+      "text": "open() without encoding=: with open(os.path.join(data_dir, \"corpus.jsonl\")) as f:"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase3/factcheck/scifact.py",
+      "line": 69,
+      "text": "open() without encoding=: with open(os.path.join(data_dir, f\"claims_{split}.jsonl\")) as f:"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase3/features.py",
+      "line": 71,
+      "text": "open() without encoding=: json.dump(feats, open(out_path, \"w\"), sort_keys=True)"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase3/features_r5.py",
+      "line": 40,
+      "text": "open() without encoding=: feats = json.load(open(os.path.join(CACHE, \"local_features.json\")))"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase3/features_r5.py",
+      "line": 42,
+      "text": "open() without encoding=: out = json.load(open(out_path)) if os.path.exists(out_path) else {}"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase3/features_r5.py",
+      "line": 89,
+      "text": "open() without encoding=: json.dump(out, open(out_path, \"w\"), sort_keys=True)"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase3/features_r5.py",
+      "line": 90,
+      "text": "open() without encoding=: json.dump(out, open(out_path, \"w\"), sort_keys=True)"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase3/features_rv3.py",
+      "line": 44,
+      "text": "open() without encoding=: feats = json.load(open(os.path.join(CACHE, \"local_features.json\")))"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase3/features_rv3.py",
+      "line": 46,
+      "text": "open() without encoding=: out = json.load(open(out_path)) if os.path.exists(out_path) else {}"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase3/features_rv3.py",
+      "line": 50,
+      "text": "open() without encoding=: ranks = json.load(open(os.path.join(CACHE, f\"ranks_{split}.json\")))[PIPE]"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase3/features_rv3.py",
+      "line": 95,
+      "text": "open() without encoding=: json.dump(out, open(out_path, \"w\"), sort_keys=True)"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase3/features_rv3.py",
+      "line": 96,
+      "text": "open() without encoding=: json.dump(out, open(out_path, \"w\"), sort_keys=True)"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase3/fewshot.py",
+      "line": 22,
+      "text": "open() without encoding=: feats = json.load(open(os.path.join(CACHE, \"local_features.json\")))"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase3/judges.py",
+      "line": 154,
+      "text": "open() without encoding=: out[c] = json.load(open(p)) if os.path.exists(p) else {}"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase3/judges.py",
+      "line": 185,
+      "text": "open() without encoding=: feats = json.load(open(os.path.join(CACHE, \"local_features.json\")))"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase3/label_review.py",
+      "line": 95,
+      "text": "open() without encoding=: feats = json.load(open(os.path.join(CACHE, \"local_features.json\")))"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase3/label_review.py",
+      "line": 140,
+      "text": "open() without encoding=: open(os.path.join(HERE, \"label_review.md\"), \"w\").write(render_md(out))"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase3/label_review.py",
+      "line": 141,
+      "text": "open() without encoding=: json.dump(out, open(os.path.join(os.path.dirname(HERE), \"results\", \"phase3\", \"label_review.json\"), \"w\"), indent=1)"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase3/nli_base.py",
+      "line": 35,
+      "text": "open() without encoding=: feats = json.load(open(path))"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase3/nli_base.py",
+      "line": 63,
+      "text": "open() without encoding=: json.dump(feats, open(path + \".tmp\", \"w\"), sort_keys=True)"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase3/p3c_select.py",
+      "line": 80,
+      "text": "open() without encoding=: json.dump(out, open(E.SELECTION_3C, \"w\"), indent=1, sort_keys=True)"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase3/report.py",
+      "line": 307,
+      "text": "open() without encoding=: R = json.load(open(os.path.join(OUT, \"scifact.json\")))"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase3/report.py",
+      "line": 309,
+      "text": "open() without encoding=: open(os.path.join(OUT, \"scifact.txt\"), \"w\").write(t + \"\\n\")"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase3/retrieval_lab.py",
+      "line": 120,
+      "text": "open() without encoding=: feats = json.load(open(os.path.join(CACHE, \"local_features.json\")))"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase3/retrieval_lab.py",
+      "line": 124,
+      "text": "open() without encoding=: R = json.load(open(path)) if os.path.exists(path) else {}"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase3/retrieval_lab.py",
+      "line": 140,
+      "text": "open() without encoding=: json.dump(R, open(path, \"w\"))"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase3/retrieval_lab.py",
+      "line": 151,
+      "text": "open() without encoding=: json.dump(R, open(path, \"w\"))"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase3/retrieval_lab.py",
+      "line": 153,
+      "text": "open() without encoding=: json.dump(R, open(path, \"w\"))"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase3/s2_data.py",
+      "line": 68,
+      "text": "open() without encoding=: feats = json.load(open(os.path.join(CACHE, \"local_features.json\")))"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase3/s2_data.py",
+      "line": 94,
+      "text": "open() without encoding=: rows = list(csv.DictReader(open(os.path.join(RAW, f\"hv_{f}.csv\"))))"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase3/s2_data.py",
+      "line": 114,
+      "text": "open() without encoding=: for line in open(os.path.join(RAW, \"cfever.jsonl\")):"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase3/s2_data.py",
+      "line": 133,
+      "text": "open() without encoding=: json.dump(items, open(os.path.join(S2, \"items.json\"), \"w\"))"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase3/s2_eval.py",
+      "line": 47,
+      "text": "open() without encoding=: items = json.load(open(os.path.join(CACHE, \"step2\", \"items.json\")))"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase3/s2_eval.py",
+      "line": 48,
+      "text": "open() without encoding=: local = json.load(open(os.path.join(CACHE, \"step2\", \"local.json\")))"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase3/s2_eval.py",
+      "line": 277,
+      "text": "open() without encoding=: json.dump(per_item, open(os.path.join(CACHE, \"step2\", \"eval_items.json\"), \"w\"))"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase3/s2_eval.py",
+      "line": 279,
+      "text": "open() without encoding=: json.dump(res, open(os.path.join(out, \"step2.json\"), \"w\"), indent=1, default=float)"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase3/s2_eval.py",
+      "line": 280,
+      "text": "open() without encoding=: open(os.path.join(out, \"step2.txt\"), \"w\").write(report(res))"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase3/s2_features.py",
+      "line": 31,
+      "text": "open() without encoding=: items = json.load(open(items_path or os.path.join(CACHE, \"step2\", \"items.json\")))"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase3/s2_features.py",
+      "line": 33,
+      "text": "open() without encoding=: out = json.load(open(path)) if os.path.exists(path) else {}"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase3/s2_features.py",
+      "line": 57,
+      "text": "open() without encoding=: json.dump(out, open(path, \"w\"))"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase3/s2_features.py",
+      "line": 58,
+      "text": "open() without encoding=: json.dump(out, open(path, \"w\"))"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase3/s2_judges.py",
+      "line": 32,
+      "text": "open() without encoding=: items = json.load(open(os.path.join(CACHE, \"step2\", \"items.json\")))"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase3/s3e_eval.py",
+      "line": 57,
+      "text": "open() without encoding=: items = {i[\"id\"]: i for i in json.load(open(os.path.join(CACHE, \"step2\", \"items.json\")))}"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase3/s3e_eval.py",
+      "line": 58,
+      "text": "open() without encoding=: local = json.load(open(os.path.join(CACHE, \"step2\", \"local.json\")))"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase3/s3e_eval.py",
+      "line": 256,
+      "text": "open() without encoding=: ref = json.load(open(os.path.join(E.ROOT, \"results\", \"phase3\", \"step2.json\")))[\"datasets\"]"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase3/s3e_eval.py",
+      "line": 260,
+      "text": "open() without encoding=: json.dump(per_item, open(os.path.join(OUT, \"eval_items.json\"), \"w\"))"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase3/s3e_eval.py",
+      "line": 262,
+      "text": "open() without encoding=: json.dump(res, open(os.path.join(out, \"step3e.json\"), \"w\"), indent=1, default=float)"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase3/s3e_eval.py",
+      "line": 263,
+      "text": "open() without encoding=: open(os.path.join(out, \"step3e.txt\"), \"w\").write(report(res))"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase4/export_policy.py",
+      "line": 99,
+      "text": "open() without encoding=: cert = json.load(open(os.path.join(ROOT, \"results\", \"phase3\", \"step3e.json\")))[\"risks\"][\"accept_precision\"]["
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase4/export_policy.py",
+      "line": 180,
+      "text": "open() without encoding=: with open(OUT, \"w\") as f:"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase4/export_policy.py",
+      "line": 184,
+      "text": "open() without encoding=: s = open(pp).read()"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase4/export_policy.py",
+      "line": 186,
+      "text": "open() without encoding=: open(pp, \"w\").write(s)"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase4/fresh_data.py",
+      "line": 44,
+      "text": "open() without encoding=: s2 = json.load(open(os.path.join(CACHE, \"step2\", \"items.json\")))"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase4/fresh_data.py",
+      "line": 50,
+      "text": "open() without encoding=: for n, line in enumerate(open(COVIDFACT)):"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase4/fresh_data.py",
+      "line": 66,
+      "text": "open() without encoding=: for r in csv.DictReader(open(os.path.join(RAW, \"hv_dev.csv\"))):"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase4/fresh_data.py",
+      "line": 87,
+      "text": "open() without encoding=: json.dump(out, open(os.path.join(OUT, \"items.json\"), \"w\"))"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase4/fresh_judges.py",
+      "line": 25,
+      "text": "open() without encoding=: items = json.load(open(os.path.join(CACHE, \"phase4\", \"items.json\")))"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase4/run_fresh.py",
+      "line": 76,
+      "text": "open() without encoding=: items = [i for i in json.load(open(os.path.join(P4, \"items.json\"))) if i[\"ds\"] in a.ds.split(\",\")]"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase4/run_fresh.py",
+      "line": 83,
+      "text": "open() without encoding=: local = json.load(open(os.path.join(P4, \"local.json\")))"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase4/run_fresh.py",
+      "line": 133,
+      "text": "open() without encoding=: with open(os.path.join(log, \"labels.jsonl\"), \"a\") as f:  # dataset gold labels (the user cannot label by hand)"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase4/run_fresh.py",
+      "line": 147,
+      "text": "open() without encoding=: lab = {json.loads(line)[\"id\"]: json.loads(line)[\"label\"] for line in open(os.path.join(log, \"labels.jsonl\"))}"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase4/run_fresh.py",
+      "line": 148,
+      "text": "open() without encoding=: with open(os.path.join(log, \"labels.jsonl\"), \"w\") as f:  # rewrite keyed by the logged claim id"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase4/run_fresh.py",
+      "line": 167,
+      "text": "open() without encoding=: json.dump(res, open(os.path.join(out, f\"fresh_{a.profile}.json\"), \"w\"), indent=1)"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase4/run_fresh.py",
+      "line": 172,
+      "text": "open() without encoding=: open(os.path.join(out, f\"fresh_{a.profile}.txt\"), \"w\").write(txt)"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase4/summary.py",
+      "line": 40,
+      "text": "open() without encoding=: res = json.load(open(f))"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase4/summary.py",
+      "line": 58,
+      "text": "open() without encoding=: open(os.path.join(R, \"SUMMARY.md\"), \"w\").write(\"\\n\".join(L) + \"\\n\")"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase4b/run_structural.py",
+      "line": 90,
+      "text": "open() without encoding=: p4 = {i[\"id\"]: i for i in json.load(open(os.path.join(CACHE, \"phase4\", \"items.json\")))}"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase4b/run_structural.py",
+      "line": 92,
+      "text": "open() without encoding=: for line in open(os.path.join(CACHE, \"phase4\", \"shadow_panel\", \"fresh_claims.jsonl\")):"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase4b/run_structural.py",
+      "line": 97,
+      "text": "open() without encoding=: for i in json.load(open(os.path.join(CACHE, \"step2\", \"items.json\")))"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase4b/run_structural.py",
+      "line": 100,
+      "text": "open() without encoding=: local = json.load(open(os.path.join(CACHE, \"step2\", \"local.json\")))"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase4b/run_structural.py",
+      "line": 134,
+      "text": "open() without encoding=: json.dump({\"policy\": runner.node.policy.sha256, \"rows\": rows}, open(os.path.join(P4B, \"rows.json\"), \"w\"))"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase4b/run_structural.py",
+      "line": 139,
+      "text": "open() without encoding=: return json.load(open(os.path.join(P4B, \"rows.json\")))"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase4b/run_structural.py",
+      "line": 213,
+      "text": "open() without encoding=: json.dump(rep, open(os.path.join(OUT, \"design_A.json\"), \"w\"), indent=1, default=list)"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase4b/run_structural.py",
+      "line": 240,
+      "text": "open() without encoding=: json.dump(rec, open(p, \"w\"), indent=1, default=list)"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase4b/run_structural.py",
+      "line": 245,
+      "text": "open() without encoding=: pre = json.load(open(os.path.join(OUT, \"prereg.json\")))"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase4b/run_structural.py",
+      "line": 266,
+      "text": "open() without encoding=: json.dump(res, open(os.path.join(OUT, \"heldout_B.json\"), \"w\"), indent=1, default=list)"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase4b/run_structural.py",
+      "line": 294,
+      "text": "open() without encoding=: open(os.path.join(OUT, \"heldout_B.txt\"), \"w\").write(\"\\n\".join(lines) + \"\\n\")"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase5/eval_pair_checker.py",
+      "line": 35,
+      "text": "open() without encoding=: p = json.load(open(C.PROTOCOL))"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase5/eval_pair_checker.py",
+      "line": 42,
+      "text": "open() without encoding=: meta = json.load(open(os.path.join(model_dir, \"train_meta.json\")))"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase5/eval_pair_checker.py",
+      "line": 193,
+      "text": "open() without encoding=: json.dump(doc, open(prereg_path, \"w\"), indent=1, sort_keys=True)"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase5/eval_pair_checker.py",
+      "line": 202,
+      "text": "open() without encoding=: pre = json.load(open(prereg_path))"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase5/eval_pair_checker.py",
+      "line": 222,
+      "text": "open() without encoding=: with open(os.path.join(runs, \"scores.jsonl\"), \"w\") as f:"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase5/eval_pair_checker.py",
+      "line": 268,
+      "text": "open() without encoding=: json.dump(res, open(held_path, \"w\"), indent=1, sort_keys=True)"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase5/eval_pair_checker.py",
+      "line": 289,
+      "text": "open() without encoding=: open(held_path.replace(\".json\", \".txt\"), \"w\").write(\"\\n\".join(L) + \"\\n\")"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase5/make_bundle.py",
+      "line": 91,
+      "text": "open() without encoding=: open(out + \".sha256\", \"w\").write(f\"{h}  {os.path.basename(out)}\\n\")"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase5/measure_fp2.py",
+      "line": 63,
+      "text": "open() without encoding=: for line in open(os.path.join(LOGS[\"phase4_fresh\"], \"labels.jsonl\")):"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase5/measure_fp2.py",
+      "line": 70,
+      "text": "open() without encoding=: items = {i[\"id\"]: i for i in json.load(open(os.path.join(CACHE, \"step2\", \"items.json\")))}"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase5/measure_fp2.py",
+      "line": 71,
+      "text": "open() without encoding=: items.update({i[\"id\"]: i for i in json.load(open(os.path.join(CACHE, \"phase4\", \"items.json\")))})"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase5/measure_fp2.py",
+      "line": 76,
+      "text": "open() without encoding=: recs = [json.loads(line) for line in open(os.path.join(d, \"fresh_claims.jsonl\"))]"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase5/measure_fp2.py",
+      "line": 124,
+      "text": "open() without encoding=: json.dump(res, open(os.path.join(OUT, \"fp2_gate.json\"), \"w\"), indent=1, sort_keys=True)"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase5/measure_fp2.py",
+      "line": 135,
+      "text": "open() without encoding=: open(os.path.join(OUT, \"fp2_gate.txt\"), \"w\").write(\"\\n\".join(lines) + \"\\n\")"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase5/train_pair_checker.py",
+      "line": 233,
+      "text": "open() without encoding=: json.dump(meta, open(os.path.join(a.out, \"train_meta.json\"), \"w\"), indent=1)"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase5/train_pair_checker.py",
+      "line": 238,
+      "text": "open() without encoding=: open(os.path.join(C.RESULTS, f\"train_meta_{os.path.basename(os.path.normpath(a.out))}.json\"), \"w\"),"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase5/write_protocol.py",
+      "line": 68,
+      "text": "open() without encoding=: old = json.load(open(C.PROTOCOL))"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase5/write_protocol.py",
+      "line": 70,
+      "text": "open() without encoding=: json.dump(P, open(C.PROTOCOL, \"w\"), indent=1, sort_keys=True)"
+    },
+    {
+      "rule": "subprocess-text-no-encoding",
+      "file": "phase6/refit_policy_42.py",
+      "line": 249,
+      "text": "text=True without encoding=: base_txt = subprocess.run("
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase6/refit_policy_42.py",
+      "line": 286,
+      "text": "open() without encoding=: json.dump(res, open(os.path.join(RES, \"refit_42.json\"), \"w\"), indent=1, default=float)"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase6/refit_policy_42.py",
+      "line": 288,
+      "text": "open() without encoding=: open(os.path.join(RES, \"refit_42.txt\"), \"w\").write(txt)"
+    },
+    {
+      "rule": "subprocess-text-no-encoding",
+      "file": "phase6/refit_policy_43.py",
+      "line": 195,
+      "text": "text=True without encoding=: prev_txt = subprocess.run("
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase6/refit_policy_43.py",
+      "line": 228,
+      "text": "open() without encoding=: with open(os.path.join(RES, \"refit_43.json\"), \"w\") as f:"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase6/refit_policy_43.py",
+      "line": 232,
+      "text": "open() without encoding=: with open(os.path.join(RES, \"refit_43.txt\"), \"w\") as f:"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase6/structural_scifact.py",
+      "line": 45,
+      "text": "open() without encoding=: items = {i[\"id\"]: i for i in json.load(open(os.path.join(CACHE, \"step2\", \"items.json\")))}"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase6/structural_scifact.py",
+      "line": 75,
+      "text": "open() without encoding=: json.dump(out, open(os.path.join(RF.RES, \"structural_scifact.json\"), \"w\"), indent=1, default=list)"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "phase6/structural_scifact_43.py",
+      "line": 69,
+      "text": "open() without encoding=: with open(os.path.join(RF.RES, \"structural_scifact_43.json\"), \"w\") as f:"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "src/roman_wheel_node/bench/__main__.py",
+      "line": 40,
+      "text": "open() without encoding=: with open(path) as f:"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "src/roman_wheel_node/bench/__main__.py",
+      "line": 51,
+      "text": "open() without encoding=: with open(os.path.join(a.out, \"benchmark.json\"), \"w\") as f:"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "src/roman_wheel_node/bench/__main__.py",
+      "line": 53,
+      "text": "open() without encoding=: with open(os.path.join(a.out, \"benchmark.txt\"), \"w\") as f:"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "src/roman_wheel_node/bench/generator.py",
+      "line": 368,
+      "text": "open() without encoding=: out = sys.stdout if a.out == \"-\" else open(a.out, \"w\")"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "src/roman_wheel_node/dependence.py",
+      "line": 155,
+      "text": "open() without encoding=: with open(self.path) as f:"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "src/roman_wheel_node/dependence.py",
+      "line": 164,
+      "text": "open() without encoding=: with open(self.path, \"a\") as f:"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "src/roman_wheel_node/fresh.py",
+      "line": 144,
+      "text": "open() without encoding=: with open(os.path.join(log_dir, \"prereg.json\")) as f:"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "src/roman_wheel_node/fresh.py",
+      "line": 219,
+      "text": "open() without encoding=: with open(path, \"x\") as f:"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "src/roman_wheel_node/fresh.py",
+      "line": 299,
+      "text": "open() without encoding=: with open(a.json, \"w\") as f:"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "src/roman_wheel_node/shadow.py",
+      "line": 306,
+      "text": "open() without encoding=: with open(os.path.join(self.log_dir, \"errors.jsonl\"), \"a\") as f:"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "src/roman_wheel_node/shadow.py",
+      "line": 345,
+      "text": "open() without encoding=: with open(args.corpus) as f:"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "src/roman_wheel_node/shadow.py",
+      "line": 353,
+      "text": "open() without encoding=: with open(args.claims) as f:"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "src/roman_wheel_node/sources.py",
+      "line": 177,
+      "text": "open() without encoding=: with open(os.path.join(model_dir, \"config.json\")) as f:"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "src/roman_wheel_node/trace.py",
+      "line": 346,
+      "text": "open() without encoding=: with open(self._log_path, \"a\") as f:"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "src/roman_wheel_node/trace.py",
+      "line": 415,
+      "text": "open() without encoding=: with open(log_path) as f:"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "tests/test_bench.py",
+      "line": 66,
+      "text": ".read_text() without encoding=: lines = out.read_text().splitlines()"
+    },
+    {
+      "rule": "subprocess-text-no-encoding",
+      "file": "tests/test_bench.py",
+      "line": 99,
+      "text": "text=True without encoding=: chk = subprocess.run(args + [\"--check\", str(tmp_path / \"a\")], capture_output=True, text=True)"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "tests/test_bench.py",
+      "line": 106,
+      "text": ".read_text() without encoding=: res = json.loads(Path(COMMITTED).read_text())"
+    },
+    {
+      "rule": "subprocess-text-no-encoding",
+      "file": "tests/test_bench.py",
+      "line": 118,
+      "text": "text=True without encoding=: chk = subprocess.run("
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "tests/test_bench.py",
+      "line": 166,
+      "text": ".read_text() without encoding=: res = json.loads(Path(COMMITTED_DEP).read_text())"
+    },
+    {
+      "rule": "subprocess-text-no-encoding",
+      "file": "tests/test_bench.py",
+      "line": 178,
+      "text": "text=True without encoding=: chk = subprocess.run("
+    },
+    {
+      "rule": "subprocess-text-no-encoding",
+      "file": "tests/test_cli.py",
+      "line": 10,
+      "text": "text=True without encoding=: return subprocess.run([sys.executable, \"-m\", \"roman_wheel_node\", *args], capture_output=True, text=True, timeout=60)"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "tests/test_core_band.py",
+      "line": 67,
+      "text": ".read_text() without encoding=: lines = p.read_text().splitlines()"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "tests/test_core_band.py",
+      "line": 74,
+      "text": ".write_text() without encoding=: p.write_text(\"\\n\".join(lines) + \"\\n\")"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "tests/test_core_band.py",
+      "line": 82,
+      "text": ".read_text() without encoding=: rec = json.loads((tmp_path / \"audit.jsonl\").read_text().splitlines()[0])"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "tests/test_dependence.py",
+      "line": 117,
+      "text": ".read_text() without encoding=: first = Path(p).read_text()"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "tests/test_dependence.py",
+      "line": 119,
+      "text": ".read_text() without encoding=: assert Path(p).read_text().startswith(first) and len(Path(p).read_text().splitlines()) == 600"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "tests/test_dependence.py",
+      "line": 183,
+      "text": ".read_text() without encoding=: rec = json.loads(Path(t._log_path).read_text().splitlines()[-1])"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "tests/test_dependence.py",
+      "line": 194,
+      "text": ".read_text() without encoding=: r = json.loads(Path(t._log_path).read_text())"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "tests/test_dependence.py",
+      "line": 198,
+      "text": ".write_text() without encoding=: Path(t._log_path).write_text(_canon(r).decode() + \"\\n\")"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "tests/test_dependence.py",
+      "line": 204,
+      "text": ".write_text() without encoding=: Path(t._log_path).write_text(_canon(r).decode() + \"\\n\")"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "tests/test_fingerprint_fp2.py",
+      "line": 79,
+      "text": ".read_text() without encoding=: doc = json.loads(Path(DEFAULT_POLICY_PATH).read_text())"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "tests/test_fingerprint_fp2.py",
+      "line": 83,
+      "text": ".write_text() without encoding=: p.write_text(json.dumps(doc))"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "tests/test_fingerprint_fp2.py",
+      "line": 86,
+      "text": ".read_text() without encoding=: doc = json.loads(Path(DEFAULT_POLICY_PATH).read_text())"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "tests/test_fingerprint_fp2.py",
+      "line": 89,
+      "text": ".write_text() without encoding=: p.write_text(json.dumps(doc))"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "tests/test_fingerprint_fp2.py",
+      "line": 92,
+      "text": ".read_text() without encoding=: doc = json.loads(Path(DEFAULT_POLICY_PATH).read_text())"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "tests/test_fingerprint_fp2.py",
+      "line": 94,
+      "text": ".write_text() without encoding=: p.write_text(json.dumps(doc))"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "tests/test_fingerprint_fp2.py",
+      "line": 104,
+      "text": ".read_text() without encoding=: doc = {k: v for k, v in json.loads(Path(DEFAULT_POLICY_PATH).read_text()).items() if k not in (\"sha256\", \"gate\")}"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "tests/test_fingerprint_fp2.py",
+      "line": 107,
+      "text": ".write_text() without encoding=: p_fp1.write_text(json.dumps(doc))"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "tests/test_fit.py",
+      "line": 153,
+      "text": ".write_text() without encoding=: bad.write_text('{\"claim\": \"x\", \"label\": true}\\nnot json\\n')"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "tests/test_fit.py",
+      "line": 162,
+      "text": ".write_text() without encoding=: (tmp_path / \"t.json\").write_text(json.dumps(doc))"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "tests/test_no_dataset_text.py",
+      "line": 21,
+      "text": ".read_text() without encoding=: lr = json.loads(Path(os.path.join(R3, \"label_review.json\")).read_text())"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "tests/test_no_dataset_text.py",
+      "line": 30,
+      "text": ".read_text() without encoding=: sf = json.loads(Path(os.path.join(R3, \"scifact.json\")).read_text())"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "tests/test_no_dataset_text.py",
+      "line": 43,
+      "text": ".read_text() without encoding=: lr = json.loads(Path(os.path.join(R3, \"label_review.json\")).read_text())"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "tests/test_no_dataset_text.py",
+      "line": 45,
+      "text": ".read_text() without encoding=: assert md == Path(os.path.join(ROOT, \"phase3\", \"label_review.md\")).read_text()"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "tests/test_no_xai_in_package.py",
+      "line": 86,
+      "text": ".write_text() without encoding=: p.write_text(json.dumps(doc))"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "tests/test_phase3_scaffold.py",
+      "line": 47,
+      "text": ".write_text() without encoding=: (tmp_path / \"c.jsonl\").write_text(json.dumps({\"key\": key, \"model\": \"m\", \"p\": 0.73, \"raw\": \"{}\"}) + \"\\n\")"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "tests/test_phase3_scaffold.py",
+      "line": 101,
+      "text": ".write_text() without encoding=: (tmp_path / \"claims_dev.jsonl\").write_text(\"\\n\".join(json.dumps(r) for r in rows))"
+    },
+    {
+      "rule": "subprocess-text-no-encoding",
+      "file": "tests/test_phase3e_rules.py",
+      "line": 123,
+      "text": "text=True without encoding=: p = subprocess.run("
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "tests/test_phase4_shadow.py",
+      "line": 62,
+      "text": ".read_text() without encoding=: doc = json.loads(Path(DEFAULT_POLICY_PATH).read_text())"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "tests/test_phase4_shadow.py",
+      "line": 65,
+      "text": ".write_text() without encoding=: bad.write_text(json.dumps(doc))"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "tests/test_phase4_shadow.py",
+      "line": 69,
+      "text": ".write_text() without encoding=: bad.write_text(json.dumps(doc))"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "tests/test_phase4_shadow.py",
+      "line": 150,
+      "text": ".read_text() without encoding=: v = json.loads(Path(r.fresh_path).read_text().splitlines()[-1])[\"outcome\"]"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "tests/test_phase4_shadow.py",
+      "line": 200,
+      "text": ".read_text() without encoding=: rec = json.loads(Path(r.fresh_path).read_text().splitlines()[-1])"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "tests/test_phase4_shadow.py",
+      "line": 239,
+      "text": ".write_text() without encoding=: f.write_text(json.dumps({\"claim\": \"c\", \"evidence\": EV}) + \"\\n\")"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "tests/test_phase4_shadow.py",
+      "line": 263,
+      "text": "open() without encoding=: with open(os.path.join(d, \"labels.jsonl\"), \"w\") as f:"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "tests/test_phase5_pairs.py",
+      "line": 64,
+      "text": ".write_text() without encoding=: p.write_text(json.dumps(bad))"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "tests/test_phase5_pairs.py",
+      "line": 80,
+      "text": ".read_text() without encoding=: p = json.loads(Path(C.PROTOCOL).read_text())"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "tests/test_roman_wheel.py",
+      "line": 122,
+      "text": ".read_text() without encoding=: first = path.read_text()"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "tests/test_trace.py",
+      "line": 191,
+      "text": ".read_text() without encoding=: rec = json.loads(Path(trace._log_path).read_text().splitlines()[-1])"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "tests/test_trace.py",
+      "line": 245,
+      "text": ".read_text() without encoding=: lines = Path(trace._log_path).read_text().splitlines()"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "tests/test_trace.py",
+      "line": 308,
+      "text": ".read_text() without encoding=: lines = Path(path).read_text().splitlines()"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "tests/test_trace.py",
+      "line": 310,
+      "text": ".write_text() without encoding=: Path(path).write_text(\"\\n\".join(lines) + \"\\n\")"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "tests/test_trace.py",
+      "line": 330,
+      "text": ".read_text() without encoding=: orig = Path(trace._log_path).read_text()"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "tests/test_trace.py",
+      "line": 334,
+      "text": ".write_text() without encoding=: Path(trace._log_path).write_text(orig)"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "tests/test_trace.py",
+      "line": 345,
+      "text": ".read_text() without encoding=: lines = Path(trace._log_path).read_text().splitlines()"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "tests/test_trace.py",
+      "line": 350,
+      "text": ".write_text() without encoding=: Path(trace._log_path).write_text(_canon(r).decode() + \"\\n\")"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "tests/test_trace.py",
+      "line": 361,
+      "text": ".read_text() without encoding=: lines = Path(t._log_path).read_text().splitlines()"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "tests/test_trace.py",
+      "line": 368,
+      "text": "open() without encoding=: with open(t._log_path, \"a\") as f:"
+    },
+    {
+      "rule": "text-io-no-encoding",
+      "file": "tests/test_trace.py",
+      "line": 378,
+      "text": "open() without encoding=: with open(trace._log_path, \"a\") as f:"
+    }
+  ]
+}
+
+| step | result | detail | secs |
+|---|---|---|---|
+| venv | PASS |  | 1.6 |
+| pip install -e | PASS |  | 2.8 |
+| pytest -W error | PASS | 248 passed 2 skipped | 203.0 |
+| encoding check | FAIL | 128 failed 120 passed 2 skipped | 25.3 |
+| ruff check | PASS |  | 0.0 |
+
+**Findings:** 257
+- `pytest-skip-at-runtime` : `SKIPPED [1] tests/test_fit.py:171: phase3/cache/step2 (SciFact local features) is a local research cache, not in git or the sdist`
+- `pytest-skip-at-runtime` : `SKIPPED [1] tests/test_phase5_pairs.py:70: internal COVID-Fact cache not present`
+- `mock/fake` PHASE5_DESKTOP.md:3 `This trains a small NLI cross-encoder on COVID-Fact true/fake claim pairs. It then tests the checker once, as an`
+- `mock/fake` SAFETY.md:32 `| G9 | **Fit API is deterministic and its output is checked like the shipped policy.** `roman_wheel_node.fit` turns labelled (claim, evidence, label) JSONL into`
+- `random` benchmarks/train_sim.py:7 `import random`
+- `random` phase3/evaluate.py:20 `import random`
+- `random` phase3/evaluate.py:251 `rng = random.Random(rng_seed)`
+- `random` phase3/evaluate.py:261 `rng = random.Random(2)`
+- `random` phase3/evaluate.py:602 `rng = random.Random(5)`
+- `mock/fake` phase5/train_pair_checker.py:1 `"""Phase 5 Task A: fine-tune a small NLI cross-encoder as a meaning-change checker on COVID-Fact true/fake pairs.`
+- `random` phase5/train_pair_checker.py:22 `import random`
+- `random` phase5/train_pair_checker.py:37 `random.seed(seed)`
+- `random` phase5/train_pair_checker.py:38 `np.random.seed(seed)`
+- `random` phase5/train_pair_checker.py:149 `rng = random.Random(a.seed)`
+- `random` phase5/train_pair_checker.py:172 `hist, t0, g = [], time.time(), random.Random(a.seed)`
+- `mock/fake` phase5/write_protocol.py:26 `"targets": "true claim -> entailment, fake claim -> contradiction (3-way head kept)",`
+- `mock/fake` results/phase5/protocol.json:16 `"targets": "true claim -> entailment, fake claim -> contradiction (3-way head kept)",`
+- `random` src/roman_wheel_node/bench/generator.py:3 `Model (per claim i, with ``rng = random.Random(seed)``, consumed in exactly this order):`
+- `random` src/roman_wheel_node/bench/generator.py:32 `import random`
+- `random` src/roman_wheel_node/bench/generator.py:272 `def _score(says_true: bool, rng: random.Random) -> float:`
+- `random` src/roman_wheel_node/bench/generator.py:327 `rng = random.Random(seed)`
+- `pytest-skip` tests/test_bench.py:103 `@pytest.mark.skipif(not os.path.exists(COMMITTED), reason="committed results not present")`
+- `pytest-skip` tests/test_bench.py:116 `@pytest.mark.skipif(os.environ.get("RWN_FULL_BENCH") != "1", reason="set RWN_FULL_BENCH=1 (~1 min on 8 cores)")`
+- `pytest-skip` tests/test_bench.py:163 `@pytest.mark.skipif(not os.path.exists(COMMITTED_DEP), reason="committed dependence results not present")`
+- `pytest-skip` tests/test_bench.py:176 `@pytest.mark.skipif(os.environ.get("RWN_FULL_BENCH") != "1", reason="set RWN_FULL_BENCH=1 (~70 s on 8 cores)")`
+- `random` tests/test_core_band.py:3 `import random`
+- `random` tests/test_core_band.py:9 `rng = random.Random(0)`
+- `random` tests/test_dependence.py:5 `import random`
+- `random` tests/test_dependence.py:51 `rng = random.Random(0)`
+- `random` tests/test_dependence.py:80 `rng = random.Random(1)`
+- `random` tests/test_dependence.py:220 `rng = random.Random(7)`
+- `random` tests/test_dependence.py:238 `rng = random.Random(3)`
+- `random` tests/test_fail_closed.py:6 `import random`
+- `random` tests/test_fail_closed.py:74 `rng = random.Random(2026)`
+- `mock/fake` tests/test_fit.py:4 `the mechanics only and are not an evaluation of anything. No mocks: the real local ``overlap`` scorer`
+- `random` tests/test_fit.py:11 `import random`
+- `random` tests/test_fit.py:28 `rng = random.Random(seed)`
+- `random` tests/test_fit.py:79 `rng = random.Random(7)`
+- `pytest-skip` tests/test_fit.py:171 `pytest.skip("phase3/cache/step2 (SciFact local features) is a local research cache, not in git or the sdist")`
+- `pytest-skip` tests/test_no_dataset_text.py:16 `pytest.skip("results/phase3/ and phase3/ are repo-only (not in the sdist/wheel)", allow_module_level=True)`
+- `pytest-skip` tests/test_phase3_scaffold.py:11 `pytest.skip("phase3/ research scripts are repo-only (not in the sdist/wheel)", allow_module_level=True)`
+- `mock/fake` tests/test_phase3_scaffold.py:42 `def test_judge_uses_cache_without_network_or_key(tmp_path, monkeypatch):`
+- `mock/fake` tests/test_phase3_scaffold.py:43 `monkeypatch.delenv("XAI_API_KEY", raising=False)`
+- `random` tests/test_phase3e_rules.py:4 `import random`
+- `pytest-skip` tests/test_phase3e_rules.py:11 `pytest.skip("phase3/ research scripts are repo-only (not in the sdist/wheel)", allow_module_level=True)`
+- `random` tests/test_phase3e_rules.py:96 `rng = random.Random(0)`
+- `random` tests/test_phase3e_rules.py:112 `rng = random.Random(1)`
+- `mock/fake` tests/test_phase4_shadow.py:37 `def fake_sources(nli2=0.99, overlap=0.95, contra=0.01):`
+- `mock/fake` tests/test_phase4_shadow.py:42 `kw.setdefault("sources", fake_sources())`
+- `mock/fake` tests/test_phase4_shadow.py:148 `r = runner(tmp_path, sources=fake_sources(nli2, ov, contra), enforce=True, on_withhold=lambda o, v: "WITHHELD")`
+
+**Overall: FAIL**
+rc=1

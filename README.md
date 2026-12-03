@@ -336,9 +336,10 @@ respond = rwn.wrap(respond, extract=lambda out: [(c, ev) for c, ev in my_claims(
 * **Fresh-set run on the box:**
   * Sets: COVID-Fact, HealthVer dev, and the HealthVer test pairs left unjudged in 3d. All are internal, and only
     aggregates are committed.
-  * Results are in [results/phase4/SUMMARY.md](results/phase4/SUMMARY.md). The free local profile accepts 10% of 6,311
-    fresh claims at 67.8% precision. COVID-Fact's one-word counterfactual claims fool it, so it is far from any
-    certificate.
+  * Results are in [results/phase4/SUMMARY.md](results/phase4/SUMMARY.md). **Nothing certified at 1%, 2% or 5%.**
+  * The free local profile accepts 10.0% of 6,311 fresh claims at 67.8% precision.
+  * The frozen paid panel rule, on 3,829 judged fresh claims, accepts 14.6% at 73.5% precision. 132 of its 148 false
+    accepts were unanimous 6/6, which suggests COVID-Fact label noise.
 * **Desktop / GPU runbook:** [PHASE4_DESKTOP.md](PHASE4_DESKTOP.md), with Windows and PowerShell instructions, the
   Seraphina hook, and where the logs go.
 

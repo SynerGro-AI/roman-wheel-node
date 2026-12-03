@@ -1,0 +1,101 @@
+--- tests/test_errors_reported.py::test_malformed_score_is_labelled_malformed_not_missing with fix removed (last 40 lines) ---
+F                                                                        [100%]
+=================================== FAILURES ===================================
+____________ test_malformed_score_is_labelled_malformed_not_missing ____________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-469/test_malformed_score_is_labell0')
+
+    def test_malformed_score_is_labelled_malformed_not_missing(tmp_path):
+        """R4: a source that answered with an unusable score is 'malformed_score', not 'missing_source'."""
+        cases = [
+            ({"overlap": {"S": 0.9}}, "error:missing_source:nli2"),
+            ({"overlap": {"S": 0.9}, "nli2": None}, "error:missing_source:nli2"),
+            ({"overlap": {"S": 0.9}, "nli2": {"C": 0.1}}, "error:malformed_score:nli2"),
+            ({"overlap": {"S": 0.9}, "nli2": {"S": "x"}}, "error:malformed_score:nli2"),
+            ({"overlap": {"S": 0.9}, "nli2": {"S": float("nan")}}, "error:malformed_score:nli2"),
+            ({"overlap": {"S": 1.5}, "nli2": {"S": 0.9}}, "error:malformed_score:overlap"),
+            ({"overlap": [0.9], "nli2": "0.9"}, "error:malformed_score:nli2,overlap"),
+        ]
+        for n, (raw, why) in enumerate(cases):
+            r = ShadowRunner(str(tmp_path / f"s{n}"), sources=lambda c, s, raw=raw: raw, trusted_units=["x."])
+            v = r.observe("x.", ["x."])
+>           assert (v.outcome, v.reason) == ("NOT_SURE", why), raw
+E           AssertionError: {'overlap': {'S': 0.9}, 'nli2': {'C': 0.1}}
+E           assert ('NOT_SURE', ..._source:nli2') == ('NOT_SURE', ...d_score:nli2')
+E             
+E             At index 1 diff: 'error:missing_source:nli2' != 'error:malformed_score:nli2'
+E             Use -v to get more diff
+
+tests/test_errors_reported.py:87: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_errors_reported.py::test_malformed_score_is_labelled_malformed_not_missing
+1 failed in 0.80s
+--- end ---
+{
+  "gate": "revert-proof",
+  "commit": "781848c116d2e9aae0e4458f35ee0d1b2ef330da",
+  "fix_commit": "-",
+  "tests": [
+    "tests/test_errors_reported.py::test_malformed_score_is_labelled_malformed_not_missing"
+  ],
+  "mode": "patch",
+  "free_gb": 36.1,
+  "runner": "pytest",
+  "patch_file": "/workspace/repo-audit/rwn-121-781848c-evidence/proofs-input/patches/r4b-old-missing-label.diff",
+  "verdicts": {
+    "tests/test_errors_reported.py::test_malformed_score_is_labelled_malformed_not_missing": "PROVEN"
+  },
+  "verdict": "PROVEN",
+  "ok": true,
+  "steps": [
+    {
+      "name": "build at 781848c11",
+      "ok": true,
+      "rc": 0,
+      "secs": 1.0,
+      "detail": "ok"
+    },
+    {
+      "name": "tests/test_errors_reported.py::test_malformed_score_is_labelled_malformed_not_missing passes at 781848c11",
+      "ok": true,
+      "rc": 0,
+      "secs": 0.8,
+      "detail": "PASSED: 1 passed, 0 failed, 0 errors, 0 skipped"
+    },
+    {
+      "name": "apply removal",
+      "ok": true,
+      "rc": 0,
+      "secs": 0.0,
+      "detail": "1 file(s): src/roman_wheel_node/shadow.py"
+    },
+    {
+      "name": "build with fix removed",
+      "ok": true,
+      "rc": 0,
+      "secs": 0.9,
+      "detail": "ok"
+    },
+    {
+      "name": "tests/test_errors_reported.py::test_malformed_score_is_labelled_malformed_not_missing fails with fix removed",
+      "ok": true,
+      "rc": 1,
+      "secs": 1.1,
+      "detail": "PROVEN: 0 passed, 1 failed, 0 errors, 0 skipped"
+    }
+  ],
+  "findings": []
+}
+
+| step | result | detail | secs |
+|---|---|---|---|
+| build at 781848c11 | PASS | ok | 1.0 |
+| tests/test_errors_reported.py::test_malformed_score_is_labelled_malformed_not_missing passes at 781848c11 | PASS | PASSED: 1 passed, 0 failed, 0 errors, 0 skipped | 0.8 |
+| apply removal | PASS | 1 file(s): src/roman_wheel_node/shadow.py | 0.0 |
+| build with fix removed | PASS | ok | 0.9 |
+| tests/test_errors_reported.py::test_malformed_score_is_labelled_malformed_not_missing fails with fix removed | PASS | PROVEN: 0 passed, 1 failed, 0 errors, 0 skipped | 1.1 |
+
+**Findings:** 0
+
+**Overall: PASS**
+VERDICT tests/test_errors_reported.py::test_malformed_score_is_labelled_malformed_not_missing PROVEN

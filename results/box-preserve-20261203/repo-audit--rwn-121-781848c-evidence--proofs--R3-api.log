@@ -1,0 +1,119 @@
+--- tests/test_fit_input.py::test_deeply_nested_examples_line_is_a_fit_error with fix removed (last 40 lines) ---
+        f = tmp_path / "ex.jsonl"
+        f.write_text('{"claim": "x", "label": true}\n' + DEEP + "\n", encoding="utf-8")
+        with pytest.raises(FIT.FitError, match=r"ex\.jsonl:2: not JSON \(RecursionError"):
+>           FIT.load_examples(str(f))
+
+tests/test_fit_input.py:20: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/roman_wheel_node/fit.py:128: in load_examples
+    d = json.loads(line)
+        ^^^^^^^^^^^^^^^^
+/usr/lib/python3.13/json/__init__.py:346: in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.13/json/decoder.py:345: in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <json.decoder.JSONDecoder object at 0x7f0e7dac3a10>
+s = '[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[...[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[\n'
+idx = 0
+
+    def raw_decode(self, s, idx=0):
+        """Decode a JSON document from ``s`` (a ``str`` beginning with
+        a JSON document) and return a 2-tuple of the Python
+        representation and the index in ``s`` where the document ended.
+    
+        This can be used to decode a JSON document from a string that may
+        have extraneous data at the end.
+    
+        """
+        try:
+>           obj, end = self.scan_once(s, idx)
+                       ^^^^^^^^^^^^^^^^^^^^^^
+E           RecursionError: maximum recursion depth exceeded while decoding a JSON array from a unicode string
+
+/usr/lib/python3.13/json/decoder.py:361: RecursionError
+=========================== short test summary info ============================
+FAILED tests/test_fit_input.py::test_deeply_nested_examples_line_is_a_fit_error
+1 failed in 1.06s
+--- end ---
+{
+  "gate": "revert-proof",
+  "commit": "781848c116d2e9aae0e4458f35ee0d1b2ef330da",
+  "fix_commit": "d153a8e",
+  "tests": [
+    "tests/test_fit_input.py::test_deeply_nested_examples_line_is_a_fit_error"
+  ],
+  "mode": "filtered-reverse",
+  "free_gb": 36.6,
+  "runner": "pytest",
+  "reverted_files": [
+    "src/roman_wheel_node/fit.py"
+  ],
+  "kept_test_files": [
+    "tests/test_fit_input.py"
+  ],
+  "kept_test_hunks": 0,
+  "reverted_hunks": 1,
+  "mixed_hunks": [],
+  "whole_file": [],
+  "verdicts": {
+    "tests/test_fit_input.py::test_deeply_nested_examples_line_is_a_fit_error": "PROVEN"
+  },
+  "verdict": "PROVEN",
+  "ok": true,
+  "steps": [
+    {
+      "name": "build at 781848c11",
+      "ok": true,
+      "rc": 0,
+      "secs": 1.3,
+      "detail": "ok"
+    },
+    {
+      "name": "tests/test_fit_input.py::test_deeply_nested_examples_line_is_a_fit_error passes at 781848c11",
+      "ok": true,
+      "rc": 0,
+      "secs": 1.2,
+      "detail": "PASSED: 1 passed, 0 failed, 0 errors, 0 skipped"
+    },
+    {
+      "name": "apply removal",
+      "ok": true,
+      "rc": 0,
+      "secs": 0.0,
+      "detail": "1 file(s): src/roman_wheel_node/fit.py; kept 0 test hunk(s), 1 test file(s)"
+    },
+    {
+      "name": "build with fix removed",
+      "ok": true,
+      "rc": 0,
+      "secs": 1.6,
+      "detail": "ok"
+    },
+    {
+      "name": "tests/test_fit_input.py::test_deeply_nested_examples_line_is_a_fit_error fails with fix removed",
+      "ok": true,
+      "rc": 1,
+      "secs": 1.6,
+      "detail": "PROVEN: 0 passed, 1 failed, 0 errors, 0 skipped"
+    }
+  ],
+  "findings": []
+}
+
+| step | result | detail | secs |
+|---|---|---|---|
+| build at 781848c11 | PASS | ok | 1.3 |
+| tests/test_fit_input.py::test_deeply_nested_examples_line_is_a_fit_error passes at 781848c11 | PASS | PASSED: 1 passed, 0 failed, 0 errors, 0 skipped | 1.2 |
+| apply removal | PASS | 1 file(s): src/roman_wheel_node/fit.py; kept 0 test hunk(s), 1 test file(s) | 0.0 |
+| build with fix removed | PASS | ok | 1.6 |
+| tests/test_fit_input.py::test_deeply_nested_examples_line_is_a_fit_error fails with fix removed | PASS | PROVEN: 0 passed, 1 failed, 0 errors, 0 skipped | 1.6 |
+
+**Findings:** 0
+
+**Overall: PASS**
+VERDICT tests/test_fit_input.py::test_deeply_nested_examples_line_is_a_fit_error PROVEN

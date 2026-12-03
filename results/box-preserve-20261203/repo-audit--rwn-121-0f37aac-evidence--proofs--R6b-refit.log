@@ -1,0 +1,87 @@
+--- tests/test_repo_data.py::test_shipped_policy_is_reproduced_by_the_fit_api with fix removed (last 40 lines) ---
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_______________ test_shipped_policy_is_reproduced_by_the_fit_api _______________
+
+    def test_shipped_policy_is_reproduced_by_the_fit_api():
+        """Refit 4.3.0 with the public fit API from the pinned SciFact data; it must equal the shipped policy."""
+        step2 = _require_data()
+        import refit_policy_43 as RF
+    
+>       pool, test = RF.load_rows(step2)
+                     ^^^^^^^^^^^^^^^^^^^
+E       TypeError: load_rows() takes 0 positional arguments but 1 was given
+
+tests/test_repo_data.py:39: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_repo_data.py::test_shipped_policy_is_reproduced_by_the_fit_api
+1 failed in 0.47s
+--- end ---
+{
+  "gate": "revert-proof",
+  "commit": "0f37aac87249accc6cf14ebc4f9bc5f7c6d47c80",
+  "fix_commit": "-",
+  "tests": [
+    "tests/test_repo_data.py::test_shipped_policy_is_reproduced_by_the_fit_api"
+  ],
+  "mode": "patch",
+  "free_gb": 24.7,
+  "runner": "pytest",
+  "patch_file": "/workspace/repo-audit/rwn-121-0f37aac-evidence/proofs-input/patches/r6b-refit-old-loader.diff",
+  "verdicts": {
+    "tests/test_repo_data.py::test_shipped_policy_is_reproduced_by_the_fit_api": "PROVEN"
+  },
+  "verdict": "PROVEN",
+  "ok": true,
+  "steps": [
+    {
+      "name": "build at 0f37aac87",
+      "ok": true,
+      "rc": 0,
+      "secs": 0.6,
+      "detail": "ok"
+    },
+    {
+      "name": "tests/test_repo_data.py::test_shipped_policy_is_reproduced_by_the_fit_api passes at 0f37aac87",
+      "ok": true,
+      "rc": 0,
+      "secs": 1.1,
+      "detail": "PASSED: 1 passed, 0 failed, 0 errors, 0 skipped"
+    },
+    {
+      "name": "apply removal",
+      "ok": true,
+      "rc": 0,
+      "secs": 0.0,
+      "detail": "1 file(s): phase6/refit_policy_43.py"
+    },
+    {
+      "name": "build with fix removed",
+      "ok": true,
+      "rc": 0,
+      "secs": 0.6,
+      "detail": "ok"
+    },
+    {
+      "name": "tests/test_repo_data.py::test_shipped_policy_is_reproduced_by_the_fit_api fails with fix removed",
+      "ok": true,
+      "rc": 1,
+      "secs": 0.6,
+      "detail": "PROVEN: 0 passed, 1 failed, 0 errors, 0 skipped"
+    }
+  ],
+  "findings": []
+}
+
+| step | result | detail | secs |
+|---|---|---|---|
+| build at 0f37aac87 | PASS | ok | 0.6 |
+| tests/test_repo_data.py::test_shipped_policy_is_reproduced_by_the_fit_api passes at 0f37aac87 | PASS | PASSED: 1 passed, 0 failed, 0 errors, 0 skipped | 1.1 |
+| apply removal | PASS | 1 file(s): phase6/refit_policy_43.py | 0.0 |
+| build with fix removed | PASS | ok | 0.6 |
+| tests/test_repo_data.py::test_shipped_policy_is_reproduced_by_the_fit_api fails with fix removed | PASS | PROVEN: 0 passed, 1 failed, 0 errors, 0 skipped | 0.6 |
+
+**Findings:** 0
+
+**Overall: PASS**
+VERDICT tests/test_repo_data.py::test_shipped_policy_is_reproduced_by_the_fit_api PROVEN
